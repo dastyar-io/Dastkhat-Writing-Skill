@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "persian-writing",
+  "name": "dastkhat-writing",
   "description": "Professional Persian (Farsi) writing and RTL documents: register-aware human prose, orthography (ZWNJ, Persian digits), cleanup/spell-check scripts, RTL fixes for Word/PDF/PowerPoint/HTML/Excel/images, Persian SEO & copywriting, bundled Vazirmatn/Lalezar fonts.",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "author": {
-    "name": "ali2000hos",
-    "url": "https://github.com/ali2000hos"
+    "name": "areeskandari",
+    "url": "https://github.com/areeskandari"
   },
-  "homepage": "https://github.com/ali2000hos/persian-writing",
-  "repository": "https://github.com/ali2000hos/persian-writing",
+  "homepage": "https://github.com/areeskandari/Dastkhat-Writing-Skill",
+  "repository": "https://github.com/areeskandari/Dastkhat-Writing-Skill",
   "license": "MIT",
   "keywords": ["persian", "farsi", "rtl", "writing", "humanize", "seo", "copywriting", "docx", "zwnj", "vazirmatn"]
 }

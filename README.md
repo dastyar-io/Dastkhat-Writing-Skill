@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="docs/banner.png" alt="persian-writing — فارسی، به زبان خودمان" width="100%">
+  <img src="docs/banner.png" alt="Dastkhat — فارسی، به زبان خودمان" width="100%">
 </p>
 
-# persian-writing
+# Dastkhat Writing Skill (دستخط)
+
+> Fork of [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing) (MIT), extended with the Persian Academy املا rules and a neutral documentation mode. All credit for the original toolkit goes to its authors.
 
 **نگارش فارسی حرفه‌ای برای هوش مصنوعی — Professional Persian (Farsi) writing & RTL documents for any AI**
 
@@ -25,6 +27,8 @@ package, for any AI that can read Markdown.
 |---|---|
 | **Register detection** | ۶-step procedure: رسمی / اداری / محاوره / علمی — classifies the deliverable, not the request tone; asks when stakes are high |
 | **De-AI-ing (humanizer-fa)** | 18 Persian AI-tell patterns with before/after fixes، مکانیزم زیربنایی، و گزارش ریتم جمله |
+| **Academy املا** | دستور خط فرهنگستان: پیوسته/جدانویسی، همزه، تنوین، هٔ/ه‌ی، غلط‌های رایج (گذاشتن/گزاردن…)، واژه‌های مصوب |
+| **Neutral documentation** | مستندنویسی رسمیِ ساده: README، راهنما، رشته‌های UI، پیام خطا، عدد+اسم مفرد، واحدها، زبان فراگیر |
 | **Orthography** | نیم‌فاصله (ZWNJ)، ی/ک فارسی، اعداد فارسی، «گیومه»، کسره‌ی اضافه، **هکسره** |
 | **Cleanup toolkit** | paknevis + davat merged: `--edit`, `--preset persian`, spell-check against a 453K-word frequency dictionary — zero dependencies |
 | **RTL documents** | Word/docx (START-not-RIGHT, `bidi`, `cs` fonts), pagination (keepNext, cantSplit, no blank pages), PDF verification, PowerPoint, HTML/CSS/email, Excel (`rightToLeft`), images (PIL raqm) |
@@ -36,18 +40,18 @@ package, for any AI that can read Markdown.
 
 ## Install
 
-**Claude.ai / Cowork:** download `persian-writing.skill` from
+**Claude.ai / Cowork:** download `dastkhat-writing.skill` from
 [Releases](../../releases) → open in Claude → **Save skill**.
 
 **Claude Code:**
 ```bash
-git clone https://github.com/ali2000hos/persian-writing ~/.claude/skills/persian-writing
+git clone https://github.com/areeskandari/Dastkhat-Writing-Skill ~/.claude/skills/dastkhat-writing
 ```
-or as a plugin: `/plugin marketplace add ali2000hos/persian-writing`
+or as a plugin: `/plugin marketplace add areeskandari/Dastkhat-Writing-Skill`
 
 **Cursor / Windsurf / other agents:** clone into your repo (e.g.
-`skills/persian-writing/`) and add one rule line:
-`For any Persian/Farsi task, read skills/persian-writing/SKILL.md and follow it.`
+`skills/dastkhat-writing/`) and add one rule line:
+`For any Persian/Farsi task, read skills/dastkhat-writing/SKILL.md and follow it.`
 See [AGENTS.md](AGENTS.md).
 
 **ChatGPT / Gemini / chat-only AIs:** upload
@@ -92,6 +96,13 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **2.0.0** — Dastkhat fork. New `references/imla-academy.md` (Persian
+  Academy دستور خط: joined/separate writing, hamza, tanvin, homophone traps,
+  Academy word choices, conflict order) and `references/neutral-documentation.md`
+  (plain-formal docs, UI strings and error messages, number+noun singular,
+  units/dates per CLDR, terminology, inclusive language), distilled from the
+  Microsoft fa-IR style guide, CLDR, Persian-HIG and W3C alreq. Routing and
+  register rules in SKILL.md updated.
 - **1.4.0** — source-faithful academic paraphrase. Rewriting a paper into a
   thesis chapter now follows one rule: change wording and structure only. No
   inference or bridging link is added, nothing is dropped, and every qualifier

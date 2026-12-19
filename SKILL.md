@@ -1,20 +1,21 @@
 ---
-name: persian-writing
+name: dastkhat-writing
 description: >
   Write natural, human-sounding Persian (Farsi) and build correct right-to-left
   Persian deliverables. Use for ANY task involving Persian text or an Iranian
   audience: writing, editing, translating, humanizing, SEO content and
   copywriting (سئو، کپی‌رایتینگ، لندینگ), academic papers/theses, and Persian
   output in Word/.docx, PDF, PowerPoint, HTML, Excel, images/posters, emails,
-  social posts. Covers register detection (رسمی/اداری/محاوره/علمی — errors here
-  are costly), Persian AI-tell removal, orthography (نیم‌فاصله/ZWNJ، اعداد
-  فارسی، «گیومه»), cleanup and spell-check (ویرایش، پاکسازی — bundled
+  social posts, and neutral human-readable documentation (docs, README,
+  UI strings, error messages, help center). Covers register detection (رسمی/اداری/محاوره/علمی — errors here
+  are costly), Persian AI-tell removal, orthography and Academy املا (نیم‌فاصله/ZWNJ،
+  اعداد فارسی، «گیومه»، دستور خط فرهنگستان), cleanup and spell-check (ویرایش، پاکسازی — bundled
   paknevis+davat toolkit), RTL layout/pagination fixes, and Persian fonts
   (Vazirmatn bundled). Trigger whenever you see Persian/Arabic script or words
   like فارسی, Farsi, Persian, Iran, RTL, راست‌چین, نیم‌فاصله, ویرایش, مقاله,
   پایان‌نامه, سئو, کپشن, Vazirmatn — even if the user never mentions this skill.
 metadata:
-  version: 1.4.0
+  version: 2.0.0
 license: MIT (bundled fonts under SIL OFL)
 compatibility: >
   Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
@@ -23,7 +24,10 @@ compatibility: >
   installed fonts. PDF checks: poppler-utils, pypdf, or PyMuPDF (any one).
 ---
 
-# Persian Writing & RTL Documents
+# Dastkhat (دستخط): Persian Writing & RTL Documents
+
+Fork of persian-writing (MIT) with an Academy-based املا layer and a neutral
+documentation mode.
 
 Two failure modes make Persian output look machine-made, and they are independent:
 
@@ -43,6 +47,8 @@ read the reference file for your output format before generating anything.
 |---|---|
 | Any Persian prose (always) | `references/writing-style.md` |
 | Mechanical correctness (always) | `references/orthography.md` |
+| Spelling/املا, joined vs separate, hamza, tanvin, Academy words | `references/imla-academy.md` |
+| Docs, README, user guides, UI strings, error messages, help center, policies | `references/neutral-documentation.md` |
 | Academic: paper, thesis, report, مقاله/پایان‌نامه | `references/academic.md` |
 | Educational/technical content, docs, product pages, how-to | `references/content-structures.md` |
 | Telegram, Instagram, captions, carousels, reels, stories | `references/social-channels.md` |
@@ -92,6 +98,9 @@ Full guide in `references/writing-style.md`. The core moves:
      — writing-style.md).
    - Instagram/Telegram, chat, friendly email → **colloquial written Persian**
      (محاوره‌نویسی): میشه، می‌خوام، رو، particles like دیگه/که/مگه.
+   - Docs, guides, UI text, README → **plain formal (رسمیِ ساده)**: full
+     written forms, verb carries «شما», plain words over اداری words, number +
+     noun singular — `references/neutral-documentation.md`.
    - Blog, newsletter → between: written forms, warm direct voice.
    - Paper, thesis, university report → **academic** (نگارش علمی): measured,
      hedged, passive acceptable, zero تعارف — read `references/academic.md`.
@@ -267,12 +276,14 @@ catches most disasters.
 ## Files
 
 ```
-persian-writing/
+dastkhat-writing/
 ├── SKILL.md                    ← you are here
 ├── references/
 │   ├── writing-style.md        ← registers, Persian AI tells, colloquial patterns
 │   ├── academic.md             ← نگارش علمی: papers, theses, citations, formulas
 │   ├── orthography.md          ← ZWNJ, characters, digits, punctuation, ezafe
+│   ├── imla-academy.md         ← دستور خط فرهنگستان, hamza, tanvin, homophone traps
+│   ├── neutral-documentation.md← plain formal docs, UI strings, units, inclusive language
 │   ├── cleanup/                ← paknevis rules, davat API, usage patterns
 │   ├── fonts.md                ← catalog, personalities, pairings, embedding
 │   ├── content-structures.md   ← POV, education vs promotion, body patterns

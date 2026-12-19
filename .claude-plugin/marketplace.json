@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
-  "name": "persian-writing",
+  "name": "dastkhat-writing",
   "owner": {
-    "name": "ali2000hos",
-    "url": "https://github.com/ali2000hos"
+    "name": "areeskandari",
+    "url": "https://github.com/areeskandari"
   },
-  "description": "The persian-writing skill, installable as a Claude Code plugin.",
+  "description": "The Dastkhat writing skill, installable as a Claude Code plugin.",
   "plugins": [
     {
-      "name": "persian-writing",
+      "name": "dastkhat-writing",
       "source": "./",
       "description": "Professional Persian (Farsi) writing and RTL documents: register-aware prose, orthography, cleanup scripts, RTL document fixes, Persian SEO & copywriting, bundled fonts.",
       "license": "MIT",

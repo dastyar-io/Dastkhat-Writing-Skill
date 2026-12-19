@@ -28,7 +28,10 @@ party and signals conflict, ask one short question instead of guessing.
 
 # PART 0 — Core rules and routing
 
-# Persian Writing & RTL Documents
+# Dastkhat (دستخط): Persian Writing & RTL Documents
+
+Fork of persian-writing (MIT) with an Academy-based املا layer and a neutral
+documentation mode.
 
 Two failure modes make Persian output look machine-made, and they are independent:
 
@@ -48,6 +51,8 @@ read the reference file for your output format before generating anything.
 |---|---|
 | Any Persian prose (always) | the «Writing style: registers & de-AI-ing» part below |
 | Mechanical correctness (always) | the «Orthography (نگارش و رسم‌الخط)» part below |
+| Spelling/املا, joined vs separate, hamza, tanvin, Academy words | `references/imla-academy.md` |
+| Docs, README, user guides, UI strings, error messages, help center, policies | `references/neutral-documentation.md` |
 | Academic: paper, thesis, report, مقاله/پایان‌نامه | the «Academic writing (نگارش علمی)» part below |
 | Educational/technical content, docs, product pages, how-to | the «Content craft: POV, structure, honesty» part below |
 | Telegram, Instagram, captions, carousels, reels, stories | the «Social channels: Telegram & Instagram» part below |
@@ -97,6 +102,9 @@ Full guide in the «Writing style: registers & de-AI-ing» part below. The core 
      — writing-style.md).
    - Instagram/Telegram, chat, friendly email → **colloquial written Persian**
      (محاوره‌نویسی): میشه، می‌خوام، رو، particles like دیگه/که/مگه.
+   - Docs, guides, UI text, README → **plain formal (رسمیِ ساده)**: full
+     written forms, verb carries «شما», plain words over اداری words, number +
+     noun singular — `references/neutral-documentation.md`.
    - Blog, newsletter → between: written forms, warm direct voice.
    - Paper, thesis, university report → **academic** (نگارش علمی): measured,
      hedged, passive acceptable, zero تعارف — read the «Academic writing (نگارش علمی)» part below.
