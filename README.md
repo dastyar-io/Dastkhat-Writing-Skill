@@ -27,6 +27,7 @@ package, for any AI that can read Markdown.
 |---|---|
 | **Register detection** | ۶-step procedure: رسمی / اداری / محاوره / علمی — classifies the deliverable, not the request tone; asks when stakes are high |
 | **De-AI-ing (humanizer-fa)** | 18 Persian AI-tell patterns with before/after fixes، مکانیزم زیربنایی، و گزارش ریتم جمله |
+| **Styles** | سه سبک: **خودمونی** (پیش‌فرض)، **معمولی**، **رسمی** — `references/styles.md` |
 | **Academy املا** | دستور خط فرهنگستان: پیوسته/جدانویسی، همزه، تنوین، هٔ/ه‌ی، غلط‌های رایج (گذاشتن/گزاردن…)، واژه‌های مصوب |
 | **Neutral documentation** | مستندنویسی رسمیِ ساده: README، راهنما، رشته‌های UI، پیام خطا، عدد+اسم مفرد، واحدها، زبان فراگیر |
 | **Orthography** | نیم‌فاصله (ZWNJ)، ی/ک فارسی، اعداد فارسی، «گیومه»، کسره‌ی اضافه، **هکسره** |
@@ -96,6 +97,11 @@ After editing SKILL.md or references, regenerate the single-file edition:
 
 ## Version history
 
+- **2.1.0** — Three named styles in `references/styles.md`: **خودمونی**
+  (default: «رو»، میشه/می‌خوام، relaxed tone), **معمولی** (newspaper/blog
+  standard) and **رسمی** (letters, official texts). `fa_lint.py --style`
+  checks the chosen style (را/رو consistency, attached می only flagged outside
+  خودمونی).
 - **2.0.0** — Dastkhat fork. New `references/imla-academy.md` (Persian
   Academy دستور خط: joined/separate writing, hamza, tanvin, homophone traps,
   Academy word choices, conflict order) and `references/neutral-documentation.md`

@@ -49,7 +49,7 @@ read the reference file for your output format before generating anything.
 
 | Task | Read |
 |---|---|
-| Any Persian prose (always) | the «Writing style: registers & de-AI-ing» part below |
+| Any Persian prose (always) | `references/styles.md` (pick style) + the «Writing style: registers & de-AI-ing» part below |
 | Mechanical correctness (always) | the «Orthography (نگارش و رسم‌الخط)» part below |
 | Spelling/املا, joined vs separate, hamza, tanvin, Academy words | `references/imla-academy.md` |
 | Docs, README, user guides, UI strings, error messages, help center, policies | `references/neutral-documentation.md` |
@@ -87,28 +87,22 @@ placeholders, and Vazirmatn is just the default font, not a requirement.
 
 Full guide in the «Writing style: registers & de-AI-ing» part below. The core moves:
 
-1. **Detect register before writing a word — a register error is the costliest
-   mistake this skill can make.** Follow the 6-step detection procedure in
-   writing-style.md Part 1. The core rules: classify the DELIVERABLE, not the
-   tone the user typed in (a casual «یه پروپوزال بنویس» still needs a formal
-   proposal); when the text goes to a third party and signals conflict, ask
-   ONE short question instead of guessing; no signal at all → formal-but-human.
-   - Proposal, invoice, report, official email, website copy → **formal-but-human**:
-     full written forms (می‌شود نه میشه), شما, zero slang — but است نه می‌باشد,
-     short sentences, concrete claims. Human ≠ خودمونی: proposals/contracts keep
-     formal vocabulary (no «جور است»-style idioms); warmth comes from clarity,
-     numbers, and one warm closing line (writing-style.md, "warmth trap").
-   - نامه اداری → formal + letter conventions (honorifics, «با سلام و احترام؛»
-     — writing-style.md).
-   - Instagram/Telegram, chat, friendly email → **colloquial written Persian**
-     (محاوره‌نویسی): میشه، می‌خوام، رو، particles like دیگه/که/مگه.
-   - Docs, guides, UI text, README → **plain formal (رسمیِ ساده)**: full
-     written forms, verb carries «شما», plain words over اداری words, number +
-     noun singular — `references/neutral-documentation.md`.
-   - Blog, newsletter → between: written forms, warm direct voice.
-   - Paper, thesis, university report → **academic** (نگارش علمی): measured,
-     hedged, passive acceptable, zero تعارف — read the «Academic writing (نگارش علمی)» part below.
-   - SEO/sales copy → register per artifact as above, plus the «SEO writing & copywriting» part below.
+1. **Pick the style first: خودمونی (default), معمولی, or رسمی.** Full rules
+   and examples: `references/styles.md`.
+   - **خودمونی — the default** when the user names no style: relaxed written
+     colloquial, «رو» not «را», spoken verbs (میشه، می‌خوام، می‌تونی، می‌دونم),
+     «ـه» for «است» (خوبه), particles like دیگه/خب allowed, warm and short.
+   - **معمولی** — newspaper/blog standard: «را»، «است»، «می‌شود», plain words,
+     no slang, no اداری inflation. Docs/README/UI also follow
+     `references/neutral-documentation.md`.
+   - **رسمی** — letters and official texts: full forms, courtesy formulas
+     only where letters need them (writing-style.md نامه اداری), still no
+     «می‌باشد»/«لازم به ذکر است» padding. Academic papers add the «Academic writing (نگارش علمی)» part below.
+   - A style the user named earlier in the conversation stays in force.
+   - If the text is plainly official and goes to a third party (نامه اداری،
+     قرارداد، مقاله، پایان‌نامه، فاکتور) and no style was named, ask one short
+     question instead of defaulting to خودمونی; no answer → رسمی for that text.
+   - Never mix styles inside one text (را/رو، می‌شود/میشه).
 2. **Ban the bureaucratic tells:** می‌باشد، لازم به ذکر است، در راستای،
    از اهمیت ویژه‌ای برخوردار است، نقش بسزایی ایفا می‌کند.
 3. **Ban the AI tells:** em dashes (—), rule-of-three triads (سریع، آسان و مطمئن),
@@ -176,7 +170,9 @@ Two scripts enforce this mechanically — use both before delivering Persian tex
 python3 the persian_cleanup script (full package; chat-only AIs apply the equivalent rules manually) --edit --in text.md --out text.md
 # 2. LINT: report what still needs contextual judgment (dashes, میشود forms,
 #    fake tanvin, register issues) — fix these by hand
-python3 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check text.md
+python3 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check text.md            # خودمونی (default)
+# python3 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check --style mamooli text.md   # معمولی
+# python3 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check --style rasmi text.md     # رسمی
 ```
 
 `--edit` is safe on structured files. Fenced code blocks, inline code and table

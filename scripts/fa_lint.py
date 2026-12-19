@@ -314,6 +314,11 @@ def _neighbours(line, idx, length=1):
     right = line[idx + length:].split()
     return (left[-1] if left else ''), (right[0] if right else '')
 
+STYLE = 'khodemooni'  # khodemooni (default) | mamooli | rasmi
+RA_RE = re.compile(r'(?<![\u0600-\u06FF])را(?![\u0600-\u06FF])')
+RO_RE = re.compile(r'(?<![\u0600-\u06FF])رو(?![\u0600-\u06FF])')
+
+
 def check_remaining(text):
     ignored = _lint_ignored_lines(text)
     # bidi-start only matters in a Persian document. In an English guide that
@@ -347,7 +352,12 @@ def check_remaining(text):
                     break
         if 'ة' in line:
             record('arabic-teh', i, line, 'ة: use ه/هٔ unless quoting Arabic')
-        for m in ATTACHED_MI.finditer(line):
+        if STYLE != 'khodemooni':
+            if RO_RE.search(line):
+                record('style', i, line, 'رو in معمولی/رسمی style → را (or check: رو = روی/face)')
+        elif RA_RE.search(line):
+            record('style', i, line, 'را in خودمونی style → رو (or pass --style mamooli/rasmi)')
+        for m in (ATTACHED_MI.finditer(line) if STYLE != 'khodemooni' else ()):
             record('attached-mi', i, line, f'{m.group(0)}: formal register needs می‌{m.group(0)[2:]}')
         scratch = line
         for bad in sorted(TANVIN_FA, key=len, reverse=True):
@@ -475,7 +485,11 @@ def main():
     ap.add_argument('--rhythm', action='store_true',
                     help='report sentence-rhythm hints (uniform length, missing short/long '
                          'sentences, repeated openings) — editorial guidance, not a score')
+    ap.add_argument('--style', choices=['khodemooni', 'mamooli', 'rasmi'], default='khodemooni',
+                    help='target style: khodemooni (default, colloquial), mamooli (standard), rasmi (formal)')
     args = ap.parse_args()
+    global STYLE
+    STYLE = args.style
 
     exit_code = 0
     global CURRENT_TOKENS
