@@ -8,7 +8,7 @@
 
 **فارسی درست و آدم‌وار، برای هر هوش مصنوعی.**
 
-[![Version](https://img.shields.io/badge/version-2.2.1-1F8A5B)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.2-1F8A5B)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-cc785c)](SKILL.md)
 [![Works with any agent](https://img.shields.io/badge/agents-any-lightgrey)](AGENTS.md)
@@ -95,7 +95,7 @@ For any Persian/Farsi task, read skills/dastkhat-writing/SKILL.md and follow it.
 
 <div dir="rtl">
 
-**چت‌بات‌هایی مثل ChatGPT و Gemini**: فایل [`universal/persian-writing-universal.md`](universal/persian-writing-universal.md) را به‌عنوان دانش (Knowledge) بارگذاری کنید. کل مهارت در همین یک فایل است.
+**چت‌بات‌هایی مثل ChatGPT و Gemini**: فایل [`universal/dastkhat-writing-universal.md`](universal/dastkhat-writing-universal.md) را به‌عنوان دانش (Knowledge) بارگذاری کنید. کل مهارت در همین یک فایل است.
 
 ## استفاده بدون هوش مصنوعی
 

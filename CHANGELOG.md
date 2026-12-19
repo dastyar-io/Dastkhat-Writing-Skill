@@ -2,6 +2,8 @@
 
 Versions up to 1.4.0 are from the upstream project [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing).
 
+- **2.2.2** — Single-file edition renamed to
+  `universal/dastkhat-writing-universal.md`; all links updated.
 - **2.2.1** — The single-file edition (`universal/`) now includes the
   styles, Academy spelling and plain-documentation guides, and its header
   states the خودمونی default. The register procedure in `writing-style.md`

@@ -15,11 +15,11 @@ description: >
   like فارسی, Farsi, Persian, Iran, RTL, راست‌چین, نیم‌فاصله, ویرایش, مقاله,
   پایان‌نامه, سئو, کپشن, Vazirmatn — even if the user never mentions this skill.
 metadata:
-  version: 2.2.1
+  version: 2.2.2
 license: MIT (bundled fonts under SIL OFL)
 compatibility: >
   Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
-  custom harnesses; chat-only AIs via universal/persian-writing-universal.md).
+  custom harnesses; chat-only AIs via universal/dastkhat-writing-universal.md).
   Scripts: Python 3.8+ stdlib only. docx/pptx→PDF conversion: LibreOffice +
   installed fonts. PDF checks: poppler-utils, pypdf, or PyMuPDF (any one).
 ---

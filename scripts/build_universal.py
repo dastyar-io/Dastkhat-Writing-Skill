@@ -3,14 +3,14 @@
 build_universal.py — compile the persian-writing skill into ONE self-contained
 Markdown file for chat-only AIs (ChatGPT, Gemini, any LLM without file access).
 
-Output: universal/persian-writing-universal.md
+Output: universal/dastkhat-writing-universal.md
 Run after ANY edit to SKILL.md or references/.
 """
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'universal' / 'persian-writing-universal.md'
+OUT = ROOT / 'universal' / 'dastkhat-writing-universal.md'
 
 # Order matters: always-apply layers first, then genres, then formats.
 PARTS = [

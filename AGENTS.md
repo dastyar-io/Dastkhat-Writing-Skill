@@ -27,7 +27,7 @@ verification. Bundled Dastkhat Bar, Vazirmatn and Lalezar fonts (SIL OFL).
    scripts enforce is also stated in prose in `references/orthography.md`
    and `references/writing-style.md` — apply them manually. A fully inlined
    single-file version for paste/upload use is at
-   `universal/persian-writing-universal.md` (regenerate with
+   `universal/dastkhat-writing-universal.md` (regenerate with
    `scripts/build_universal.py`).
 4. Fonts: reference by family name (`Dastkhat Bar` for headings and visuals, `Vazirmatn` for body, `Lalezar`); files live in
    `assets/fonts/`. Install them into the OS/font cache before rendering
