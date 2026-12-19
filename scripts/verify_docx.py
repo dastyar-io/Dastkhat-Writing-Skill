@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-verify_docx.py — check a .docx for Persian/RTL correctness BEFORE converting to PDF.
+verify_docx.py, check a .docx for Persian/RTL correctness BEFORE converting to PDF.
 
 Catches the failures that are invisible in source code and only show up when
 someone opens the file: dropped section bidi, Latin list numbering, missing
@@ -66,7 +66,7 @@ def sanitize_package(items):
 
     Order matters: drop the parts, then strip every reference to them from
     [Content_Types].xml and the .rels files, or the result has dangling
-    relationships — which is worse than the artifacts were.
+    relationships, which is worse than the artifacts were.
     """
     actions = []
     removed = [p for p in _MAC_ARTIFACTS if p in items]
@@ -114,13 +114,13 @@ def sanitize_package(items):
 
 
 def check_integrity(path):
-    """Structural validity of the OOXML package itself — the difference between
+    """Structural validity of the OOXML package itself, the difference between
     'Word opens it' and 'Word says the file is corrupt'. Run this before the
     Persian/RTL checks: a file Word refuses to open can't be RTL-wrong yet."""
     errors, warnings = [], []
     with open(path, 'rb') as fh:
         if fh.read(4) != b'PK\x03\x04':
-            return ([f'{path} is not a ZIP container — not a valid OOXML file'], [])
+            return ([f'{path} is not a ZIP container, not a valid OOXML file'], [])
     try:
         z = zipfile.ZipFile(path)
     except zipfile.BadZipFile as e:
@@ -129,7 +129,7 @@ def check_integrity(path):
     if z.testzip() is not None:
         errors.append(f'CRC failure in part: {z.testzip()}')
     if not names or names[0] != '[Content_Types].xml':
-        errors.append('[Content_Types].xml is not the first ZIP entry — '
+        errors.append('[Content_Types].xml is not the first ZIP entry, '
                       'Word may refuse the package as non-compliant')
     dupes = {n for n in names if names.count(n) > 1}
     if dupes:
@@ -147,9 +147,9 @@ def check_integrity(path):
             ctrl = {b for b in data if b < 0x20 and b not in (9, 10, 13)}
             if ctrl:
                 errors.append(f'{n} contains control characters '
-                              f'({", ".join(hex(c) for c in sorted(ctrl))}) — Word rejects these')
+                              f'({", ".join(hex(c) for c in sorted(ctrl))}), Word rejects these')
             if b'\xef\xbf\xbd' in data:
-                warnings.append(f'{n} contains U+FFFD replacement chars — encoding was corrupted '
+                warnings.append(f'{n} contains U+FFFD replacement chars, encoding was corrupted '
                                 f'somewhere upstream; Persian text may be damaged')
 
     # every relationship Target must resolve to a real part
@@ -180,14 +180,14 @@ def check_integrity(path):
     # generator artifacts that make Word (especially on Windows) complain
     for stray in ('word/stylesWithEffects.xml', 'docProps/thumbnail.jpeg'):
         if stray in names:
-            warnings.append(f'stray part {stray} (Word-for-Mac artifact) — safe to remove; '
+            warnings.append(f'stray part {stray} (Word-for-Mac artifact), safe to remove; '
                             f'a LibreOffice round-trip drops it')
     if 'word/document.xml' in names:
         body = z.read('word/document.xml')
         # A declared-but-unused namespace is harmless; only flag prefixes in actual use.
         for pfx in (b'mo', b'mv'):
             if b'xmlns:' + pfx + b'=' in body[:400] and (b'<' + pfx + b':') in body:
-                warnings.append(f'Mac-only namespace {pfx.decode()}: is used in document.xml — '
+                warnings.append(f'Mac-only namespace {pfx.decode()}: is used in document.xml, '
                                 f'round-trip through LibreOffice to normalise')
     return errors, warnings
 
@@ -203,7 +203,7 @@ def check(path, expect_fonts):
     notes.append(f'sections: {len(sects)}')
     if bad:
         errors.append(f'{len(bad)}/{len(sects)} <w:sectPr> missing <w:bidi/> as first child '
-                      f'— base direction is LTR; tables without bidiVisual will reverse. '
+                      f', base direction is LTR; tables without bidiVisual will reverse. '
                       f'Re-run with --fix')
 
     # 2. paragraph-level bidi coverage
@@ -212,19 +212,19 @@ def check(path, expect_fonts):
     n_rtl = len(re.findall(r'<w:rtl\b', doc))
     notes.append(f'paragraphs: {n_par} | w:bidi: {n_bidi} | w:rtl runs: {n_rtl}')
     if n_par and n_bidi < n_par * 0.5:
-        warnings.append(f'only {n_bidi} of ~{n_par} paragraphs carry <w:bidi> — '
+        warnings.append(f'only {n_bidi} of ~{n_par} paragraphs carry <w:bidi>, '
                         f'unflagged paragraphs inherit section direction')
     styles = items.get('word/styles.xml', b'').decode('utf-8', 'ignore')
     if n_rtl == 0:
         if '<w:rtl' in styles or '<w:bidi' in styles:
             notes.append('runs inherit <w:rtl/> from styles.xml')
         else:
-            errors.append('no <w:rtl/> runs in document.xml or styles.xml — Persian text will not shape as complex script')
+            errors.append('no <w:rtl/> runs in document.xml or styles.xml, Persian text will not shape as complex script')
 
     # 3. RIGHT alignment on bidi paragraphs (the classic trap)
     n_right = len(re.findall(r'<w:jc w:val="(?:right|end)"', doc))
     if n_right:
-        warnings.append(f'{n_right} paragraph(s) use jc=right/end — in RTL this means the '
+        warnings.append(f'{n_right} paragraph(s) use jc=right/end, in RTL this means the '
                         f'VISUAL LEFT. Use w:val="start"')
 
     # 4. complex-script font on runs or styles
@@ -232,7 +232,7 @@ def check(path, expect_fonts):
     styles_cs = re.findall(r'w:cs="([^"]+)"', styles)
     all_cs = cs or styles_cs
     if not all_cs:
-        errors.append('no w:cs (complex-script) font set in runs or styles.xml — Word/LibreOffice will pick '
+        errors.append('no w:cs (complex-script) font set in runs or styles.xml, Word/LibreOffice will pick '
                       'its own font for Persian')
     else:
         if not cs and styles_cs:
@@ -242,11 +242,11 @@ def check(path, expect_fonts):
             if wrong:
                 warnings.append(f'unexpected complex-script font(s): {", ".join(sorted(wrong))}')
     if '<w:szCs' not in doc and '<w:szCs' not in styles:
-        warnings.append('no <w:szCs> in document.xml or styles.xml — complex-script text may ignore your font sizes')
+        warnings.append('no <w:szCs> in document.xml or styles.xml, complex-script text may ignore your font sizes')
 
     # 5. built-in list numbering (renders Latin digits, wrong side, OpenSymbol bullets)
     if '<w:numPr>' in doc:
-        errors.append('document uses built-in list numbering (<w:numPr>) — numbering.xml '
+        errors.append('document uses built-in list numbering (<w:numPr>), numbering.xml '
                       'carries no bidi: renders Latin "1." on the wrong side and pulls in '
                       'a fallback bullet font. Write markers as runs («۱.  », «•  »)')
 
@@ -254,19 +254,19 @@ def check(path, expect_fonts):
     body = ' '.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', doc))
     ar = sorted(set(re.findall(r'[يكة٠-٩]', body)))
     if ar:
-        errors.append(f'Arabic characters in text: {" ".join(ar)} — use ی ک ه and Persian digits')
+        errors.append(f'Arabic characters in text: {" ".join(ar)}, use ی ک ه and Persian digits')
     if re.search(r'[؀-ۿ]', body):
         # ASCII 0-9 only; Persian ۰-۹ are fine. Skip versions/URLs/emails.
         latin = [d for d in re.findall(r'(?<![\w./@-])[0-9][0-9,]*(?![\w./@-])', body)
                  if not re.fullmatch(r'[0-9]+(\.[0-9]+)+', d)]
         if latin:
-            warnings.append(f'Latin digits in Persian text: {", ".join(latin[:5])} — '
+            warnings.append(f'Latin digits in Persian text: {", ".join(latin[:5])}, '
                             f'use ۰-۹ (keep Latin in URLs/versions/codes)')
 
     # 7. heading styles: Persian font + no inherited color
     styles = items.get('word/styles.xml', b'').decode('utf-8', 'ignore')
     if styles:
-        # Only judge styles the document actually uses — an unused Heading 9 is noise.
+        # Only judge styles the document actually uses, an unused Heading 9 is noise.
         used = set(re.findall(r'<w:pStyle w:val="([^"]+)"', doc))
         nofont, colored = [], []
         for m in re.finditer(r'<w:style [^>]*w:styleId="(Heading\d)"[^>]*>(.*?)</w:style>',
@@ -281,17 +281,17 @@ def check(path, expect_fonts):
                 colored.append(f'{sid} #{col.group(1)}')
         if nofont:
             warnings.append(f'heading style(s) with no complex-script font: '
-                            f'{", ".join(nofont)} — Persian headings fall back to a Latin face')
+                            f'{", ".join(nofont)}, Persian headings fall back to a Latin face')
         if colored:
             warnings.append(f'heading style(s) carrying a template color: {", ".join(colored)} '
-                            f'— an accent nobody asked for; set black or your brief\'s color')
+                            f', an accent nobody asked for; set black or your brief\'s color')
 
     # 8. headers/footers must be RTL too (separate parts)
     for name in items:
         if re.match(r'word/(header|footer)\d*\.xml', name):
             part = items[name].decode('utf-8', 'ignore')
             if re.search(r'<w:t[^>]*>[^<]*[؀-ۿ]', part) and '<w:bidi' not in part:
-                warnings.append(f'{name} has Persian text but no <w:bidi> — '
+                warnings.append(f'{name} has Persian text but no <w:bidi>, '
                                 f'headers/footers inherit nothing from the body')
 
     return errors, warnings, notes
@@ -308,7 +308,7 @@ def main():
                          '(stylesWithEffects, thumbnail, Mac namespaces)')
     args = ap.parse_args()
 
-    # Structural validity first — an unopenable file has no RTL properties to judge.
+    # Structural validity first, an unopenable file has no RTL properties to judge.
     ierr, iwarn = check_integrity(args.docx)
     for w in iwarn:
         print(f'WARN   {w}')
@@ -348,7 +348,7 @@ def main():
     for e in errors:
         print(f'ERROR  {e}')
     if not errors and not warnings:
-        print('OK — all RTL checks passed')
+        print('OK, all RTL checks passed')
     sys.exit(1 if errors else 0)
 
 

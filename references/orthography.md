@@ -5,8 +5,8 @@ typed-in-a-hurry one. Readers may not name the rule, but they feel it. All of
 this is enforceable: `scripts/persian_cleanup.py --edit` fixes the mechanical
 layer automatically; `scripts/fa_lint.py --check` reports what needs judgment.
 
-When *you* write documentation that must show a wrong form on purpose — as the
-tables below do — suppress the linter on it rather than softening the example:
+When *you* write documentation that must show a wrong form on purpose, as the
+tables below do, suppress the linter on it rather than softening the example:
 
 ```markdown
 <!-- fa-lint-ignore-next-line -->
@@ -20,7 +20,7 @@ tables below do — suppress the linter on it rather than softening the example:
 `--fix` puts suppressed lines back after the fix pass, so a deliberate error
 survives. Codepoint notation such as `U+06CC` is never rewritten.
 
-## 1. ZWNJ — نیم‌فاصله (U+200C)
+## 1. ZWNJ, نیم‌فاصله (U+200C)
 
 The zero-width non-joiner separates morphemes *without* a visual gap while
 preventing letter joining. Writing a full space (or nothing) instead is the
@@ -48,7 +48,7 @@ Required ZWNJ positions:
 in formal text always می‌شود.
 
 Lexicalized exceptions stay solid: همکار، بهتر، کمتر، بیشتر، امروزه، آنها
-(آن‌ها also correct — pick one per document).
+(آن‌ها also correct, pick one per document).
 
 ## 2. Persian characters, not Arabic
 
@@ -66,7 +66,7 @@ codepoints, break search, and render dotted/undotted wrongly:
 
 <!-- fa-lint-ignore-end -->
 
-ه with hamza: خانهٔ من or خانه‌ی من — both accepted; be consistent per document.
+ه with hamza: خانهٔ من or خانه‌ی من, both accepted; be consistent per document.
 
 ## 3. Digits
 
@@ -79,7 +79,7 @@ codepoints, break search, and render dotted/undotted wrongly:
 - Never Arabic-Indic variants (٤ ٥ ٦).
 - Percent: «۲۰٪» (U+066A) or «۲۰ درصد». In RTL both orders render fine if the
   digits are Persian; with Latin digits «20%» the run flips LTR.
-- Thousands separator: ٬ (U+066C) or، comma-free spacing — one style per doc.
+- Thousands separator: ٬ (U+066C) or، comma-free spacing, one style per doc.
 
 ## 4. Punctuation
 
@@ -98,7 +98,7 @@ codepoints, break search, and render dotted/undotted wrongly:
 Rules:
 - No space *before* punctuation, one space *after*: «درست، مثل این.»
 <!-- fa-lint-ignore-next-line -->
-- ! stays ! — but one, never !!!
+- ! stays !, but one, never !!!
 - Em/en dashes: not used in Persian prose. Use «،» «؛» ( ) or restructure.
 - Latin fragments inside Persian (brand names, code) keep Latin punctuation
   *inside the fragment*: «افزونه WooCommerce، نسخه‌ی ۹».
@@ -148,7 +148,7 @@ Write it explicitly only where the host word demands it:
 - After ا and و: صدای بلند، عموی من (the ی is mandatory)
 - Diacritic کسره (ِ) only for disambiguation in formal/educational text.
 
-### 5.1 هکسره — the error Iranians mock most
+### 5.1 هکسره, the error Iranians mock most
 
 Two different things sound identical at the end of a word, so writers swap them.
 Getting this wrong in public copy is the single fastest way to look careless:
@@ -156,7 +156,7 @@ Iranians screenshot هکسره mistakes off billboards and brand accounts for sp
 
 | | What it is | Written | Example |
 |---|---|---|---|
-| **کسره‌ی اضافه** | links a noun to what follows (ezafe) | kasre — usually left unwritten, never «ه» | کتابِ من / کتاب من |
+| **کسره‌ی اضافه** | links a noun to what follows (ezafe) | kasre, usually left unwritten, never «ه» | کتابِ من / کتاب من |
 | **«ـه» clitic** | colloquial short form of «است» (predicate) | attached «ه» | این کتابه = این کتاب است |
 
 **The test that always works:** replace the ending with «است» and read it aloud.
@@ -176,30 +176,30 @@ nonsense, you need a kasre (and usually write nothing at all).
 | کلاسه زبان می‌رم | کلاسِ زبان می‌رم | ezafe |
 | قیمته این محصول چنده؟ | قیمتِ این محصول چنده؟ | first is ezafe, second («چنده») is «است» ✓ |
 | سایته شرکت بالا نمیاد | سایتِ شرکت بالا نمیاد | ezafe |
-| هوا خیلی خوبِ | هوا خیلی خوبه | predicate «است» — the reverse error |
+| هوا خیلی خوبِ | هوا خیلی خوبه | predicate «است», the reverse error |
 | ماشینه من خرابه | ماشینِ من خرابه | ezafe first, «است» second ✓ |
 
 <!-- fa-lint-ignore-end -->
 
-**Careful — these are NOT errors.** Many nouns simply end in ه, and they take a
+**Careful, these are NOT errors.** Many nouns simply end in ه, and they take a
 normal ezafe like any other word: خانه، نامه، برنامه، پروژه، مقاله، هفته، تجربه،
 شماره، بچه. «نامه شما رسید» and «پروژه‌ی شما» are both fine; nothing was swapped.
 
 **Register note:** the «ـه» clitic belongs to colloquial writing only. In formal
-or academic text write «است» in full — «این کتاب است»، not «این کتابه». So a
+or academic text write «است» in full, «این کتاب است»، not «این کتابه». So a
 formal document that contains «ـه» clitics has a register problem, not just an
 orthography one (see writing-style.md).
 
 `scripts/fa_lint.py --check` flags probable هکسره in both directions. It reports
 rather than auto-fixes, because only context decides which of two identical
-sounds the writer meant — and a wrong "fix" here changes the meaning.
+sounds the writer meant, and a wrong "fix" here changes the meaning.
 
 ## 6. Spacing hygiene
 
 - Exactly one space between words; no double spaces (common AI artifact).
 - No space inside «گیومه» : «درست»، نه « غلط ».
 - Parentheses: بیرون فاصله، داخل نه (مثل این).
-- Latin↔Persian boundary: one space — «پلتفرم WordPress برای...».
+- Latin↔Persian boundary: one space, «پلتفرم WordPress برای...».
 
 ## 7. Numbers as words
 
@@ -216,7 +216,7 @@ Formal prose: one-word numbers under eleven often spelled out (سه پیشنها
 | آنها را دیدم ولی کتابها نه | آن‌ها ... کتاب‌ها | ZWNJ before ها (if using آن‌ها style) |
 | عليرضا | علیرضا | Arabic ي |
 | لطفا | لطفاً | tanvin on Arabic loan |
-| گاهاً | گاهی | tanvin on Persian word — always wrong |
+| گاهاً | گاهی | tanvin on Persian word, always wrong |
 | دوماً | دوم اینکه / ثانیاً | same |
 | بсمت | به سمت / به‌سمت | mashed preposition |
 | "نقل قول" | «نقل قول» | گیومه |
@@ -227,12 +227,12 @@ Formal prose: one-word numbers under eleven often spelled out (سه پیشنها
 
 ## 9. Mixed Persian–English text: direction (bidi)
 
-The most visible failure in mixed text is not a spelling error — it is a line
+The most visible failure in mixed text is not a spelling error, it is a line
 that renders backwards. Readers report it as «متن چپ‌چین شده و قابل خواندن
 نیست», and they have to fix it by hand.
 
-**Why it happens.** Most surfaces that show plain text or Markdown — chat apps,
-GitHub, Telegram, note apps, Markdown previews, many editors — decide each
+**Why it happens.** Most surfaces that show plain text or Markdown, chat apps,
+GitHub, Telegram, note apps, Markdown previews, many editors, decide each
 paragraph's direction from its **first strong letter** (the Unicode bidi
 algorithm with `dir="auto"`). Persian letters are right-to-left, Latin letters
 left-to-right, while digits, spaces and punctuation are neutral and take the
@@ -278,8 +278,8 @@ Latin phrase with Persian words or punctuation, or from a Persian word ending
 in Latin punctuation. Write the run in one piece and use Persian punctuation
 after it: «از React، Vue و Svelte» (Persian «،», not «,»).
 
-**Rule 3: when a line must start with Latin** — a code identifier at the head
-of a list, a product name in a table cell, a reply that quotes a command —
+**Rule 3: when a line must start with Latin**, a code identifier at the head
+of a list, a product name in a table cell, a reply that quotes a command,
 and the output is plain text or Markdown, run:
 
 ```bash

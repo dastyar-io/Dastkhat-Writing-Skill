@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_universal.py — compile the persian-writing skill into ONE self-contained
+build_universal.py, compile the persian-writing skill into ONE self-contained
 Markdown file for chat-only AIs (ChatGPT, Gemini, any LLM without file access).
 
 Output: universal/dastkhat-writing-universal.md
@@ -20,6 +20,9 @@ PARTS = [
     ('imla-academy.md',     'Spelling: Persian Academy rules (املا)'),
     ('content-structures.md', 'Content craft: POV, structure, honesty'),
     ('neutral-documentation.md', 'Plain documentation, UI strings, error messages'),
+    ('translation.md',      'Translation EN↔FA'),
+    ('locale-dates-numbers.md', 'Locale, dates, numbers, politeness'),
+    ('iran-market-copy.md', 'Iranian market copy & microcopy'),
     ('academic.md',         'Academic writing (نگارش علمی)'),
     ('social-channels.md',  'Social channels: Telegram & Instagram'),
     ('seo-copywriting.md',  'SEO writing & copywriting'),
@@ -100,12 +103,12 @@ def main():
 
     skill = strip_frontmatter((ROOT / 'SKILL.md').read_text(encoding='utf-8'))
     skill = rewire_paths(drop_files_section(skill))
-    chunks.append('# PART 0 — Core rules and routing\n\n' + skill.strip() + '\n')
+    chunks.append('# PART 0, Core rules and routing\n\n' + skill.strip() + '\n')
 
     for i, (fname, title) in enumerate(PARTS, 1):
         body = strip_frontmatter((ROOT / 'references' / fname).read_text(encoding='utf-8'))
         body = rewire_paths(body)
-        chunks.append(f'\n\n---\n\n# PART {i} — {title}\n\n' + body.strip() + '\n')
+        chunks.append(f'\n\n---\n\n# PART {i}, {title}\n\n' + body.strip() + '\n')
 
     OUT.write_text('\n'.join(chunks), encoding='utf-8')
     n_lines = OUT.read_text(encoding='utf-8').count('\n')

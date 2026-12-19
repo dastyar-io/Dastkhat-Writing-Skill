@@ -21,7 +21,7 @@ python3 persian_cleanup.py --edit "من می روم و خانه ام و 123"
 ```
 
 **What it does:** Fixes ZWNJ, Arabic→Persian chars, digits, punctuation,
-ezafe, ellipsis, repeated marks, extra spaces — **without removing any
+ezafe, ellipsis, repeated marks, extra spaces, **without removing any
 content**. The user gets back the same text with correct Persian typography.
 
 **Why this mode:** When a user says "ویرایش" they want their text fixed,
@@ -69,7 +69,7 @@ punctuation) without removing content. LLM tokenizers handle normalized
 Persian much better than mixed-form Persian.
 
 **Why this mode:** LLMs benefit from consistent input. ZWNJ placement
-especially matters — without it, `می‌روم` may tokenize as two separate
+especially matters, without it, `می‌روم` may tokenize as two separate
 tokens `می` and `روم`, doubling the token count for verbs.
 
 ---
@@ -151,13 +151,13 @@ python3 persian_cleanup.py --normalize --use-dictionary "اللله موسسسس
 # → الله موسسه تردد
 ```
 
-Without `--use-dictionary`, the same input becomes `اله موسه ترد` — broken.
+Without `--use-dictionary`, the same input becomes `اله موسه ترد`, broken.
 
 ---
 
 ## Pattern 10: User pastes a tweet and asks for "ویرایش"
 
-**Use:** paknevis-style editorial pass. **Do NOT** strip mentions/hashtags —
+**Use:** paknevis-style editorial pass. **Do NOT** strip mentions/hashtags,
 they're part of the tweet content.
 
 ```bash
@@ -167,7 +167,7 @@ python3 persian_cleanup.py --edit "سلام @user! چطوری? #هشتگ https:/
 ```
 
 **Why this mode:** The user wants the tweet edited, not sanitized. They
-explicitly wrote the @mention and #hashtag — don't delete them.
+explicitly wrote the @mention and #hashtag, don't delete them.
 
 ---
 

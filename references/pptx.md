@@ -1,6 +1,6 @@
 # Persian PowerPoint: RTL slides with python-pptx
 
-PowerPoint has no document-level RTL switch — direction is set per paragraph
+PowerPoint has no document-level RTL switch, direction is set per paragraph
 and per run, which is why half-fixed Persian decks are so common. Every text
 frame needs the treatment below.
 
@@ -14,7 +14,7 @@ from lxml import etree
 
 def rtl_paragraph(paragraph, align=PP_ALIGN.RIGHT):
     """RTL direction + visual-right alignment for a pptx paragraph.
-    In DrawingML (unlike OOXML/docx!) algn='r' is PHYSICAL right — safe to use."""
+    In DrawingML (unlike OOXML/docx!) algn='r' is PHYSICAL right, safe to use."""
     paragraph.alignment = align
     pPr = paragraph._p.get_or_add_pPr()
     pPr.set('rtl', '1')
@@ -29,7 +29,7 @@ def fa_run(run, font='Vazirmatn', size=18, bold=False, color=None):
     cs = rPr.find(qn('a:cs'))
     if cs is None:
         cs = etree.SubElement(rPr, qn('a:cs'))
-    cs.set('typeface', font)      # complex-script typeface — REQUIRED for Persian
+    cs.set('typeface', font)      # complex-script typeface, REQUIRED for Persian
 
 def fa_text_frame(tf, font='Vazirmatn', size=18):
     """Apply to every paragraph+run in a text frame."""
@@ -67,7 +67,7 @@ buChar = etree.SubElement(pPr, qn('a:buChar')); buChar.set('char', '•')
 ```
 
 Numbered lists: `buAutoNum` renders Latin digits only. For Persian numbering,
-disable auto bullets (`a:buNone`) and prefix runs manually: «۱. »، «۲. » —
+disable auto bullets (`a:buNone`) and prefix runs manually: «۱. »، «۲. »,
 Persian digits keep the line RTL (same rule as docx).
 
 ## Tables
@@ -75,11 +75,11 @@ Persian digits keep the line RTL (same rule as docx).
 `a:tbl` has no bidiVisual equivalent that survives PowerPoint round-trips.
 Build RTL tables by **reversing column order yourself** (first data column =
 rightmost cell) and applying `rtl_paragraph`/`fa_run` to every cell. Header
-row: bold + fill; keep rows short — pptx tables don't paginate.
+row: bold + fill; keep rows short, pptx tables don't paginate.
 
 ## Fonts and delivery
 
-- Use bundled Vazirmatn (+ Lalezar for title slides) — see fonts.md pairings.
+- Use bundled Vazirmatn (+ Lalezar for title slides), see fonts.md pairings.
 - PowerPoint font embedding is flaky cross-platform (and python-pptx can't do
   it). If the deck travels beyond machines with the fonts installed, ALWAYS
   ship a PDF export alongside: install fonts (`bash scripts/install_fonts.sh`),
@@ -92,7 +92,7 @@ row: bold + fill; keep rows short — pptx tables don't paginate.
 
 Apply html-css.md rules in the source HTML: `<html dir="rtl" lang="fa">`,
 Vazirmatn @font-face, `text-align: right`, Persian digits, no letter-spacing.
-Then visually verify a rendered screenshot of at least the first 3 slides —
+Then visually verify a rendered screenshot of at least the first 3 slides,
 bidi bugs in HTML pipelines show up as scrambled punctuation at line edges.
 
 ## Checklist

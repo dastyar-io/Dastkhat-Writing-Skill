@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-download_fonts.py — fetch Persian font families into assets/fonts/.
+download_fonts.py, fetch Persian font families into assets/fonts/.
 
 NOTE: requires direct access to github.com. In sandboxed/allowlisted
-environments (e.g. Cowork) this WILL fail with 403 — that is expected: use the
+environments (e.g. Cowork) this WILL fail with 403, that is expected: use the
 fonts already bundled in assets/fonts/, or ask the user to download the release
 zip on their machine and drop it into the project folder.
 

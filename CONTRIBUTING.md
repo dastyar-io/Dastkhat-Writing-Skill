@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for looking. Bug reports and fixes are welcome — especially ones that
+Thanks for looking. Bug reports and fixes are welcome, especially ones that
 come from actually running the toolkit on real Persian text, because that is
 where the interesting failures live.
 
@@ -29,7 +29,7 @@ channels that all expect exactly that:
 
 Adding `pip install` adds a fifth channel with its own release cadence,
 its own version number and its own copy of every file. If you want it, open an
-issue and make the case first — please do not bring it as a surprise in a PR.
+issue and make the case first, please do not bring it as a surprise in a PR.
 
 **3. One copy of everything, especially the dictionary.**
 `assets/persian_words.txt` is 6.9 MB and 453,157 lines. Exactly one copy lives
@@ -97,7 +97,7 @@ your examples.
 **Do not degrade English prose to satisfy a Persian rule.** The docs are
 bilingual. An em dash between two English words is correct English; the linter
 only flags one sitting between two Persian words. If a rule fires on correct
-English, that is a bug in the rule — report it, and we will scope the rule.
+English, that is a bug in the rule, report it, and we will scope the rule.
 
 **No brands, no invented facts.** No company names, products, client counts,
 prices, statistics or hashtags, and no vocabulary specific to one industry.
@@ -132,5 +132,5 @@ python3 -m unittest discover -s tests -t .
 
 Tests live in `tests/` and never ship inside the `.skill` package. A test may
 use a dev-only library (for example `python-docx` to build a fixture), but it
-must skip cleanly when that library is missing — the toolkit itself stays
+must skip cleanly when that library is missing, the toolkit itself stays
 standard-library only.

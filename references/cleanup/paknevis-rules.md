@@ -1,10 +1,10 @@
-# paknevis Editorial Rules — Detailed Reference
+# paknevis Editorial Rules, Detailed Reference
 
 This file documents each editorial rule implemented from the paknevis project
 (<https://github.com/afshin-ir/paknevis>), with before/after examples.
 
 paknevis is a **conservative editorial pass**: it fixes Persian typography
-without removing any content. Links, mentions, hashtags, emojis — all stay
+without removing any content. Links, mentions, hashtags, emojis, all stay
 where they are. Only the *form* of the text changes.
 
 All functions below have the signature `(text: str) -> str` and are
@@ -12,7 +12,7 @@ All functions below have the signature `(text: str) -> str` and are
 
 ---
 
-## 1. ZWNJ for prefixed verbs — `fix_zwnj_verbs`
+## 1. ZWNJ for prefixed verbs, `fix_zwnj_verbs`
 
 Persian verbs with the prefix `می` / `نمی` must be joined to the verb stem
 with a **Zero-Width Non-Joiner** (ZWNJ, U+200C), not a regular space.
@@ -29,7 +29,7 @@ when a regular space is present.
 
 ---
 
-## 2. Compound-verb prefix joining — `fix_zwnj_compound_verbs`
+## 2. Compound-verb prefix joining, `fix_zwnj_compound_verbs`
 
 Some Persian verbs are formed from a preverb + verb stem, e.g. `فرا` + `گرفتن`
 = `فراگرفتن`. When written with a space, they should be **joined without
@@ -49,7 +49,7 @@ to a known verb stem when separated by a space.
 
 ---
 
-## 3. ZWNJ for comparative / superlative / plural suffixes — `fix_zwnj_suffixes`
+## 3. ZWNJ for comparative / superlative / plural suffixes, `fix_zwnj_suffixes`
 
 The comparative suffix `تر`, superlative `ترین`, and plural `ها` / `های` /
 `هایی` attach to the noun/adjective with **ZWNJ**.
@@ -64,7 +64,7 @@ The comparative suffix `تر`, superlative `ترین`, and plural `ها` / `ها
 
 ---
 
-## 4. ZWNJ for possessive enclitics — `fix_zwnj_possessives`
+## 4. ZWNJ for possessive enclitics, `fix_zwnj_possessives`
 
 Possessive enclitics (`ام`, `ات`, `اش`, `مان`, `تان`, `شان`) attach with ZWNJ.
 
@@ -78,7 +78,7 @@ Possessive enclitics (`ام`, `ات`, `اش`, `مان`, `تان`, `شان`) atta
 
 ---
 
-## 5. Arabic → Persian character mapping — `fix_arabic_chars`
+## 5. Arabic → Persian character mapping, `fix_arabic_chars`
 
 Persian uses a slightly different alphabet from Arabic. Common substitutions:
 
@@ -94,7 +94,7 @@ Persian uses a slightly different alphabet from Arabic. Common substitutions:
 
 ---
 
-## 6. Digit conversion — `convert_digits`
+## 6. Digit conversion, `convert_digits`
 
 | Input | `to="fa"` | `to="en"` | `to="ar"` |
 |-------|-----------|-----------|-----------|
@@ -108,7 +108,7 @@ English digits: `0123456789`
 
 ---
 
-## 7. English → Persian punctuation — `fix_persian_punctuation`
+## 7. English → Persian punctuation, `fix_persian_punctuation`
 
 | English | Persian | Note |
 |---------|---------|------|
@@ -123,7 +123,7 @@ multiple pairs in the same string.
 
 ---
 
-## 8. Punctuation spacing — `fix_punctuation_spacing`
+## 8. Punctuation spacing, `fix_punctuation_spacing`
 
 Removes space before punctuation and collapses multiple spaces after.
 
@@ -136,7 +136,7 @@ Removes space before punctuation and collapses multiple spaces after.
 
 ---
 
-## 9. Ezafe kasre fix — `fix_ezafe`
+## 9. Ezafe kasre fix, `fix_ezafe`
 
 The Persian ezafe (کسرهٔ اضافه) is the unstressed "of" connector. When
 written with ZWNJ + `ی`, it should use the **hamza-above form** (U+06C0:
@@ -149,7 +149,7 @@ ARABIC LETTER HEH WITH YEH ABOVE).
 
 ---
 
-## 10. Ellipsis normalization — `fix_ellipsis`
+## 10. Ellipsis normalization, `fix_ellipsis`
 
 Replaces any sequence of 3+ dots (with optional spaces between) with the
 single Unicode ellipsis character `…` (U+2026).
@@ -164,7 +164,7 @@ single Unicode ellipsis character `…` (U+2026).
 
 ---
 
-## 11. Repeated punctuation collapse — `fix_repeated_punctuation`
+## 11. Repeated punctuation collapse, `fix_repeated_punctuation`
 
 Collapses consecutive `?`, `!`, `?` (Persian), `!` (Persian), `،`, `,`, `.`
 into a single character.
@@ -181,7 +181,7 @@ Note: this function does **not** convert English `?` to Persian `؟`. Use
 
 ---
 
-## 12. Extra-space removal — `remove_extra_spaces`
+## 12. Extra-space removal, `remove_extra_spaces`
 
 Collapses multiple spaces/tabs into one, trims trailing spaces per line,
 and strips leading/trailing whitespace from the whole string. Preserves
@@ -195,7 +195,7 @@ newlines.
 
 ---
 
-## 13. Spell-check — `spellcheck`
+## 13. Spell-check, `spellcheck`
 
 Lightweight dictionary-assisted spell-checker:
 
@@ -219,7 +219,7 @@ For better coverage, replace the bundled mini-dictionary
 
 ---
 
-## 14. Full editorial pass — `edit_persian`
+## 14. Full editorial pass, `edit_persian`
 
 Applies all paknevis rules in order:
 
@@ -245,10 +245,10 @@ Optional: pass `do_spellcheck=True` to also run the spell-checker at the end.
 Persian typography has many ambiguities that machine-written text frequently
 gets wrong:
 
-* ZWNJ vs. space — wrong choice breaks word boundaries for tokenizers
-* Arabic vs. Persian characters — breaks search and deduplication
-* English vs. Persian digits — breaks numerical comparisons
-* English vs. Persian punctuation — looks wrong to native readers
+* ZWNJ vs. space, wrong choice breaks word boundaries for tokenizers
+* Arabic vs. Persian characters, breaks search and deduplication
+* English vs. Persian digits, breaks numerical comparisons
+* English vs. Persian punctuation, looks wrong to native readers
 
 The paknevis rules exist to enforce the **canonical Persian typographic
 form**. Applying them as a pre-processing step dramatically improves

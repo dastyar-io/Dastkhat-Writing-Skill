@@ -2,6 +2,13 @@
 
 Versions up to 1.4.0 are from the upstream project [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing).
 
+- **2.4.0**: Features from a survey of other Persian-writing skills.
+  New `references/translation.md` (EN↔FA routes, twelve translationese
+  pitfalls, seven review lenses, glossary rules), `references/locale-dates-numbers.md`
+  (fa-IR vs Dari, Solar Hijri dates, تومان/ریال, separators, weekend, تعارف
+  and address form) and `references/iran-market-copy.md` (claims check,
+  payment/OTP/delivery microcopy, no invented urgency). `fa_lint.py` gains
+  `--translationese`, `--json` and a `tatweel` check. Evals 5–7 added.
 - **2.3.0**: Anything important goes inside «گیومه»: key terms, names of
   buttons and menus, titles, quoted words, and the one point a sentence
   hinges on. It replaces bold and italic inside Persian sentences, applies

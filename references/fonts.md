@@ -1,8 +1,8 @@
 # Persian fonts: catalog, pairing, embedding
 
-All fonts here are SIL OFL — free for commercial use, embedding allowed.
+All fonts here are SIL OFL, free for commercial use, embedding allowed.
 Bundled families live in `assets/fonts/`. The rest need
-`scripts/download_fonts.py` (requires GitHub access — will NOT work in
+`scripts/download_fonts.py` (requires GitHub access, will NOT work in
 offline/allowlisted sandboxes; in that case use only what's bundled, or ask
 the user to drop TTFs into the project folder).
 
@@ -11,16 +11,16 @@ the user to drop TTFs into the project folder).
 | Font | Personality | Use for | Avoid for | Weights |
 |---|---|---|---|---|
 | **Dastkhat Bar** ★bundled, default display | Geometric, modern, dots merged into bars; recognizably Persian-made | Titles, headings, covers, posters, slides, social images, logos | Long body paragraphs (use Vazirmatn) | 4 bundled (Regular, Medium, Bold, Black); 9 + variable upstream |
-| **Vazirmatn** ★bundled | Neutral, clean, contemporary; the Persian Inter | Body text, UI, documents, anything | — (the safe default) | 9 (Thin–Black) |
+| **Vazirmatn** ★bundled | Neutral, clean, contemporary; the Persian Inter | Body text, UI, documents, anything |, (the safe default) | 9 (Thin–Black) |
 | **Lalezar** ★bundled | Loud, friendly, poster/tabloid display | Headlines, covers, banners, campaign titles | Body text, long headings | 1 |
-| **Shabnam** | Softer, rounder Vazir sibling | Body alternative, friendly docs | — | 5 + FD variants |
+| **Shabnam** | Softer, rounder Vazir sibling | Body alternative, friendly docs |, | 5 + FD variants |
 | **Sahel** | Modern, slightly condensed | Headings, dashboards, UI labels | Dense long-form body | 3 + FD |
 | **Samim** | Sober text face tuned for reading | Long reports, articles, books | Display sizes | 3 + FD |
 | **Parastoo** | Bookish, literary, mild serif flavor | Formal letters, literary/academic docs | Modern tech branding | 2 + FD |
 | **Tanha** | Thin, elegant, airy display | Pull quotes, elegant covers, invitations | Body text (too light) | 1 |
 | **Gandom** | Warm, rounded, approachable | Casual brochures, kids/food/lifestyle content | Corporate formal docs | 2 + FD |
 
-("FD" variants ship with built-in Farsi digit glyphs mapped to ASCII digits —
+("FD" variants ship with built-in Farsi digit glyphs mapped to ASCII digits,
 prefer real Persian digit characters instead; see orthography.md.)
 
 Sources (for `download_fonts.py` or manual download):
@@ -76,12 +76,12 @@ upstream `Webfonts/` folder with `dastkhat.css`) next to the page.
 
 ## Typography rules for Persian
 
-- **Line height:** Persian needs more leading than Latin — 1.6–2.0 in CSS,
+- **Line height:** Persian needs more leading than Latin, 1.6–2.0 in CSS,
   `line: 312+` (≥1.3) in docx, more for headings. Tight leading clips
   ascenders and dots.
 - **Size:** Persian x-height runs small; bump body ~1pt/10% over the Latin
   equivalent (11–12pt docx body, 16–18px web).
-- **Never letter-space** (`letter-spacing`/character spacing) — Persian letters
+- **Never letter-space** (`letter-spacing`/character spacing), Persian letters
   join; tracking tears the joins apart. Not even for headings. Use size/weight/
   color for emphasis instead.
 - **Never fake bold/italic.** Use real weights. Italic barely exists in Persian
@@ -96,7 +96,7 @@ upstream `Webfonts/` folder with `dastkhat.css`) next to the page.
 
 ### docx (docx-js / python-docx)
 Font name exactly as the family name: `"Vazirmatn"`, `"Lalezar"`.
-Always with `hint: "cs"` (docx-js) or `w:rFonts w:cs=` (python-docx) — see
+Always with `hint: "cs"` (docx-js) or `w:rFonts w:cs=` (python-docx), see
 docx-pdf.md. The font must be installed on the converting machine
 (`bash scripts/install_fonts.sh`) or LibreOffice substitutes DejaVu.
 
@@ -114,7 +114,7 @@ body {
 }
 ```
 Online pages can use Google Fonts (`family=Vazirmatn:wght@100..900` or
-`family=Lalezar`); offline/PDF-print pages must reference local files —
+`family=Lalezar`); offline/PDF-print pages must reference local files,
 copy them from `assets/fonts/`.
 
 ### pptx
@@ -130,5 +130,5 @@ ok = all(ord(c) in cmap for c in "•·۱۲۳؟،؛«»٪٬")
 ```
 Known result for the bundled fonts (Dastkhat Bar checked too): • · and all Persian punctuation/digits are
 present; ▪ ■ ✓ ● ◆ are NOT (they silently fall back to DejaVu in PDFs). Check
-before using anything fancier than • — `verify_pdf.py` will catch the fallback
+before using anything fancier than •, `verify_pdf.py` will catch the fallback
 after the fact, but checking first is cheaper.

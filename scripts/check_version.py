@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-check_version.py — verify the version number is identical everywhere.
+check_version.py, verify the version number is identical everywhere.
 
 Version strings live in four places that are easy to update separately and
 then forget. A mismatch is invisible until someone installs the package and
@@ -73,9 +73,9 @@ def main():
         print(f'  {k:<{width}}  {v or "NOT FOUND"}')
 
     if len(versions) == 1 and None not in found.values():
-        print(f'\nOK — every site reports {versions.pop()}')
+        print(f'\nOK, every site reports {versions.pop()}')
         return 0
-    print('\nERROR — versions disagree (or a site is missing). '
+    print('\nERROR, versions disagree (or a site is missing). '
           'Fix with: python3 scripts/check_version.py --set X.Y.Z')
     return 1
 

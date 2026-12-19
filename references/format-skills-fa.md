@@ -8,7 +8,7 @@ pptx → pptx.md; this file covers the rest.)
 ## 1. Images & posters (canvas-design skill, PIL/Pillow)
 
 Naive `draw.text(..., 'سلام دنیا')` renders Persian LEFT-to-right with
-DISCONNECTED letters — instantly, obviously broken to any reader.
+DISCONNECTED letters, instantly, obviously broken to any reader.
 
 **Check raqm first** (complex-script shaping engine in Pillow):
 
@@ -17,7 +17,7 @@ from PIL import features
 assert features.check('raqm')   # True in most modern Pillow builds
 ```
 
-**With raqm (the normal case)** — pass direction and language, anchor right:
+**With raqm (the normal case)**, pass direction and language, anchor right:
 
 ```python
 from PIL import Image, ImageDraw, ImageFont
@@ -32,9 +32,9 @@ draw.text(
 ```
 
 - Multi-line: draw each line separately (or `multiline_text` with
-  `direction='rtl'` + `align='right'`), line height ≥ 1.6 × font size —
+  `direction='rtl'` + `align='right'`), line height ≥ 1.6 × font size,
   Persian clips in tight leading.
-- Mixed Persian/Latin in one line: raqm handles bidi correctly — do NOT
+- Mixed Persian/Latin in one line: raqm handles bidi correctly, do NOT
   reverse strings manually.
 - Never letter-space; use Dastkhat Bar (`assets/fonts/DastkhatBar-Black.ttf`) for display headlines, Vazirmatn otherwise
   (fonts.md pairings apply to posters too).
@@ -50,7 +50,7 @@ shaped = get_display(arabic_reshaper.reshape('سلام دنیا'))
 draw.text((x, y), shaped, font=font)   # per line; bidi already applied
 ```
 
-These packages may not be installable in sandboxed environments — if neither
+These packages may not be installable in sandboxed environments, if neither
 raqm nor reshaper is available, render the text via HTML→screenshot instead
 of PIL.
 
@@ -85,7 +85,7 @@ c.drawRightString(page_width - margin, y, line)   # right-anchored per line
 ```
 
 Manipulating EXISTING Persian PDFs (merge/split/rotate/extract via pypdf,
-form-filling) is safe — those operations never touch text shaping.
+form-filling) is safe, those operations never touch text shaping.
 Always finish with `scripts/verify_pdf.py out.pdf --expect-font Vazirmatn`.
 
 ## 3. Excel (xlsx skill, openpyxl / pandas)
@@ -119,7 +119,7 @@ for cell in row:
 - Headers, sheet names, chart titles: Persian, Vazirmatn, bold.
 - pandas: `df.to_excel(...)` first, then reopen with openpyxl to apply
   rightToLeft + fonts + alignment (pandas can't set them).
-- Column order: with rightToLeft the first column (A) displays rightmost —
+- Column order: with rightToLeft the first column (A) displays rightmost,
   which is where Persian readers expect the first column. Write data in
   logical order and let the view mirror it.
 

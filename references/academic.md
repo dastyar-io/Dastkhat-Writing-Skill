@@ -2,14 +2,14 @@
 
 For theses (پایان‌نامه), journal papers (مقاله علمی-پژوهشی), student reports,
 technical analyses, research reviews (مرور پژوهش), and case studies
-(مطالعه موردی). Academic Persian is a *fourth register* — more formal than
+(مطالعه موردی). Academic Persian is a *fourth register*, more formal than
 business writing, but the same enemies apply: bureaucratic fossils and AI
 patterns make a paper feel machine-written, and reviewers notice.
 
-## 1. Two genre families — decide first
+## 1. Two genre families, decide first
 
 **Journal/thesis format (ساختارمند):** section names are conventional and
-expected — چکیده، مقدمه، پیشینه پژوهش، روش، یافته‌ها، بحث و نتیجه‌گیری، منابع.
+expected, چکیده، مقدمه، پیشینه پژوهش، روش، یافته‌ها، بحث و نتیجه‌گیری، منابع.
 Do NOT invent creative headings here; the convention IS the genre.
 
 **Essay/report format (تحلیل، گزارش، مطالعه موردی):** descriptive headings
@@ -22,20 +22,20 @@ that preview content beat generic labels:
 What it IS:
 - Precise, measured, impersonal-leaning. Third person or «نگارنده/پژوهشگر»؛
   first-person plural («بررسی کردیم») is accepted in modern Persian papers.
-- **Passive is legitimate here** («داده‌ها گردآوری شد»، «نشان داده شد») —
+- **Passive is legitimate here** («داده‌ها گردآوری شد»، «نشان داده شد»),
   the one register where the passive-voice warning in writing-style.md relaxes.
   Still prefer active when the agent matters.
-- Hedged claims: «به نظر می‌رسد»، «شواهد نشان می‌دهد»، «احتمالاً» — one hedge
+- Hedged claims: «به نظر می‌رسد»، «شواهد نشان می‌دهد»، «احتمالاً», one hedge
   per claim, not three (شاید بتوان گفت که احتمالاً... is AI stacking).
 - Standard scholarly formulas are FINE and expected: «هدف این پژوهش... است»،
   «در این بخش... بررسی می‌شود». Formulaic ≠ AI in this genre.
 
 What it is NOT (these stay banned even in the most formal paper):
-- می‌باشد، می‌گردد for است/می‌شود — the Academy's style guidance and every
+- می‌باشد، می‌گردد for است/می‌شود, the Academy's style guidance and every
   serious آیین نگارش condemn them. «این روش کارآمد می‌باشد» marks the text
   as bureaucratic, not scholarly.
-- لازم به ذکر است، شایان ذکر است — say the thing.
-- Significance inflation: «نقش بسزایی»، «از اهمیت ویژه‌ای برخوردار» — state
+- لازم به ذکر است، شایان ذکر است, say the thing.
+- Significance inflation: «نقش بسزایی»، «از اهمیت ویژه‌ای برخوردار», state
   the finding and its measured effect instead.
 - تعارف and reader-flattery. Academic Persian has zero تعارف.
 
@@ -96,26 +96,26 @@ compound labels.
 
 ## 4. Terminology and Latin material
 
-- First use: Persian term + Latin in parentheses or footnote —
+- First use: Persian term + Latin in parentheses or footnote,
   «یادگیریِ انتقالی (Transfer Learning)». After that, Persian term alone.
 - Use فرهنگستان equivalents where they're actually current (رایانه، داده،
-  الگوریتم is fine as-is); don't force coinages nobody uses (تارنما) — the
+  الگوریتم is fine as-is); don't force coinages nobody uses (تارنما), the
   established loan is more scholarly than a strange purism.
 - Latin abbreviations stay Latin and LTR: CNN، API، p-value. Wrap in LTR
   runs/`<bdi>` per the format references.
 - Footnotes (پانویس) are the classic Persian-academic home for Latin
-  equivalents and side notes. In docx they inherit RTL problems — each
+  equivalents and side notes. In docx they inherit RTL problems, each
   footnote paragraph needs the same bidi treatment (docx-pdf.md).
 
 ## 5. Citations and references
 
-- In-text: (نویسنده، سال) for Persian sources — (کریمی، ۱۴۰۲)؛ Latin sources
-  stay Latin — (Esteva et al., 2017). Page for direct quotes:
+- In-text: (نویسنده، سال) for Persian sources, (کریمی، ۱۴۰۲)؛ Latin sources
+  stay Latin, (Esteva et al., 2017). Page for direct quotes:
   (کریمی، ۱۴۰۲، ص. ۴۵). Direct quotes in «گیومه».
 - Reference list (منابع): Persian sources first (alphabetical by surname),
   then Latin sources. Persian dates in هجری شمسی as published; don't convert.
 - Never fabricate sources. If the user hasn't supplied references, write
-  the citation slots as placeholders — «(منبع؟)» — and tell them; an invented
+  the citation slots as placeholders, «(منبع؟)», and tell them; an invented
   DOI is fatal in this genre. Vague authority («کارشناسان معتقدند») is
   doubly banned in academic text.
 
@@ -216,7 +216,7 @@ paraphrase, qualifiers kept, and a flag column.
   Keep the whole expression in one LTR run so bidi doesn't scramble it.
 - Formulas: LTR blocks (dir="ltr" / LTR paragraph), numbered «رابطه‌ی ۱».
 - Tables: «جدول ۱: عنوان» ABOVE the table, «شکل ۱: عنوان» BELOW the figure.
-  Caption paragraphs get keepNext (caption never strands on the wrong page) —
+  Caption paragraphs get keepNext (caption never strands on the wrong page),
   see docx-pdf.md.
 
 ## 7. Structure conventions (journal/thesis format)
@@ -224,7 +224,7 @@ paraphrase, qualifiers kept, and a flag column.
 - **چکیده:** ۱۵۰–۳۰۰ words, one paragraph: مسئله ← روش ← یافته‌ی اصلی ←
   نتیجه. No citations, no abbreviations, findings in past tense.
 - **واژگان کلیدی:** ۳–۶ terms, separated by «؛».
-- **مقدمه:** funnel — the problem, what's known, the gap, «هدف این پژوهش».
+- **مقدمه:** funnel, the problem, what's known, the gap, «هدف این پژوهش».
 - **روش:** replicable detail; passive natural here.
 - **یافته‌ها:** report, don't interpret; every claim tied to a table/figure/test.
 - **بحث:** interpret against the literature; limitations (specific);
@@ -310,7 +310,7 @@ journals differ: some permit AI assistance for language editing, some require a
 declaration, some prohibit it for substantive drafting. Find the actual policy
 (شیوه‌نامه‌ی دانشگاه، راهنمای نویسندگان مجله) and follow it. Writing help that
 is disclosed where disclosure is required stays honest; the same help concealed
-does not. This skill improves the writing — it does not launder authorship, and
+does not. This skill improves the writing, it does not launder authorship, and
 the techniques for disguising it (invisible characters, homoglyphs, injected
 errors) are not here and should not be sought elsewhere.
 
@@ -321,8 +321,8 @@ writing in English are hit hardest: one study of seven detectors measured a
 evaluation of 14 tools found none reached 80% accuracy, and several major
 universities withdrew from these tools over reliability concerns. A score is a
 style guess, never evidence of authorship. Anyone facing such an accusation
-should present drafts, notes, version history and sources — the ordinary
-evidence of having done the work — rather than trying to satisfy the tool.
+should present drafts, notes, version history and sources, the ordinary
+evidence of having done the work, rather than trying to satisfy the tool.
 
 ## 10. Checklist before delivering academic text
 

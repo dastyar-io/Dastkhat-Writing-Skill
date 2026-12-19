@@ -32,7 +32,7 @@ question first. Full rules in Part 1.
 
 ---
 
-# PART 0 — Core rules and routing
+# PART 0, Core rules and routing
 
 # Dastkhat (دستخط): Persian Writing & RTL Documents
 
@@ -41,7 +41,7 @@ documentation mode.
 
 Two failure modes make Persian output look machine-made, and they are independent:
 
-1. **The prose sounds like AI.** Technically correct, but stiff, کتابی, inflated —
+1. **The prose sounds like AI.** Technically correct, but stiff, کتابی, inflated,
    no Iranian would write it that way.
 2. **The layout betrays the text.** Persian rendered left-aligned, Arabic ي/ك glyphs,
    Latin digits breaking RTL flow, headings orphaned at page bottoms, fonts falling
@@ -61,6 +61,9 @@ read the reference file for your output format before generating anything.
 | Docs, README, user guides, UI strings, error messages, help center, policies | the «Plain documentation, UI strings, error messages» part below |
 | Academic: paper, thesis, report, مقاله/پایان‌نامه | the «Academic writing (نگارش علمی)» part below |
 | Educational/technical content, docs, product pages, how-to | the «Content craft: POV, structure, honesty» part below |
+| Translating EN↔FA, reviewing a translation, term lookup | the «Translation EN↔FA» part below |
+| Dates, prices, تومان/ریال, digits/separators, fa-IR vs Dari, تعارف | the «Locale, dates, numbers, politeness» part below |
+| Product/ad/offer copy, payment/OTP/delivery microcopy for Iran, claims check | the «Iranian market copy & microcopy» part below |
 | Telegram, Instagram, captions, carousels, reels, stories | the «Social channels: Telegram & Instagram» part below |
 | SEO content, blog for search, landing/ad copy, کپشن فروش | the «SEO writing & copywriting» part below |
 | Cleanup/normalize/spell-check existing text (ویرایش، پاکسازی) | the Orthography part (script docs ship with the full package) |
@@ -70,20 +73,20 @@ read the reference file for your output format before generating anything.
 | HTML, email templates, HTML→PDF | the «HTML / CSS / email» part below |
 | Images/posters (PIL), new PDFs (reportlab), Excel | the «Images, reportlab PDFs, Excel» part below |
 
-**Visual neutrality — read before copying any code example.** This skill styles
-NOTHING. It governs direction, spacing, fonts-for-shaping and text — never
+**Visual neutrality, read before copying any code example.** This skill styles
+NOTHING. It governs direction, spacing, fonts-for-shaping and text, never
 colors, accent bars, card backgrounds, or a house look. Every hex, border, and
 fill in the code examples is a stand-in written in plain grey/black; they exist
 to show WHERE a property goes, not what value to use. Default output is black
 text on default background, no accent color. Take colors and visual form ONLY
 from: the user's explicit request, an attached brand/theme skill, or an input
 template being matched. Absent those, do not invent a palette and do not carry
-one over from example to example — unstyled is the correct default, and a
+one over from example to example, unstyled is the correct default, and a
 surprise purple heading is a bug.
 
 This skill composes with the general docx/pptx/pdf skills: those handle file
 mechanics; this one overrides and extends them for Persian. When both disagree
-about RTL behavior, this skill wins — its rules come from debugging real Persian
+about RTL behavior, this skill wins, its rules come from debugging real Persian
 documents. If another active skill or the user specifies particular fonts or
 colors, those win on aesthetics; this skill still governs RTL mechanics and
 orthography. This skill itself is brand-neutral: colors in the code examples are
@@ -111,18 +114,18 @@ Full guide in the «Writing style: registers & de-AI-ing» part below. The core 
    - Never mix styles inside one text (را/رو، می‌شود/میشه).
 2. **Ban the bureaucratic tells:** می‌باشد، لازم به ذکر است، در راستای،
    از اهمیت ویژه‌ای برخوردار است، نقش بسزایی ایفا می‌کند.
-3. **Ban the AI tells:** em dashes (—), rule-of-three triads (سریع، آسان و مطمئن),
+3. **Ban the AI tells:** em dashes, rule-of-three triads (سریع، آسان و مطمئن),
    نه تنها ... بلکه, tacked-on «که نشان‌دهنده‌ی ... است», vague «کارشناسان معتقدند»,
    generic «در دنیای امروز» openers, «در نهایت می‌توان گفت» closers.
 4. **Hold one point of view.** Explain facts impersonally, address the reader
-   directly (the verb carries it — don't repeat «شما»), and use «ما» only for
+   directly (the verb carries it, don't repeat «شما»), and use «ما» only for
    what the organization actually did or is responsible for. Sliding between
    the three inside one section is the most common flaw in Persian brand
-   content — content-structures.md §1.
+   content, content-structures.md §1.
 5. **Separate teaching from selling.** The explanation must be worth reading
    without buying anything: state the problem before the product, never hide
    the main answer, tie each feature to a checkable result, and never delete
-   limitations or prerequisites — they are what make the rest believable.
+   limitations or prerequisites, they are what make the rest believable.
 6. **Claim only what the source supports.** Distinguish واقعیت / نظر /
    پیش‌بینی / ادعا; never invent a statistic, version, price, or quote to fill
    a section; surface contradictions instead of silently resolving them; ask
@@ -134,20 +137,20 @@ Full guide in the «Writing style: registers & de-AI-ing» part below. The core 
    وجود ندارد» instead of folding it in (academic.md §5.5).
 7. **The native test:** would an Iranian screenshot this as «متن هوش مصنوعی»?
    If yes, rewrite before delivering. Two properties cause most of it:
-   *predictability* (the expected collocation every time — اهمیتِ ویژه، نقشِ
+   *predictability* (the expected collocation every time, اهمیتِ ویژه، نقشِ
    بسزا) and *uniformity* (every sentence 15–20 words, every paragraph the same
    weight). Real specifics create real variation; `fa_lint.py --check --rhythm`
-   flags flat rhythm, but lexical tells matter far more — writing-style.md §3.5.
+   flags flat rhythm, but lexical tells matter far more, writing-style.md §3.5.
    The goal is prose that is genuinely better, not prose tuned to a detector:
    AI detectors are unreliable and falsely flag second-language writers at very
    high rates, and this skill never helps disguise authorship (§3.6).
-8. **Numbers, punctuation, spacing** must be Persian — next section.
+8. **Numbers, punctuation, spacing** must be Persian, next section.
 
 ## Orthography: non-negotiables
 
 Full rules in the «Orthography (نگارش و رسم‌الخط)» part below. These apply to every deliverable:
 
-1. **ZWNJ (نیم‌فاصله, U+200C)** — می‌شود نه می شود؛ کتاب‌ها نه کتاب ها؛
+1. **ZWNJ (نیم‌فاصله, U+200C)**, می‌شود نه می شود؛ کتاب‌ها نه کتاب ها؛
    بزرگ‌تر، خانه‌ام، به‌عنوان. In code: `‌` or HTML `&zwnj;`.
 2. **Persian characters only:** ی (U+06CC) not ي، ک (U+06A9) not ك.
 3. **Persian digits** ۰۱۲۳۴۵۶۷۸۹ inside Persian text. Latin digits stay in URLs,
@@ -160,15 +163,15 @@ Full rules in the «Orthography (نگارش و رسم‌الخط)» part below. 
    sentences. Mark a thing once, at its first or most important mention, and
    at most one or two per sentence. Never edit or remove existing «» when
    rewriting someone's text. Full rules: orthography.md §4.1.
-4b. **هکسره** — never write the ezafe kasre as «ـه»: «کتابِ من»، not «کتابه من».
+4b. **هکسره**, never write the ezafe kasre as «ـه»: «کتابِ من»، not «کتابه من».
    The «ـه» ending is only the colloquial «است» («این کتابه» = این کتاب است).
    Test by substituting «است»; if the sentence breaks, you need a kasre.
-   Iranians treat this error as a mark of carelessness — orthography.md §5.1.
-5. **No em/en dashes** in Persian prose — use «،» or restructure.
+   Iranians treat this error as a mark of carelessness, orthography.md §5.1.
+5. **No em/en dashes** in Persian prose, use «،» or restructure.
 6. **Never letter-space Persian** (it breaks letter joining), never fake bold/italic.
 7. **Never start a Persian line with a Latin word.** Chat apps, GitHub, Telegram
    and most editors set each paragraph's direction from its FIRST letter, so
-   «React یک کتابخانه است.» renders left-to-right — wrong alignment, the period
+   «React یک کتابخانه است.» renders left-to-right, wrong alignment, the period
    on the wrong side, words scrambled. This covers every sentence, bullet,
    heading, table cell and caption. Lead with a Persian word instead:
    «کتابخانه‌ی React…»، «ابزار Docker…»، «دستور `npm install`…».
@@ -176,16 +179,18 @@ Full rules in the «Orthography (نگارش و رسم‌الخط)» part below. 
    `persian_cleanup.py --bidi` adds an invisible direction mark. Full rules:
    orthography.md §9.
 
-Two scripts enforce this mechanically — use both before delivering Persian text:
+Two scripts enforce this mechanically, use both before delivering Persian text:
 
 ```bash
 # 1. FIX: paknevis-style editorial pass (ZWNJ, chars, digits, punctuation, گیومه)
 python3 the persian_cleanup script (full package; chat-only AIs apply the equivalent rules manually) --edit --in text.md --out text.md
 # 2. LINT: report what still needs contextual judgment (dashes, میشود forms,
-#    fake tanvin, register issues) — fix these by hand
+#    fake tanvin, register issues), fix these by hand
 python3 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check text.md            # خودمونی (default)
 # python3 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check --style mamooli text.md   # معمولی
 # python3 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check --style rasmi text.md     # رسمی
+# python3 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check --translationese text.md  # translated text / copy review
+# python3 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check --json text.md            # machine-readable report
 ```
 
 `--edit` is safe on structured files. Fenced code blocks, inline code and table
@@ -194,7 +199,7 @@ indentation is never collapsed. This matters because Persian typography rules
 are correct for prose and destructive in code: they would turn `"text"` into
 `«text»`, rewrite ASCII digits as Persian, and flatten the spacing a table's
 columns rely on. Pass `protect_code=False` (Python API) only if you truly want
-those rules applied everywhere. Keep the file in version control either way —
+those rules applied everywhere. Keep the file in version control either way,
 the tool is careful, not omniscient.
 
 `persian_cleanup.py` is a full toolkit (paknevis + davat merged): aggressive
@@ -207,7 +212,7 @@ applies the خانهٔ ezafe style; drop `fix_ezafe` from `--steps` to keep خا
 
 ## Fonts
 
-Bundled in `assets/fonts/` (SIL OFL — free for commercial use):
+Bundled in `assets/fonts/` (SIL OFL, free for commercial use):
 
 - **Dastkhat Bar**: the default for anything visual: titles, headings,
   covers, posters, slides, social images, logos. Its geometric dots merge
@@ -223,14 +228,14 @@ brand kit or template always wins. Font names and weights per format:
 the «Fonts» part below («Dastkhat Bar»).
 
 Other families (Shabnam, Sahel, Samim, Parastoo, Tanha, Gandom) and pairing advice:
-the «Fonts» part below. In offline sandboxes only bundled fonts exist —
+the «Fonts» part below. In offline sandboxes only bundled fonts exist,
 the download_fonts script (full package; chat-only AIs apply the equivalent rules manually) works only where GitHub is reachable.
 
 **Before any docx→PDF or pptx→PDF conversion, install the fonts:**
 
 ```bash
 bash the install_fonts script (full package; chat-only AIs apply the equivalent rules manually)   # copies assets/fonts → ~/.fonts, runs fc-cache
-fc-list | grep -i vazir         # verify — else LibreOffice silently falls back
+fc-list | grep -i vazir         # verify, else LibreOffice silently falls back
 ```
 
 Skipping this is the #1 cause of broken Persian PDFs: conversion "succeeds" but
@@ -245,11 +250,11 @@ Format-specific recipes live in the reference files. The universal ones:
 2. Every Persian run: `rightToLeft: true` + font with `hint: "cs"` (Complex Script).
 3. Every section: `bidi: true`. Tables that must flow right-to-left:
    `visuallyRightToLeft: true`.
-4. **Persian digits in numbered content** — a Latin "1." flips the paragraph LTR.
+4. **Persian digits in numbered content**, a Latin "1." flips the paragraph LTR.
    Corollary for docx: never use the built-in `List Number`/`List Bullet` styles.
    Their markers live in `numbering.xml`, which has no bidi and renders Latin
    `1.` on the wrong side plus an OpenSymbol bullet that breaks font embedding.
-   Write markers as ordinary runs («۱.  », «•  ») — docx-pdf.md §6.1.
+   Write markers as ordinary runs («۱.  », «•  »), docx-pdf.md §6.1.
 5. **Fix the document defaults before adding content.** python-docx starts from
    a Latin template: `styles.xml` has no Persian font and Word's Heading styles
    carry a blue color you never asked for. Run `persianize_styles(doc)` from
@@ -281,7 +286,7 @@ python3 the verify_pdf script (full package; chat-only AIs apply the equivalent 
 
 `verify_docx.py` exists because setting an RTL flag and that flag reaching the
 XML are different things: libraries drop `bidi` from section properties, and
-OOXML requires `<w:bidi/>` to be the FIRST child of `<w:sectPr>` — appended
+OOXML requires `<w:bidi/>` to be the FIRST child of `<w:sectPr>`, appended
 anywhere else, renderers ignore it. Verify the artifact, never the source code.
 
 It also guards the package itself: `[Content_Types].xml` must be the first ZIP
@@ -292,7 +297,7 @@ document. Details and the already-corrupt-file procedure: docx-pdf.md §4.5.
 
 It checks: near-empty pages, "undefined"/template leaks, non-embedded or fallback
 fonts, Arabic ي/ك in extracted text, and page count. Fix every warning, regenerate,
-re-verify. For prose, re-read your final text against the native test — one pass of
+re-verify. For prose, re-read your final text against the native test, one pass of
 `persian_cleanup.py --edit` + `fa_lint.py --check` plus one honest read-aloud
 catches most disasters.
 
@@ -300,7 +305,7 @@ catches most disasters.
 
 ---
 
-# PART 1 — Styles: خودمونی (default), معمولی, رسمی
+# PART 1, Styles: خودمونی (default), معمولی, رسمی
 
 # سه سبک دستخط: خودمونی، معمولی، رسمی
 
@@ -418,13 +423,13 @@ rewrite the whole text in the new style, not just a few words. Convert every
 
 ---
 
-# PART 2 — Writing style: registers & de-AI-ing
+# PART 2, Writing style: registers & de-AI-ing
 
 # Persian writing style: registers and de-AI-ing
 
 AI Persian fails in a specific way: it is *too correct*. Too formal, too کتابی,
 inflated with ceremony that no working Iranian writer uses. The fix is not
-"be casual everywhere" — a slangy proposal is as wrong as a bureaucratic
+"be casual everywhere", a slangy proposal is as wrong as a bureaucratic
 Instagram caption. The fix is: pick the right register, then strip the tells.
 
 ## Part 1: Register detection
@@ -466,17 +471,17 @@ Cues that flip toward casual: کپشن، استوری، پست اینستا، ت
 
 ### نامه اداری conventions (Formal-اداری)
 
-Persian administrative letters have fixed furniture — using it correctly IS
+Persian administrative letters have fixed furniture, using it correctly IS
 the register:
 
 - **Structure:** موضوع (one line) ← گیرنده با سمت ← «با سلام و احترام؛» ←
   body (short, one request per letter) ← closing formula ← نام، سمت، تاریخ.
 - **Honorifics:** جناب آقای / سرکار خانم + [دکتر/مهندس] + surname;
   «مدیریت محترم ...»، «ریاست محترم ...». Never تو، never first names.
-- **Openers:** «با سلام و احترام؛» or «احتراماً، به استحضار می‌رساند...» —
+- **Openers:** «با سلام و احترام؛» or «احتراماً، به استحضار می‌رساند...»,
   one احتراماً maximum; stacking ceremony reads as parody.
 - **Closers:** «با تشکر و احترام»، «پیشاپیش از همکاری شما سپاسگزارم».
-- Body verbs stay است/می‌شود (NOT می‌باشد — even اداری doesn't excuse it;
+- Body verbs stay است/می‌شود (NOT می‌باشد, even اداری doesn't excuse it;
   it only feels mandatory because bad letters normalized it).
 - Requests: «خواهشمند است دستور فرمایید...» is the standard polite-request
   formula and is correct here, though it would be fossil anywhere else.
@@ -486,7 +491,7 @@ the register:
 Formal Persian does NOT mean bureaucratic Persian. The models default to اداری
 ceremony; real professional writing is closer to a smart person talking carefully:
 
-- **است، شد، کرد** — never می‌باشد، گردید، به عمل آورد. The می‌باشد register is
+- **است، شد، کرد**, never می‌باشد، گردید، به عمل آورد. The می‌باشد register is
   a government-office fossil; in a proposal it reads as either lazy or machine.
 - Short sentences. One idea per sentence. Persian tolerates long chains of
   که-clauses; readers don't.
@@ -496,7 +501,7 @@ ceremony; real professional writing is closer to a smart person talking carefull
 - Warmth is allowed. تعارف is allowed in openings/closings of letters
   (یک سطر، نه یک بند). Flattery-padding is not.
 
-**The warmth trap — «انسانی» یعنی روان، نه خودمونی.** Over-correcting away from
+**The warmth trap, «انسانی» یعنی روان، نه خودمونی.** Over-correcting away from
 کتابی lands in colloquial idiom, which in a proposal or contract reads as
 unprofessional to exactly the client you're trying to win. In proposals,
 contracts, invoices, official letters and reports, these do NOT belong:
@@ -505,7 +510,7 @@ contracts, invoices, official letters and reports, these do NOT belong:
   «رهایتان نمی‌کنیم» (→ همراهتان می‌مانیم)، «نه آخر کار» (→ و به پایان پروژه
   موکول نمی‌شود)، «پیش خودتان می‌ماند» (→ در اختیار خودتان باقی می‌ماند)
 - Spoken sentence shapes: «همین هفته یک جلسه بگذاریم» → «پیشنهاد می‌کنیم همین
-  هفته جلسه‌ای کوتاه برگزار شود» — the suggestion stays, the register rises.
+  هفته جلسه‌ای کوتاه برگزار شود», the suggestion stays, the register rises.
 - Where warmth in a formal document actually comes from: short clear sentences،
   concrete numbers، direct «شما»، and ONE warm line in the closing. Not chatty
   idioms scattered through the body.
@@ -535,7 +540,7 @@ For social/chat contexts, written Persian mirrors speech:
   strangers is rude; overusing formal شما forms with friends is cold.
 - **تعارف:** exists even casually («قابلی نداره»، «مخلصیم») but one beat of it.
   Don't stack three politeness rituals in a DM.
-- **هکسره — the error that undoes everything else.** Colloquial writing is
+- **هکسره, the error that undoes everything else.** Colloquial writing is
   exactly where the «ـه» clitic (= است) lives, so it is also where writers
   collide it with the ezafe kasre. «این کتابه» (this is a book) is right;
   «کتابه من» is wrong and should be «کتابِ من». One هکسره in an Instagram
@@ -548,22 +553,22 @@ and hold it. (Exception: quoting someone's speech inside formal text.)
 
 Brand-fact rule (all registers, especially marketing copy): use only facts the
 user or their brief actually provides. Never invent stats, years of experience,
-client counts, partner names, or hashtags — an invented «۹۷٪ رضایت» or a brand
+client counts, partner names, or hashtags, an invented «۹۷٪ رضایت» or a brand
 hashtag the user never asked for damages trust more than a plain sentence. No
 facts available? Write generic-but-concrete claims and tell the user which
-blanks to fill. The full discipline — separating واقعیت from نظر, پیش‌بینی and
-ادعا, and what to do with contradictory sources — is in content-structures.md §3.
+blanks to fill. The full discipline, separating واقعیت from نظر, پیش‌بینی and
+ادعا, and what to do with contradictory sources, is in content-structures.md §3.
 
 Point of view is a separate axis from register, and an easy one to get wrong:
 impersonal for facts and mechanisms, second person for what the reader does
-(the verb alone — repeating «شما» reads as translated English), «ما» only for
+(the verb alone, repeating «شما» reads as translated English), «ما» only for
 the organization's own actions and responsibilities. See content-structures.md
 §1 for the full table; social-channels.md covers what changes per channel.
 
-## Part 2: Persian AI tells — find and rewrite
+## Part 2: Persian AI tells, find and rewrite
 
 These are the patterns that make Iranian readers say «اینو ربات نوشته». Scan for
-every one; rewrite, don't delete — keep the meaning, lose the tell. Watch for
+every one; rewrite, don't delete, keep the meaning, lose the tell. Watch for
 **clusters**: one «همچنین» is fine; همچنین + می‌باشد + «در دنیای امروز» is a confession.
 
 ### T1. می‌باشد disease (copula inflation)
@@ -571,7 +576,7 @@ The single loudest tell. Also: به شمار می‌رود، محسوب می‌�
 قرار دارد (for است), گردیده است.
 
 > ❌ وردپرس یکی از محبوب‌ترین سیستم‌های مدیریت محتوا می‌باشد و ابزاری قدرتمند محسوب می‌شود.
-> ✅ وردپرس محبوب‌ترین سیستم مدیریت محتواست — قدرتش هم دقیقاً از همین‌جا می‌آید.
+> ✅ وردپرس محبوب‌ترین سیستم مدیریت محتواست, قدرتش هم دقیقاً از همین‌جا می‌آید.
 
 ### T2. Ceremonial filler announcements
 لازم به ذکر است که، شایان ذکر است، قابل توجه است که، همان‌طور که می‌دانید،
@@ -586,7 +591,7 @@ The single loudest tell. Also: به شمار می‌رود، محسوب می‌�
 with the concrete claim.
 
 > ❌ سئو نقش بسزایی در موفقیت کسب‌وکار شما ایفا می‌کند.
-> ✅ اگر در نتایج گوگل دیده نشوید، مشتری هم ندارید — سئو یعنی همین.
+> ✅ اگر در نتایج گوگل دیده نشوید، مشتری هم ندارید, سئو یعنی همین.
 
 ### T4. Generic openers and closers
 Openers: در دنیای امروز، در عصر دیجیتال، امروزه با پیشرفت تکنولوژی، با گسترش
@@ -605,7 +610,7 @@ Openers: در دنیای امروز، در عصر دیجیتال، امروزه 
 > هزار سفارش دارند.
 
 ### T7. Rule of three
-سریع، آسان و مطمئن؛ طراحی، توسعه و پشتیبانی — the triad rhythm is an AI
+سریع، آسان و مطمئن؛ طراحی، توسعه و پشتیبانی, the triad rhythm is an AI
 fingerprint in Persian exactly as in English. Two items, or four, or one
 developed idea.
 
@@ -615,19 +620,19 @@ sentence ends. State the positive claim plainly.
 
 ### T9. Tacked-on analysis clauses (the -ing disease in Persian)
 که نشان‌دهنده‌ی ... است، که بیانگر ... می‌باشد، که حاکی از ... است،
-که گواهی است بر — fake depth suffixes. If the analysis matters, give it its
+که گواهی است بر, fake depth suffixes. If the analysis matters, give it its
 own sentence with evidence; usually, delete.
 
 ### T10. Vague authority
-کارشناسان معتقدند، مطالعات نشان می‌دهد، تحقیقات ثابت کرده — with no named
+کارشناسان معتقدند، مطالعات نشان می‌دهد، تحقیقات ثابت کرده, with no named
 source. Name it (طبق گزارش ۲۰۲۴ Semrush...) or drop the appeal.
 
 ### T11. False ranges
-«از طراحی سایت گرفته تا سئو و تولید محتوا» when the items aren't on any scale —
+«از طراحی سایت گرفته تا سئو و تولید محتوا» when the items aren't on any scale,
 just list the services.
 
 ### T12. Em dashes and English punctuation rhythm
-Persian prose traditionally has no em dash; ChatGPT-style «متن — توضیح — ادامه»
+Persian prose traditionally has no em dash; ChatGPT-style «متن, توضیح, ادامه»
 is a hard tell. Use «،»، «؛»، parentheses، or a new sentence. (This file uses
 one for contrast; your deliverables get zero.)
 
@@ -642,25 +647,25 @@ an Iranian didn't write it.
 connects naturally with و، هم، تازه (casual), or nothing.
 
 ### T15. Fake tanvin words
-گاهاً، دوماً، ناچاراً — tanvin on Persian words is wrong (tanvin is Arabic
+گاهاً، دوماً، ناچاراً, tanvin on Persian words is wrong (tanvin is Arabic
 morphology). Use گاهی، دوم اینکه، به‌ناچار. (Real Arabic loans keep it:
 واقعاً، حتماً، اصلاً، لطفاً.)
 
 ### T16. Bold-header bullet lists
 The «**سرعت بالا:** توضیح» list format is ChatGPT furniture. In prose
-deliverables, write paragraphs. Bullets only when the content is truly a list —
+deliverables, write paragraphs. Bullets only when the content is truly a list,
 and then plain bullets, no bold-colon headers. To mark what matters inside
 a sentence, put it in «گیومه» (orthography.md §4.1), not in bold.
 
 ### T17. Sycophantic chat residue
-سؤال بسیار خوبی است!، البته!، خوشحال می‌شوم کمک کنم، امیدوارم مفید بوده باشد —
+سؤال بسیار خوبی است!، البته!، خوشحال می‌شوم کمک کنم، امیدوارم مفید بوده باشد,
 chatbot correspondence pasted into content. Delete on sight.
 Same for instruction echoes: طبق درخواست، بر اساس توضیحات شما، مطابق دستور
-ارائه‌شده — the text answers a prompt nobody else can see.
+ارائه‌شده, the text answers a prompt nobody else can see.
 
-### T18. Universal tells (from the English humanizer — they transfer)
+### T18. Universal tells (from the English humanizer, they transfer)
 Elegant variation (وب‌سایت/سایت/پلتفرم/پورتال cycling for one thing);
-passive hiding the actor (تصمیم گرفته شد — by whom?); excessive hedging
+passive hiding the actor (تصمیم گرفته شد, by whom?); excessive hedging
 (شاید بتوان گفت که احتمالاً); staccato manufactured drama; aphorism formulas
 («سئو زبانِ اعتماد است»); emojis decorating headings; Title Case in Latin
 brand names mid-Persian is fine, but no ALL-CAPS shouting.
@@ -668,18 +673,18 @@ brand names mid-Persian is fine, but no ALL-CAPS shouting.
 ## Part 3: What NOT to flag
 
 - **Correct formal Persian is not a tell.** A contract in proper formal register
-  is supposed to be formal — just not می‌باشد-formal.
+  is supposed to be formal, just not می‌باشد-formal.
 - **تعارف is human.** One line of «با احترام» or «قربان شما» in a letter is
   culture, not AI. Only flag stacked, empty ceremony.
-- **Poetry and literary prose** play by their own rules — سعدی gets to use
+- **Poetry and literary prose** play by their own rules, سعدی gets to use
   constructions a proposal can't. Don't "humanize" quoted poetry, آیات, titles,
   or proper names. Never edit inside quotations.
 - **Loanwords are normal.** Iranians say آپدیت، پیج، استوری، دیجیتال مارکتینگ.
   Forcing pure-Persian coinages (تارنما for سایت) sounds weirder than the loan.
-- **One همچنین, one خیلی, one exclamation** — isolated instances mean nothing.
+- **One همچنین, one خیلی, one exclamation**, isolated instances mean nothing.
   Look for clusters.
 
-## Part 3.5: Why machine prose reads flat — the underlying mechanism
+## Part 3.5: Why machine prose reads flat, the underlying mechanism
 
 T1–T18 are symptoms. Two properties of how language models generate text
 explain most of them, and knowing the cause lets you fix cases the list doesn't
@@ -691,11 +696,11 @@ one. In Persian this surfaces as the safe collocation every single time:
 «اهمیت» always arriving with «ویژه‌ای»، «نقش» with «بسزایی»، «تیم» with
 «مجرب». Nothing is wrong with any one of them; the tell is that no phrase ever
 surprises. A human writer, even a careful one, occasionally reaches for the
-less obvious word — and that irregularity is what reads as a person thinking.
+less obvious word, and that irregularity is what reads as a person thinking.
 
 **Uniformity (burstiness).** Human writing varies: a 6-word sentence next to a
 30-word one, a two-line paragraph after a dense one, a section that runs long
-because the idea deserved it. Generated text clusters in a narrow band —
+because the idea deserved it. Generated text clusters in a narrow band,
 sentences mostly 15–20 words, paragraphs of equal weight, sections of equal
 length, every list with the same number of items. The prose has no dynamics.
 
@@ -715,12 +720,12 @@ which is the change a reader actually feels. A text with perfect variance and
 use rhythm to catch what's left.
 
 **What actually creates variation** is having something specific to say. Uneven
-sentences are a *consequence* of real content — a precise number, a caveat, an
+sentences are a *consequence* of real content, a precise number, a caveat, an
 aside, a change of mind mid-paragraph. Padding a draft with artificially short
 sentences produces staccato drama (T18), not humanity. Write the specifics and
 the rhythm follows.
 
-## Part 3.6: About AI detectors — what to tell a client, and what not to chase
+## Part 3.6: About AI detectors, what to tell a client, and what not to chase
 
 Persian writers, and Iranians writing in English, get caught by these tools
 disproportionately, so the facts matter:
@@ -728,7 +733,7 @@ disproportionately, so the facts matter:
 - A 2023 evaluation of 14 detection tools found **all scored under 80% accuracy,
   and only 5 above 70%**; accuracy degrades further on paraphrased text.
 - **Non-native English writers are falsely flagged at an average rate of 61.3%**
-  in one study of seven detectors — a system that flags most second-language
+  in one study of seven detectors, a system that flags most second-language
   writing as machine-written is not measuring what it claims to.
 - Reported false-positive rates run as high as 50% in journalistic testing, and
   differ by writer demographic (20% for Black students vs 7% for white students
@@ -739,23 +744,23 @@ disproportionately, so the facts matter:
 
 Three practical consequences:
 
-1. **Never treat a detector score as evidence** — of your text or anyone's.
+1. **Never treat a detector score as evidence**, of your text or anyone's.
    It is a probabilistic guess about style, not a finding about authorship.
 2. **Don't rewrite good Persian to please a tool.** Chasing a score pushes
-   writers toward deliberately clumsy prose, which is worse for the reader —
+   writers toward deliberately clumsy prose, which is worse for the reader,
    the only audience that matters.
 3. **If a client or institution raises a false flag**, the evidence above is the
    answer: point to the measured false-positive rates for second-language
    writers and to the institutions that abandoned these tools.
 
 **The boundary this skill holds.** Everything here is aimed at prose that is
-genuinely better — specific, varied, honest, in the right register. That is
+genuinely better, specific, varied, honest, in the right register. That is
 also, incidentally, prose that reads as human, because it is written like one.
 What this skill will not do is help misrepresent authorship: no invisible
 characters, no homoglyph substitution, no watermark stripping, no injected
 typos. Those tricks damage the text, help no reader, and in a context where
-disclosure is required — a thesis, a journal submission, a client contract, an
-employer's AI policy — the honest move is to follow that policy and say what
+disclosure is required, a thesis, a journal submission, a client contract, an
+employer's AI policy, the honest move is to follow that policy and say what
 was AI-assisted. Improving writing and hiding its origin are different jobs;
 this skill does the first.
 
@@ -776,25 +781,25 @@ protect them through the rewrite.
    Name the remaining tells honestly.
 5. Rewrite into the final. Deliver only the final unless asked for the audit.
 
-### Worked example (formal-but-human — **website copy**, the loosest end of
+### Worked example (formal-but-human, **website copy**, the loosest end of
 this register; a proposal would keep the same directness but formal vocabulary
-throughout — see the warmth-trap list above)
+throughout, see the warmth-trap list above)
 
 **Before (AI):**
 > در دنیای امروز، داشتن وب‌سایت از اهمیت ویژه‌ای برخوردار می‌باشد. وب‌سایت نه
 > تنها ویترین کسب‌وکار شما محسوب می‌شود، بلکه نقش بسزایی در جذب مشتریان جدید
 > ایفا می‌کند. لازم به ذکر است که تیم ما با تجربه‌ای بی‌نظیر، خدماتی سریع،
-> باکیفیت و مقرون‌به‌صرفه ارائه می‌دهد — از طراحی گرفته تا سئو و پشتیبانی.
+> باکیفیت و مقرون‌به‌صرفه ارائه می‌دهد, از طراحی گرفته تا سئو و پشتیبانی.
 > در نهایت می‌توان گفت انتخاب ما، انتخابی هوشمندانه است.
 
 **After:**
 > مشتری قبل از این‌که به شما زنگ بزند، اسمتان را گوگل می‌کند. اگر چیزی پیدا
-> نکند — یا بدتر، سایتی پیدا کند که در موبایل به‌هم‌ریخته است — سراغ رقیبتان
+> نکند, یا بدتر، سایتی پیدا کند که در موبایل به‌هم‌ریخته است, سراغ رقیبتان
 > می‌رود. کار ما همین است: سایتی که پیدا می‌شود و اعتماد می‌سازد. طراحی و سئو
 > را ما انجام می‌دهیم؛ بعد از تحویل هم رهایتان نمی‌کنیم. نمونه‌کارها را ببینید
 > و اگر سؤالی بود، همین امروز جواب می‌دهیم.
 
-(Note: the After still failed one check — it uses an em dash twice. Final pass
+(Note: the After still failed one check, it uses an em dash twice. Final pass
 replaces them: «اگر چیزی پیدا نکند، یا بدتر، سایتی پیدا کند که...». This is
 exactly why the audit step exists.)
 
@@ -802,7 +807,7 @@ exactly why the audit step exists.)
 
 ---
 
-# PART 3 — Orthography (نگارش و رسم‌الخط)
+# PART 3, Orthography (نگارش و رسم‌الخط)
 
 # Persian orthography: the mechanical layer
 
@@ -811,8 +816,8 @@ typed-in-a-hurry one. Readers may not name the rule, but they feel it. All of
 this is enforceable: the persian_cleanup script (full package; chat-only AIs apply the equivalent rules manually) --edit` fixes the mechanical
 layer automatically; the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check` reports what needs judgment.
 
-When *you* write documentation that must show a wrong form on purpose — as the
-tables below do — suppress the linter on it rather than softening the example:
+When *you* write documentation that must show a wrong form on purpose, as the
+tables below do, suppress the linter on it rather than softening the example:
 
 ```markdown
 <!-- fa-lint-ignore-next-line -->
@@ -826,7 +831,7 @@ tables below do — suppress the linter on it rather than softening the example:
 `--fix` puts suppressed lines back after the fix pass, so a deliberate error
 survives. Codepoint notation such as `U+06CC` is never rewritten.
 
-## 1. ZWNJ — نیم‌فاصله (U+200C)
+## 1. ZWNJ, نیم‌فاصله (U+200C)
 
 The zero-width non-joiner separates morphemes *without* a visual gap while
 preventing letter joining. Writing a full space (or nothing) instead is the
@@ -854,7 +859,7 @@ Required ZWNJ positions:
 in formal text always می‌شود.
 
 Lexicalized exceptions stay solid: همکار، بهتر، کمتر، بیشتر، امروزه، آنها
-(آن‌ها also correct — pick one per document).
+(آن‌ها also correct, pick one per document).
 
 ## 2. Persian characters, not Arabic
 
@@ -872,7 +877,7 @@ codepoints, break search, and render dotted/undotted wrongly:
 
 <!-- fa-lint-ignore-end -->
 
-ه with hamza: خانهٔ من or خانه‌ی من — both accepted; be consistent per document.
+ه with hamza: خانهٔ من or خانه‌ی من, both accepted; be consistent per document.
 
 ## 3. Digits
 
@@ -885,7 +890,7 @@ codepoints, break search, and render dotted/undotted wrongly:
 - Never Arabic-Indic variants (٤ ٥ ٦).
 - Percent: «۲۰٪» (U+066A) or «۲۰ درصد». In RTL both orders render fine if the
   digits are Persian; with Latin digits «20%» the run flips LTR.
-- Thousands separator: ٬ (U+066C) or، comma-free spacing — one style per doc.
+- Thousands separator: ٬ (U+066C) or، comma-free spacing, one style per doc.
 
 ## 4. Punctuation
 
@@ -904,7 +909,7 @@ codepoints, break search, and render dotted/undotted wrongly:
 Rules:
 - No space *before* punctuation, one space *after*: «درست، مثل این.»
 <!-- fa-lint-ignore-next-line -->
-- ! stays ! — but one, never !!!
+- ! stays !, but one, never !!!
 - Em/en dashes: not used in Persian prose. Use «،» «؛» ( ) or restructure.
 - Latin fragments inside Persian (brand names, code) keep Latin punctuation
   *inside the fragment*: «افزونه WooCommerce، نسخه‌ی ۹».
@@ -954,7 +959,7 @@ Write it explicitly only where the host word demands it:
 - After ا and و: صدای بلند، عموی من (the ی is mandatory)
 - Diacritic کسره (ِ) only for disambiguation in formal/educational text.
 
-### 5.1 هکسره — the error Iranians mock most
+### 5.1 هکسره, the error Iranians mock most
 
 Two different things sound identical at the end of a word, so writers swap them.
 Getting this wrong in public copy is the single fastest way to look careless:
@@ -962,7 +967,7 @@ Iranians screenshot هکسره mistakes off billboards and brand accounts for sp
 
 | | What it is | Written | Example |
 |---|---|---|---|
-| **کسره‌ی اضافه** | links a noun to what follows (ezafe) | kasre — usually left unwritten, never «ه» | کتابِ من / کتاب من |
+| **کسره‌ی اضافه** | links a noun to what follows (ezafe) | kasre, usually left unwritten, never «ه» | کتابِ من / کتاب من |
 | **«ـه» clitic** | colloquial short form of «است» (predicate) | attached «ه» | این کتابه = این کتاب است |
 
 **The test that always works:** replace the ending with «است» and read it aloud.
@@ -982,30 +987,30 @@ nonsense, you need a kasre (and usually write nothing at all).
 | کلاسه زبان می‌رم | کلاسِ زبان می‌رم | ezafe |
 | قیمته این محصول چنده؟ | قیمتِ این محصول چنده؟ | first is ezafe, second («چنده») is «است» ✓ |
 | سایته شرکت بالا نمیاد | سایتِ شرکت بالا نمیاد | ezafe |
-| هوا خیلی خوبِ | هوا خیلی خوبه | predicate «است» — the reverse error |
+| هوا خیلی خوبِ | هوا خیلی خوبه | predicate «است», the reverse error |
 | ماشینه من خرابه | ماشینِ من خرابه | ezafe first, «است» second ✓ |
 
 <!-- fa-lint-ignore-end -->
 
-**Careful — these are NOT errors.** Many nouns simply end in ه, and they take a
+**Careful, these are NOT errors.** Many nouns simply end in ه, and they take a
 normal ezafe like any other word: خانه، نامه، برنامه، پروژه، مقاله، هفته، تجربه،
 شماره، بچه. «نامه شما رسید» and «پروژه‌ی شما» are both fine; nothing was swapped.
 
 **Register note:** the «ـه» clitic belongs to colloquial writing only. In formal
-or academic text write «است» in full — «این کتاب است»، not «این کتابه». So a
+or academic text write «است» in full, «این کتاب است»، not «این کتابه». So a
 formal document that contains «ـه» clitics has a register problem, not just an
 orthography one (see writing-style.md).
 
 the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check` flags probable هکسره in both directions. It reports
 rather than auto-fixes, because only context decides which of two identical
-sounds the writer meant — and a wrong "fix" here changes the meaning.
+sounds the writer meant, and a wrong "fix" here changes the meaning.
 
 ## 6. Spacing hygiene
 
 - Exactly one space between words; no double spaces (common AI artifact).
 - No space inside «گیومه» : «درست»، نه « غلط ».
 - Parentheses: بیرون فاصله، داخل نه (مثل این).
-- Latin↔Persian boundary: one space — «پلتفرم WordPress برای...».
+- Latin↔Persian boundary: one space, «پلتفرم WordPress برای...».
 
 ## 7. Numbers as words
 
@@ -1022,7 +1027,7 @@ Formal prose: one-word numbers under eleven often spelled out (سه پیشنها
 | آنها را دیدم ولی کتابها نه | آن‌ها ... کتاب‌ها | ZWNJ before ها (if using آن‌ها style) |
 | عليرضا | علیرضا | Arabic ي |
 | لطفا | لطفاً | tanvin on Arabic loan |
-| گاهاً | گاهی | tanvin on Persian word — always wrong |
+| گاهاً | گاهی | tanvin on Persian word, always wrong |
 | دوماً | دوم اینکه / ثانیاً | same |
 | بсمت | به سمت / به‌سمت | mashed preposition |
 | "نقل قول" | «نقل قول» | گیومه |
@@ -1033,12 +1038,12 @@ Formal prose: one-word numbers under eleven often spelled out (سه پیشنها
 
 ## 9. Mixed Persian–English text: direction (bidi)
 
-The most visible failure in mixed text is not a spelling error — it is a line
+The most visible failure in mixed text is not a spelling error, it is a line
 that renders backwards. Readers report it as «متن چپ‌چین شده و قابل خواندن
 نیست», and they have to fix it by hand.
 
-**Why it happens.** Most surfaces that show plain text or Markdown — chat apps,
-GitHub, Telegram, note apps, Markdown previews, many editors — decide each
+**Why it happens.** Most surfaces that show plain text or Markdown, chat apps,
+GitHub, Telegram, note apps, Markdown previews, many editors, decide each
 paragraph's direction from its **first strong letter** (the Unicode bidi
 algorithm with `dir="auto"`). Persian letters are right-to-left, Latin letters
 left-to-right, while digits, spaces and punctuation are neutral and take the
@@ -1084,8 +1089,8 @@ Latin phrase with Persian words or punctuation, or from a Persian word ending
 in Latin punctuation. Write the run in one piece and use Persian punctuation
 after it: «از React، Vue و Svelte» (Persian «،», not «,»).
 
-**Rule 3: when a line must start with Latin** — a code identifier at the head
-of a list, a product name in a table cell, a reply that quotes a command —
+**Rule 3: when a line must start with Latin**, a code identifier at the head
+of a list, a product name in a table cell, a reply that quotes a command,
 and the output is plain text or Markdown, run:
 
 ```bash
@@ -1114,7 +1119,7 @@ needs RLM.
 
 ---
 
-# PART 4 — Spelling: Persian Academy rules (املا)
+# PART 4, Spelling: Persian Academy rules (املا)
 
 # املای فارسی: دستور خط فرهنگستان و غلط‌های رایج
 
@@ -1260,7 +1265,7 @@ single document.
 
 ---
 
-# PART 5 — Content craft: POV, structure, honesty
+# PART 5, Content craft: POV, structure, honesty
 
 # Persian content craft: point of view, structure, and honesty
 
@@ -1270,13 +1275,13 @@ to claim*. These are the disciplines that separate content a professional
 editorial team would publish from content that merely reads smoothly.
 
 Applies to educational articles, documentation, product and service pages,
-internal reference docs, and the long-form half of social content — in any
+internal reference docs, and the long-form half of social content, in any
 field. The examples below use ordinary business situations on purpose: the
 same rules govern a clinic's patient guide, a law firm's explainer, a
 workshop's how-to, and a software company's release note.
 Channel-specific mechanics live in social-channels.md.
 
-## 1. Point of view — the most-broken rule in Persian content
+## 1. Point of view, the most-broken rule in Persian content
 
 Most Persian brand content slips between «ما»، «شما» and impersonal narration
 inside a single paragraph. The result feels like a sales letter interrupting a
@@ -1327,7 +1332,7 @@ toward a product halfway through. Keep the three separated:
 - **Never delete limitations, prerequisites, or conditions of use.** They are
   the part of the text that proves the rest is honest.
 - **Don't present general industry knowledge as a proprietary advantage**, and
-  don't attack competitors — describe your own trade-offs instead.
+  don't attack competitors, describe your own trade-offs instead.
 - **Don't repeat the brand or product name without reason.** Once the reader
   knows whose text this is, repetition only reads as insecurity.
 
@@ -1340,7 +1345,7 @@ must keep the distinction between what is known and what is guessed:
 |---|---|---|
 | **واقعیت** | verifiable, in the source | state plainly |
 | **نظر** | someone's judgement | attribute it: «به گفته‌ی [نام یا نقش]...» |
-| **پیش‌بینی** | about the future | mark it: «انتظار می‌رود»، «احتمالاً» — never as settled fact |
+| **پیش‌بینی** | about the future | mark it: «انتظار می‌رود»، «احتمالاً», never as settled fact |
 | **ادعا** | asserted, unverified | attribute and, where it matters, note it is unverified |
 
 Working rules:
@@ -1352,7 +1357,7 @@ Working rules:
 - **If missing information blocks a correct answer**, ask one specific question
   before writing rather than guessing.
 - **Don't hide contradictions between sources.** Either present the
-  contradiction explicitly, or leave the disputed point out entirely — but
+  contradiction explicitly, or leave the disputed point out entirely, but
   never resolve it silently by picking the more convenient version.
 - **Volatile facts** (versions, prices, compatibility, limits, commands) should
   not be stated as permanent without verification. Date them or hedge them.
@@ -1363,19 +1368,19 @@ Working rules:
 
 Use this order and delete any section that has nothing real to say:
 
-1. **عنوان** — names the subject, problem, or result. No clickbait, no
+1. **عنوان**, names the subject, problem, or result. No clickbait, no
    curiosity gaps.
-2. **طرح مسئله** — one or two sentences: what this is about and why it matters.
+2. **طرح مسئله**, one or two sentences: what this is about and why it matters.
    Cut the historical preamble and the «در دنیای امروز» opener entirely.
-3. **زمینه لازم** — only the concept or prerequisite the reader needs in order
+3. **زمینه لازم**, only the concept or prerequisite the reader needs in order
    to follow the solution. Not everything you know about the topic.
-4. **بدنه** — the substance, in whichever pattern fits (§5).
-5. **نتیجه‌ی مورد انتظار** — what changes if the reader does this, or what
+4. **بدنه**, the substance, in whichever pattern fits (§5).
+5. **نتیجه‌ی مورد انتظار**, what changes if the reader does this, or what
    decision they can now make.
-6. **محدودیت، استثنا، هشدار** — version, platform, condition, risk,
+6. **محدودیت، استثنا، هشدار**, version, platform, condition, risk,
    irreversible effect. Placed *next to the relevant step*, not collected in a
    graveyard at the end.
-7. **جمع‌بندی** — compresses the answer or the decision criterion. Introduces
+7. **جمع‌بندی**, compresses the answer or the decision criterion. Introduces
    nothing new and does not restate the article.
 
 For a comprehensive article, the internal progression that works is:
@@ -1396,11 +1401,11 @@ action per step. Exact path and option names. The expected result of each step.
 Warnings sit beside the step they concern, never at the end.
 
 **نکته‌ای (tips).** Each tip gets a short heading and its own paragraph. Order
-by importance, execution order, or logic — not randomly. Keep recommendations
+by importance, execution order, or logic, not randomly. Keep recommendations
 visibly separate from requirements.
 
 **مقایسه‌ای (comparison).** Define the options and the criteria first. Apply
-*the same* criteria to every option — usually some of: use case, resources,
+*the same* criteria to every option, usually some of: use case, resources,
 scalability, management effort, cost, stability, security, required expertise.
 **Conclude conditionally**: which option suits which situation. Declaring an
 absolute winner is almost always a sign the comparison was rigged. If two
@@ -1421,8 +1426,8 @@ Never open with adjectives; open with the need.
 
 ## 6. Specialist terminology and proper names
 
-Applies to any field with its own vocabulary — medicine, law, finance,
-engineering, design, cooking — not just technology.
+Applies to any field with its own vocabulary, medicine, law, finance,
+engineering, design, cooking, not just technology.
 
 - **Keep the term the field actually uses.** If practitioners and readers say
   it in English (or in an established loanword), keep that form. Inventing an
@@ -1431,14 +1436,14 @@ engineering, design, cooking — not just technology.
   linguistic care.
 - **Explain on first use only**, with a plain Persian explanation in
   parentheses, then use one fixed form for the rest of the text. Consistency
-  beats variety here — synonym-cycling a specialist term confuses readers and
+  beats variety here, synonym-cycling a specialist term confuses readers and
   is an AI tell (writing-style.md T18).
 - **Never translate official names**: product names, menu items, buttons,
   options, form fields, legal titles, drug names, standards. Whatever the
   reader will see in front of them is what the text must say, unchanged.
 - Keep the boundary between the official name and your Persian explanation
   visible, so the reader knows which words to look for.
-- Write names, figures, units, dates and any codes consistently throughout —
+- Write names, figures, units, dates and any codes consistently throughout,
   mixed conventions make one text look like it had several authors.
 - Where a field uses commands, formulas, references or identifiers, present
   them in a fixed format and keep them LTR when they're in Latin script
@@ -1453,7 +1458,7 @@ engineering, design, cooking — not just technology.
 - Cut redundant phrases, heavy nominalisation (اسم‌سازی: «انجام بررسی را به عمل
   آورد» → «بررسی کرد»), ambiguous pronouns, and translationese.
 - Replace a vague phrase with the precise word.
-- Keep the text scannable on a phone — but scannable is not the same as
+- Keep the text scannable on a phone, but scannable is not the same as
   fragmented; don't chop prose into disconnected lines.
 
 ## 8. Formatting discipline
@@ -1464,14 +1469,14 @@ engineering, design, cooking — not just technology.
   numbered list for unordered things implies an order that doesn't exist.
 - Keep list items grammatically parallel, and merge lists that overlap.
 - Start each bullet with the concept name, then a colon and a short practical
-  explanation — but avoid turning an entire article into bold-header bullets
+  explanation, but avoid turning an entire article into bold-header bullets
   (writing-style.md T16). Prose carries argument; lists carry inventories.
 - Avoid long, nested, or repetitive bullets.
 - **Tables** for three or more options across fixed criteria. For two options,
   a paragraph or short list is usually clearer.
 - Present advantages and limitations under separate, explicit labels.
-- Anything meant to be copied or typed exactly — a code snippet, a reference
-  number, a formula, an address — goes in code formatting and stays LTR when
+- Anything meant to be copied or typed exactly, a code snippet, a reference
+  number, a formula, an address, goes in code formatting and stays LTR when
   it's Latin script (html-css.md, docx-pdf.md).
 - Keep heading hierarchy regular and headings self-explanatory: a reader
   skimming only the headings should still learn the outline of the argument.
@@ -1494,8 +1499,8 @@ engineering, design, cooking — not just technology.
 - **One primary call to action**, only where it is the logical continuation of
   the content. Name the destination and what happens there. No pressure, no
   manufactured urgency.
-- Link to the most specific relevant page — the exact documentation page, not
-  the homepage — and say what the reader will find there.
+- Link to the most specific relevant page, the exact documentation page, not
+  the homepage, and say what the reader will find there.
 - For statistics, standards, security reports, and consequential claims, cite a
   credible, primary, current source, and state the date, period, unit, and
   context of the data.
@@ -1518,7 +1523,7 @@ engineering, design, cooking — not just technology.
 
 ---
 
-# PART 6 — Plain documentation, UI strings, error messages
+# PART 6, Plain documentation, UI strings, error messages
 
 # مستندنویسی فارسی خنثی و خوانا
 
@@ -1685,20 +1690,335 @@ audience; for government/education follow the Academy. Consistency beats either.
 
 ---
 
-# PART 7 — Academic writing (نگارش علمی)
+# PART 7, Translation EN↔FA
+
+# Translation: English ↔ Persian
+
+Use this file whenever the task is translating into or out of Persian, or
+reviewing a translation. The style (خودمونی / معمولی / رسمی) is still chosen
+first (the «Styles: خودمونی (default), معمولی, رسمی» part). Translation adds one rule on top: **the reader must not
+be able to tell the text was translated.**
+
+## 1. Routes
+
+| Request | Route |
+|---|---|
+| English → Persian | §2 workflow, then §3 pitfalls, then §5 review |
+| Persian → English | §4 |
+| Review or fix an existing Persian translation | §5 only, report before editing |
+| Mechanics only (digits, ZWNJ, quotes) | `persian_cleanup.py --edit`, no rewriting |
+| Look up one term | §6, answer in one line |
+
+If the user does not say which route, infer it from the input and say which
+one you took in a single short line.
+
+## 2. English → Persian workflow
+
+1. **Prepare.** Read the whole source first. List names, terms, numbers, units
+   and any repeated phrase. Decide each term once and keep it for the whole
+   text (§6). Note the source register and match it to a style.
+2. **Draft by meaning, not by word order.** Read a sentence, put the source
+   aside, say it as an Iranian would say it, then check nothing was lost.
+3. **Review** with the lenses in §5.
+4. **Deliver** the translation only, plus a short list of decisions the user
+   may want to override (terms you chose, anything the source left unclear).
+   Never silently drop or add information.
+
+## 3. Pitfalls (translationese)
+
+Each is a pattern that marks a text as translated. Fix at the sentence level.
+
+1. **Passive overuse.** English passives become active or impersonal:
+   «The file was deleted» → «فایل حذف شد» is fine, but «The report was written
+   by the team» → «تیم گزارش را نوشت», not «گزارش توسط تیم نوشته شد».
+   The «توسط» passive is the strongest single tell.
+2. **«مورد … قرار گرفتن/دادن».** «مورد استفاده قرار گرفت» → «استفاده شد»،
+   «مورد بررسی قرار دادیم» → «بررسی کردیم».
+3. **Light-verb fossils.** «نمودن» → «کردن»; «گردید» → «شد»;
+   «اقدام به ارسال نمود» → «فرستاد».
+4. **«بر روی»** → «روی»; **«به منظور»** → «برای»; **«در خصوص»** → «درباره‌ی».
+5. **It-clefts.** «It is the team that decided» → «تیم تصمیم گرفت» (add
+   emphasis with word order or «همین»), never «این تیم بود که…» as a default.
+6. **Chained «که» and «و».** English relative-clause chains get split into
+   two or three short Persian sentences.
+7. **Noun-stack compounds.** «customer data protection policy update» →
+   «به‌روزرسانی سیاست حفاظت از داده‌ی مشتریان». Unpack from the right,
+   join with ezafe and «از/برای».
+8. **Pronoun repetition.** Persian verbs carry the person. Drop «من/ما/او»
+   unless contrast or emphasis needs it.
+9. **Literal idioms.** «at the end of the day», «game changer», «low-hanging
+   fruit», «move the needle»: translate the point, not the picture, or use a
+   real Persian idiom if one fits the register.
+10. **Yes/no answers to negative questions.** «Don't you like it?» «Yes, I
+    don't» has no one-to-one form. Answer with the content: «چرا، دوست دارم» /
+    «نه، دوست ندارم».
+11. **Sentence length.** Keep the source's information order only when it also
+    sounds natural; Persian often wants the verb last and the new information
+    at the end.
+12. **Articles and plurals.** «a/the» are mostly dropped. Use «یک» only when
+    "one" is meant. After a number the noun stays singular: «سه کتاب».
+
+## 4. Persian → English
+
+- Translate meaning, then restore the English the reader expects: explicit
+  subjects, articles, plural nouns.
+- Keep register: «رسمی» letter → formal English; «خودمونی» → conversational,
+  with contractions.
+- Ta'arof and politeness formulas («خدمت‌تان عرض می‌کنم», «قابل شما را ندارد»)
+  are not translated word for word. Give the intended meaning and keep
+  the courtesy level.
+- Transliterate names with one fixed scheme, and keep the same spelling for
+  the whole text. A name the user already spelled in Latin stays as given.
+- Ezafe, ZWNJ and punctuation disappear in English. Dates convert per §7 of
+  the «Locale, dates, numbers, politeness» part.
+
+## 5. Review lenses
+
+After drafting, read the translation once per lens. Report findings in this
+priority order: meaning errors, omissions or additions, terminology, grammar,
+naturalness, orthography.
+
+1. **Back-translation.** Mentally translate each sentence back. Anything that
+   does not return to the source is a meaning change.
+2. **Terminology.** Every term matches the glossary; no term appears under two
+   Persian names.
+3. **Grammar.** Verb agreement, ezafe chains, «را» placement.
+4. **AI tells.** Run the «Writing style: registers & de-AI-ing» part below Part 2.
+5. **Fluency.** Read aloud. A stumble means rewrite.
+6. **Numbers and units.** Digits, separators, dates and units follow
+   the «Locale, dates, numbers, politeness» part. Never convert a unit unless the user asked;
+   when asked, show both: «۵ مایل (حدود ۸ کیلومتر)».
+7. **Faithfulness to strength.** Every «may», «likely», «at least», «up to»
+   keeps its exact strength (the «Academic writing (نگارش علمی)» part §5.5 has the mapping table).
+
+For mechanics, run `persian_cleanup.py --edit` then
+`fa_lint.py --check --translationese`.
+
+## 6. Terminology
+
+- Keep one glossary table for the job: English term, chosen Persian term,
+  note. Show it to the user when you made a choice they might not share.
+- Prefer the Academy equivalent when one exists and is in real use («رایانه»
+  is acceptable in formal text; in خودمونی «کامپیوتر» is what people say).
+- Product names, code identifiers and UI labels the user will see on screen
+  stay in the form they appear on screen. Put the Persian gloss in «گیومه»
+  at first mention.
+- Acronyms: give the Persian name once, then the acronym in Latin letters:
+  «رابط برنامه‌نویسی کاربردی (API)».
+- Never invent a Persian term when the field uses the English word. Mark
+  the choice for the user.
+
+
+
+---
+
+# PART 8, Locale, dates, numbers, politeness
+
+# Locale, dates, numbers and politeness
+
+Read this when the text contains a date, price, quantity, percentage, phone
+number, or any signal about which Persian-speaking audience it serves.
+
+## 1. Which Persian?
+
+- **fa-IR** (Iran) is the default for everything in this skill.
+- **fa-AF** (Dari, Afghanistan) and **Tajik** (Cyrillic script) differ in
+  vocabulary, spelling habits and calendar names. Do not mix them in. If the
+  audience is Afghan, say so in one line and ask whether to adapt; otherwise
+  write fa-IR and do not claim the text suits Dari readers.
+- A user's own spelling or word choice for their audience wins.
+
+## 2. Digits and separators
+
+| Item | Persian text rule |
+|---|---|
+| Digits | ۰۱۲۳۴۵۶۷۸۹ (U+06F0–U+06F9). Never Arabic-Indic ٠١٢٣٤٥٦٧٨٩. |
+| Thousands separator | «٬» (U+066C) in typeset documents; many Iranian sites use «,» between Persian digits and readers accept it. Pick one per document. |
+| Decimal separator | «٫» (U+066B). Never «.» between Persian digits. |
+| Percent | «٪» after the number, no space: ۵۰٪. Spelled out in prose: «پنجاه درصد». |
+| Ranges | «۱۰ تا ۲۰», not «۱۰–۲۰» (no en dash in prose). |
+| Ordinals | «اول، دوم»; with digits «۳م» is rare, write «سوم». |
+| Number + noun | Noun stays singular: «۵ کتاب», «سه روز». |
+| Phone numbers | Digits stay in one block, no ZWNJ: ۰۹۱۲ ۳۴۵ ۶۷۸۹. Wrap in a direction-neutral way in mixed lines (the «Orthography (نگارش و رسم‌الخط)» part §9). |
+| Code, URLs, emails, versions | Latin digits, always. |
+
+## 3. Currency
+
+- Iranian prices are written in **تومان** (the everyday unit) or **ریال**
+  (official, banking, contracts). 1 تومان = 10 ریال. State the unit every
+  time; a bare number is ambiguous.
+- Never convert or guess an exchange rate. Use the figure the user gave.
+- Large amounts: «۸۵ میلیون تومان», not «۸۵۰۰۰۰۰۰ تومان», in prose.
+  Put the full figure with separators only in tables and invoices.
+- Prices in a range: «از ۱۰ تا ۱۵ میلیون تومان». Never invent a price.
+
+## 4. Dates
+
+- Iran uses the **Solar Hijri (شمسی/جلالی)** calendar. The year in
+  December 2026 is ۱۴۰۵. Never present a Gregorian year as the Iranian year.
+- Month names: فروردین، اردیبهشت، خرداد، تیر، مرداد، شهریور، مهر، آبان،
+  آذر، دی، بهمن، اسفند.
+- Written form in prose: «۲۹ آذر ۱۴۰۵». Numeric form: «۱۴۰۵/۰۹/۲۹»
+  (year/month/day order; keep the string in one piece, and check it in the
+  rendered output because mixed-direction numbers can reorder).
+- When the reader may use Gregorian (international, tech, finance), give
+  both once: «۲۹ آذر ۱۴۰۵ (۲۰ دسامبر ۲۰۲۶)».
+- Do not convert a date yourself when exactness matters (contracts, legal
+  deadlines, birth dates). Ask for the date in the form the user will submit,
+  or state that the conversion needs checking.
+- Weekday: the week starts on شنبه. «پنجشنبه» and «جمعه» are the weekend in
+  Iran (Friday is the official day off; Thursday is a half or full holiday
+  in many workplaces). Do not assume a Saturday–Sunday weekend.
+- Time: 24-hour «۱۴:۳۰» in documents; spoken «دو و نیم بعدازظهر» in
+  خودمونی.
+
+## 5. Units
+
+Metric. Convert only on request and show both (see the «Translation EN↔FA» part §5).
+Spacing: number, normal space, unit: «۱۰ کیلومتر». For degrees and percent
+no space.
+
+## 6. Politeness (تعارف) and address
+
+- Choose the address form before writing: **تو** (close, خودمونی),
+  **شما** (default for readers you do not know, معمولی/رسمی). Never slide
+  between them inside one text.
+- In a letter or email to a third party, the courtesy formula belongs in
+  the opening and the closing only. Do not stack «با سلام و احترام» with
+  extra pleasantries.
+- Do not translate English friendliness literally: «We're thrilled to
+  announce» → a plain statement of the news. Honorific inflation reads as
+  insincere.
+- «ارادتمند / قربان / خدمت‌تان» are formulas of a style, not facts. Use them
+  only when the register (رسمی, respectful letter) calls for them and the
+  user did not choose another style.
+
+## 7. Quick checks before delivering
+
+1. Every number in Persian prose is in Persian digits, with the unit named.
+2. Dates use the Solar Hijri year unless the user asked otherwise.
+3. No Gregorian year appears next to an Iranian month name.
+4. One address form (تو or شما) from start to finish.
+5. No invented price, rate, or deadline.
+
+
+
+---
+
+# PART 9, Iranian market copy & microcopy
+
+# Iranian market copy: claims, microcopy, operations
+
+Use this for product pages, ads, offers, app UI, and notifications aimed at
+Iranian customers. It adds a **claims check** and **local operational
+microcopy** on top of the «SEO writing & copywriting» part (SEO and copy craft) and
+the «Plain documentation, UI strings, error messages» part (UI strings).
+
+## 1. Workflow
+
+1. **Read the brief.** Collect only the facts the user gave: product,
+   audience, price, offer, deadline, channel, limits.
+2. **Choose a voice.** If the user named none, use the default style
+   (the «Styles: خودمونی (default), معمولی, رسمی» part). If the audience is uncertain, offer two labelled variants
+   and let the user pick; do not blend them.
+3. **Draft for the placement.** A push notification, an SMS, a landing
+   headline and a product card have different lengths and jobs. Write for the
+   slot, not for "copy" in general.
+4. **Run the claims check** (§2).
+5. **Review** with the «Writing style: registers & de-AI-ing» part Part 2 and
+   `fa_lint.py --check --translationese`.
+
+Keep **approved facts** (price, terms, guarantees) separate from **creative
+choices** (hook, angle, wording). If a fact is missing, leave a visible
+placeholder such as «[قیمت]» and say it is missing. Never fill it.
+
+## 2. Claims check
+
+Every claim in the draft must trace to something the user supplied. Check:
+
+| Claim | Check |
+|---|---|
+| Price and unit | Amount and تومان/ریال both stated, matches the brief |
+| Discount | The reference price and the discount basis are stated or the discount is omitted |
+| Availability and stock | Only as the user said; no «موجودی محدود» without a source |
+| Eligibility | Who can use it, first order only, region, minimum cart |
+| Delivery | Time and area exactly as supplied; no «ارسال فوری» invented |
+| Guarantee and returns | Duration and conditions kept together |
+| Deadline | Exact date in the Solar Hijri calendar (the «Locale, dates, numbers, politeness» part) |
+| Social proof | No made-up counts, ratings, or testimonials |
+| Health, finance, legal | No guarantee of outcome; no regulated claim without the user's proof |
+
+Remove invented urgency («فقط امروز», «آخرین فرصت») unless the user gave a
+real deadline. Remove superlatives you cannot show («بهترین», «اولین»).
+Keep limitations and prerequisites; they make the rest believable.
+
+## 3. Operational microcopy (apply only when relevant)
+
+Write each as a plain, short instruction. Do not decorate.
+
+- **Payment.** Say the action and the amount: «پرداخت ۸۵۰ هزار تومان».
+  Name the gateway only if the user did. On failure say what happened and
+  what the user can do: «پرداخت انجام نشد. مبلغی از حساب شما کم نشده. دوباره
+  امتحان کنید.» Do not state a refund time you were not given.
+- **OTP and verification SMS.** Put the code first, then the purpose and the
+  warning, in one short text: «کد ورود شما: ۱۲۳۴۵۶. این کد را به کسی ندهید.»
+  Keep the code in the form the app expects; Persian digits only if the input
+  field accepts them (state this to the developer).
+- **Phone and address forms.** Label the field, give one example: «شماره
+  موبایل (مثلاً ۰۹۱۲۳۴۵۶۷۸۹)». Postal code is ten digits; do not invent a
+  validation rule you were not given.
+- **Fulfilment.** Delivery times, courier names, and tracking steps come
+  from the user. Use calendar words the customer uses: «فردا», «پس‌فردا»,
+  «تا ۳ روز کاری».
+- **Seasonal and religious occasions.** Use occasion names correctly
+  (نوروز، شب یلدا، ماه رمضان، محرم). Do not use a celebration for a day the
+  user did not name, and keep a sober tone around mourning periods. When
+  unsure whether an occasion fits the brand, ask.
+- **Errors and empty states.** Say what happened, what to do next, in the
+  user's address form. No blame, no jokes in payment or security errors.
+- **Cookie, consent, terms.** Plain statements; never pre-tick a consent box
+  in the copy you describe.
+
+## 4. Persuasive copy shape
+
+Per placement, keep one idea: the reader's outcome, one proof, one next step.
+
+1. **Hook** names the reader's situation or the outcome, not the product.
+2. **Body** gives the mechanism and one checkable detail.
+3. **Proof** is a fact the user supplied (number, certificate, guarantee).
+4. **Next step** is a single, concrete action: «سفارش بدهید», not «همین حالا
+   از فرصت استثنایی استفاده کنید».
+
+When the audience is uncertain and the user can test, offer two variants
+that differ in **one** thing (hook or offer), so the result teaches
+something.
+
+## 5. Don'ts
+
+- Do not invent price, discount, reviews, stock, deadline, or certification.
+- Do not reuse an English slogan's wordplay if it does not work in Persian;
+  rebuild the idea.
+- Do not copy another brand's tagline or protected phrase.
+- Do not write medical, legal, or investment promises.
+
+
+
+---
+
+# PART 10, Academic writing (نگارش علمی)
 
 # Persian academic writing (نگارش علمی فارسی)
 
 For theses (پایان‌نامه), journal papers (مقاله علمی-پژوهشی), student reports,
 technical analyses, research reviews (مرور پژوهش), and case studies
-(مطالعه موردی). Academic Persian is a *fourth register* — more formal than
+(مطالعه موردی). Academic Persian is a *fourth register*, more formal than
 business writing, but the same enemies apply: bureaucratic fossils and AI
 patterns make a paper feel machine-written, and reviewers notice.
 
-## 1. Two genre families — decide first
+## 1. Two genre families, decide first
 
 **Journal/thesis format (ساختارمند):** section names are conventional and
-expected — چکیده، مقدمه، پیشینه پژوهش، روش، یافته‌ها، بحث و نتیجه‌گیری، منابع.
+expected, چکیده، مقدمه، پیشینه پژوهش، روش، یافته‌ها، بحث و نتیجه‌گیری، منابع.
 Do NOT invent creative headings here; the convention IS the genre.
 
 **Essay/report format (تحلیل، گزارش، مطالعه موردی):** descriptive headings
@@ -1711,20 +2031,20 @@ that preview content beat generic labels:
 What it IS:
 - Precise, measured, impersonal-leaning. Third person or «نگارنده/پژوهشگر»؛
   first-person plural («بررسی کردیم») is accepted in modern Persian papers.
-- **Passive is legitimate here** («داده‌ها گردآوری شد»، «نشان داده شد») —
+- **Passive is legitimate here** («داده‌ها گردآوری شد»، «نشان داده شد»),
   the one register where the passive-voice warning in writing-style.md relaxes.
   Still prefer active when the agent matters.
-- Hedged claims: «به نظر می‌رسد»، «شواهد نشان می‌دهد»، «احتمالاً» — one hedge
+- Hedged claims: «به نظر می‌رسد»، «شواهد نشان می‌دهد»، «احتمالاً», one hedge
   per claim, not three (شاید بتوان گفت که احتمالاً... is AI stacking).
 - Standard scholarly formulas are FINE and expected: «هدف این پژوهش... است»،
   «در این بخش... بررسی می‌شود». Formulaic ≠ AI in this genre.
 
 What it is NOT (these stay banned even in the most formal paper):
-- می‌باشد، می‌گردد for است/می‌شود — the Academy's style guidance and every
+- می‌باشد، می‌گردد for است/می‌شود, the Academy's style guidance and every
   serious آیین نگارش condemn them. «این روش کارآمد می‌باشد» marks the text
   as bureaucratic, not scholarly.
-- لازم به ذکر است، شایان ذکر است — say the thing.
-- Significance inflation: «نقش بسزایی»، «از اهمیت ویژه‌ای برخوردار» — state
+- لازم به ذکر است، شایان ذکر است, say the thing.
+- Significance inflation: «نقش بسزایی»، «از اهمیت ویژه‌ای برخوردار», state
   the finding and its measured effect instead.
 - تعارف and reader-flattery. Academic Persian has zero تعارف.
 
@@ -1785,26 +2105,26 @@ compound labels.
 
 ## 4. Terminology and Latin material
 
-- First use: Persian term + Latin in parentheses or footnote —
+- First use: Persian term + Latin in parentheses or footnote,
   «یادگیریِ انتقالی (Transfer Learning)». After that, Persian term alone.
 - Use فرهنگستان equivalents where they're actually current (رایانه، داده،
-  الگوریتم is fine as-is); don't force coinages nobody uses (تارنما) — the
+  الگوریتم is fine as-is); don't force coinages nobody uses (تارنما), the
   established loan is more scholarly than a strange purism.
 - Latin abbreviations stay Latin and LTR: CNN، API، p-value. Wrap in LTR
   runs/`<bdi>` per the format references.
 - Footnotes (پانویس) are the classic Persian-academic home for Latin
-  equivalents and side notes. In docx they inherit RTL problems — each
+  equivalents and side notes. In docx they inherit RTL problems, each
   footnote paragraph needs the same bidi treatment (docx-pdf.md).
 
 ## 5. Citations and references
 
-- In-text: (نویسنده، سال) for Persian sources — (کریمی، ۱۴۰۲)؛ Latin sources
-  stay Latin — (Esteva et al., 2017). Page for direct quotes:
+- In-text: (نویسنده، سال) for Persian sources, (کریمی، ۱۴۰۲)؛ Latin sources
+  stay Latin, (Esteva et al., 2017). Page for direct quotes:
   (کریمی، ۱۴۰۲، ص. ۴۵). Direct quotes in «گیومه».
 - Reference list (منابع): Persian sources first (alphabetical by surname),
   then Latin sources. Persian dates in هجری شمسی as published; don't convert.
 - Never fabricate sources. If the user hasn't supplied references, write
-  the citation slots as placeholders — «(منبع؟)» — and tell them; an invented
+  the citation slots as placeholders, «(منبع؟)», and tell them; an invented
   DOI is fatal in this genre. Vague authority («کارشناسان معتقدند») is
   doubly banned in academic text.
 
@@ -1905,7 +2225,7 @@ paraphrase, qualifiers kept, and a flag column.
   Keep the whole expression in one LTR run so bidi doesn't scramble it.
 - Formulas: LTR blocks (dir="ltr" / LTR paragraph), numbered «رابطه‌ی ۱».
 - Tables: «جدول ۱: عنوان» ABOVE the table, «شکل ۱: عنوان» BELOW the figure.
-  Caption paragraphs get keepNext (caption never strands on the wrong page) —
+  Caption paragraphs get keepNext (caption never strands on the wrong page),
   see docx-pdf.md.
 
 ## 7. Structure conventions (journal/thesis format)
@@ -1913,7 +2233,7 @@ paraphrase, qualifiers kept, and a flag column.
 - **چکیده:** ۱۵۰–۳۰۰ words, one paragraph: مسئله ← روش ← یافته‌ی اصلی ←
   نتیجه. No citations, no abbreviations, findings in past tense.
 - **واژگان کلیدی:** ۳–۶ terms, separated by «؛».
-- **مقدمه:** funnel — the problem, what's known, the gap, «هدف این پژوهش».
+- **مقدمه:** funnel, the problem, what's known, the gap, «هدف این پژوهش».
 - **روش:** replicable detail; passive natural here.
 - **یافته‌ها:** report, don't interpret; every claim tied to a table/figure/test.
 - **بحث:** interpret against the literature; limitations (specific);
@@ -1999,7 +2319,7 @@ journals differ: some permit AI assistance for language editing, some require a
 declaration, some prohibit it for substantive drafting. Find the actual policy
 (شیوه‌نامه‌ی دانشگاه، راهنمای نویسندگان مجله) and follow it. Writing help that
 is disclosed where disclosure is required stays honest; the same help concealed
-does not. This skill improves the writing — it does not launder authorship, and
+does not. This skill improves the writing, it does not launder authorship, and
 the techniques for disguising it (invisible characters, homoglyphs, injected
 errors) are not here and should not be sought elsewhere.
 
@@ -2010,8 +2330,8 @@ writing in English are hit hardest: one study of seven detectors measured a
 evaluation of 14 tools found none reached 80% accuracy, and several major
 universities withdrew from these tools over reliability concerns. A score is a
 style guess, never evidence of authorship. Anyone facing such an accusation
-should present drafts, notes, version history and sources — the ordinary
-evidence of having done the work — rather than trying to satisfy the tool.
+should present drafts, notes, version history and sources, the ordinary
+evidence of having done the work, rather than trying to satisfy the tool.
 
 ## 10. Checklist before delivering academic text
 
@@ -2033,7 +2353,7 @@ evidence of having done the work — rather than trying to satisfy the tool.
 
 ---
 
-# PART 8 — Social channels: Telegram & Instagram
+# PART 11, Social channels: Telegram & Instagram
 
 # Persian social channels: Telegram, Instagram, and repurposing
 
@@ -2042,7 +2362,7 @@ structure and honesty from content-structures.md; this file adds what changes
 when the text is consumed on a phone, in a feed, in seconds.
 
 The formats and signatures here are patterns, not house style. Length caps,
-emoji conventions, and closing lines belong to whoever owns the channel — ask
+emoji conventions, and closing lines belong to whoever owns the channel, ask
 for theirs, and if none exists, the defaults below are safe.
 
 ## 1. Rules shared by every channel
@@ -2054,19 +2374,19 @@ for theirs, and if none exists, the defaults below are safe.
 - **Never hide the answer to create suspense.** «تا آخر بخونید» is a tax on the
   reader that costs more attention than it buys.
 - **Every paragraph carries one idea** and stays short enough to scan on a
-  phone — without becoming a stack of disconnected fragments.
+  phone, without becoming a stack of disconnected fragments.
 - **Critical information is never only in the image, only in the audio, or only
   behind a link.** Each surface should stand on its own to the extent it can.
 - **Warnings go beside the relevant step**, not collected at the end or buried
   in a caption.
-- **The closing gives the answer, the decision criterion, or the next step** —
+- **The closing gives the answer, the decision criterion, or the next step**,
   not a slogan and not a summary of what was just said.
 - **One call to action**, with its destination and outcome named.
 - **Publish-ready output only.** Internal labels like «مقدمه»، «بدنه»،
   «جمع‌بندی» are scaffolding for the writer, and must not survive into the
   posted text.
 
-### Emoji — and why the first word after one matters in Persian
+### Emoji, and why the first word after one matters in Persian
 
 Default to no emoji. Where a channel's style uses them, they are for **semantic
 separation**, not decoration: at most one (or one fixed combination) at the
@@ -2078,7 +2398,7 @@ how the line is laid out. If a Latin word follows the emoji, the line can flip
 to LTR and the punctuation jumps to the wrong side. **Keep the first word after
 an emoji (and the first word of every paragraph) Persian**, or wrap the Latin
 fragment as described in html-css.md. This is the same bidi rule that governs
-Persian digits — orthography.md §3.
+Persian digits, orthography.md §3.
 
 A workable emoji scheme, if one is wanted: numbered markers for sequence
 (1️⃣ 2️⃣ 3️⃣), one consistent symbol family for risks and limits (🛑 ⚠️), another
@@ -2102,7 +2422,7 @@ only when the brand or its product *is* the subject.
 **Opening:** one or two paragraphs establishing the problem, why it matters,
 where it applies, the misconception being corrected, or the outcome of reading.
 
-**Body:** use whichever pattern from content-structures.md §5 fits —
+**Body:** use whichever pattern from content-structures.md §5 fits,
 step-by-step, tips, comparison, concept, troubleshooting, or product
 introduction. Each carries its own internal order.
 
@@ -2119,26 +2439,26 @@ headings, key concepts, warnings and results.
   outgrows the format, split it into a series rather than compressing it.
 
 A practical ceiling many Persian tech channels use is roughly **۱۷۰۰ characters
-including spaces، ~۴۰۰ کلمه، ~۱۶ پاراگراف** — sized so the post is consumable on
+including spaces، ~۴۰۰ کلمه، ~۱۶ پاراگراف**, sized so the post is consumable on
 a single phone screen without endless scrolling. Treat it as a default, not a
 law; the channel owner's spec wins.
 
 ### Common Telegram post types
 
-**آموزشی پرسش‌محور** — title as a question, numbered points, risks marked,
+**آموزشی پرسش‌محور**, title as a question, numbered points, risks marked,
 benefits marked, a highlighted final result. A closing «تذکر مهم» block that
 names the *plausible but wrong* conclusions a reader might draw and corrects
 them is unusually valuable: it is where content earns trust rather than clicks.
 
-**اطلاعیه‌ی قابلیت جدید** — greeting (if the channel uses one) → clear headline
+**اطلاعیه‌ی قابلیت جدید**, greeting (if the channel uses one) → clear headline
 → short explanation of what it does → benefits or use cases as separate items →
 how to use it, in steps → link to official documentation.
 
-**خبر** — headline carrying the actual event → the news and its source, briefly
+**خبر**, headline carrying the actual event → the news and its source, briefly
 → details as separate items → practical implications or steps if any → source
 link → the misreading-correction block.
 
-**هشدار** — an imperative headline naming the required action → what happened,
+**هشدار**, an imperative headline naming the required action → what happened,
 why it matters, and the source → the conditions that make a reader affected →
 required actions as ordered steps → source → misreading correction.
 
@@ -2181,14 +2501,14 @@ bait, no exaggeration, no withheld answer.
 - **Cover:** short direct title, one subject, visible value, understandable
   *without* the caption. No paragraph, no extra promise.
 - **Context slide:** the problem, its importance, the misconception, the
-  audience, or the prerequisite — in the least space that works. Never a
+  audience, or the prerequisite, in the least space that works. Never a
   restatement of the cover.
 - **Middle slides:** one definition, step, tip, criterion, cause, benefit,
   limitation, comparison, example, or warning each. Title states the message;
   body explains it.
 - **Never split a sentence across two slides.** Move secondary detail to the
   caption instead.
-- Put an important warning on its own slide or next to the action it concerns —
+- Put an important warning on its own slide or next to the action it concerns,
   not hidden in the caption.
 - Slide count follows complexity. If the content gets dense or very long, split
   it into more than one post.
@@ -2209,13 +2529,13 @@ bait, no exaggeration, no withheld answer.
 
 ### Stories
 
-- **Single frame:** one message — عنوان/پیام → توضیح کوتاه → اقدام یا لینک.
+- **Single frame:** one message, عنوان/پیام → توضیح کوتاه → اقدام یا لینک.
   Understandable at a glance; not several paragraphs.
 - **Sequence:** frame 1 the subject or question, frame 2 the context, middle
   frames one point each, a limitation frame if needed, a final frame with the
   result or action. Don't split sentences across frames or pad the count.
 - **Interactive stickers** are for gauging knowledge, identifying needs,
-  quizzes, collecting questions, or choosing a topic — single-subject question,
+  quizzes, collecting questions, or choosing a topic, single-subject question,
   real options, and explain the correct answer afterwards. Never request
   sensitive data.
 - **Before a link**, say where it goes and why it is relevant; send people to
@@ -2229,7 +2549,7 @@ The caption complements the visual, it doesn't repeat it:
 
 Short paragraphs, one idea each. Don't put essential information only in the
 caption. Avoid generic openings and endings that carry no information.
-Hashtags: few, relevant, used for categorisation — not generic, repetitive, or
+Hashtags: few, relevant, used for categorisation, not generic, repetitive, or
 promotional. Brand hashtags follow the brand's own fixed policy, if it has one.
 
 ### Text on images and accessibility
@@ -2263,7 +2583,7 @@ Rewriting for the destination format, not copying into it:
 - **Telegram → carousel:** extract the core message, move secondary detail to
   the caption, turn each section into an independent slide.
 - **Article → reel:** keep one sub-topic, one definition, one example, one
-  result — and rewrite the text for speech, which is a different rhythm than
+  result, and rewrite the text for speech, which is a different rhythm than
   prose.
 - **Carousel → story:** reduce the text and the number of messages. Never post
   screenshots of the slides as stories.
@@ -2272,7 +2592,7 @@ Rewriting for the destination format, not copying into it:
   uniformly into an unreadable block.
 
 In a series, keep the overall topic, the part number, and each part's own
-title — and make every part understandable without having seen the previous
+title, and make every part understandable without having seen the previous
 ones.
 
 ## 6. Pre-publish checks
@@ -2291,7 +2611,7 @@ problem-centred rather than promotional; subtitles, contrast, element placement
 and chart explanations handled; the deliverable separated from internal notes.
 
 **Both:** run the text through the persian_cleanup script (full package; chat-only AIs apply the equivalent rules manually) --edit` and
-the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check` before delivery — هکسره errors and broken
+the fa_lint script (full package; chat-only AIs apply the equivalent rules manually) --check` before delivery, هکسره errors and broken
 نیم‌فاصله are the fastest way for a professional channel to look amateur
 (orthography.md §5.1).
 
@@ -2299,13 +2619,13 @@ the fa_lint script (full package; chat-only AIs apply the equivalent rules manua
 
 ---
 
-# PART 9 — SEO writing & copywriting
+# PART 12, SEO writing & copywriting
 
 # Persian SEO writing & copywriting
 
 Two crafts, one file, because in practice they overlap: SEO content that reads
 like a robot doesn't rank long, and copy that ignores search never gets seen.
-Everything in writing-style.md still applies — register detection first, AI
+Everything in writing-style.md still applies, register detection first, AI
 tells banned, brand-fact rule enforced. This file adds what's specific to
 Persian search and Persian selling.
 
@@ -2321,23 +2641,23 @@ Persian search and Persian selling.
 | Navigational | brand names, often misspelled | Correct brand spelling variants on-page |
 
 Write for ONE intent per page. A «قیمت طراحی سایت» page that opens with the
-history of the web serves no one — and Google measures that no one stayed.
+history of the web serves no one, and Google measures that no one stayed.
 
-### A2. Persian keyword variants — the part English SEO guides miss
+### A2. Persian keyword variants, the part English SEO guides miss
 
 Iranians type the same query many ways. The page should use the correct form
 in prose but *acknowledge* variants (naturally, in different sentences or the
-FAQ — never as a stuffed list):
+FAQ, never as a stuffed list):
 
-- **ZWNJ variants:** وب‌سایت / وبسایت / وب سایت — searchers rarely type ZWNJ.
+- **ZWNJ variants:** وب‌سایت / وبسایت / وب سایت, searchers rarely type ZWNJ.
   Write the correct form; variants appear naturally in quotes/FAQ phrasing.
-- **Loan vs Persian term:** سئو/SEO، دیجیتال مارکتینگ/بازاریابی دیجیتال —
+- **Loan vs Persian term:** سئو/SEO، دیجیتال مارکتینگ/بازاریابی دیجیتال,
   use the dominant form as primary, mention the other once early.
 - **Digit scripts:** آیفون ۱۳ and آیفون 13 are different strings to a search
   engine; prices get searched with Latin digits. Keep prose digits Persian
   (orthography rule); let structured data / attributes carry Latin forms.
 - **Spelling variants:** طهران/تهران era is gone, but ی/ي contamination from
-  copy-paste still splits queries — publish only Persian ی/ک (the cleanup
+  copy-paste still splits queries, publish only Persian ی/ک (the cleanup
   script guarantees this).
 - Mine real variants from Search Console queries when the user has access;
   invented keyword lists are the SEO version of fabricated brand facts.
@@ -2350,7 +2670,7 @@ FAQ — never as a stuffed list):
    CTA. It's ad copy for the SERP, not a summary.
 3. **H1:** one, contains the keyword naturally. H2s: the sub-questions people
    actually ask (they feed پرسش‌های مرتبط / PAA).
-4. **First paragraph answers the query.** اول جواب، بعد توضیح — this wins
+4. **First paragraph answers the query.** اول جواب، بعد توضیح, this wins
    featured snippets and respects the reader.
 5. **FAQ section (سوالات متداول):** 3–6 real questions, one-paragraph answers.
    Mark up as FAQ schema when building the page (html-css.md).
@@ -2358,19 +2678,19 @@ FAQ — never as a stuffed list):
    never «اینجا کلیک کنید».
 7. **Alt text:** describe the image in Persian, keyword only when true.
 8. **Slug:** short, hyphenated; Persian slugs are legitimate
-   (`/قیمت-طراحی-سایت/`) — transliterated ones too; follow the site's
+   (`/قیمت-طراحی-سایت/`), transliterated ones too; follow the site's
    existing convention.
 9. **Length:** as long as the intent needs, not a word more. 300 thin words
    lose; 3000 padded words also lose.
 
 ### A4. What kills Persian SEO content
 
-- Keyword-stuffed titles: «طراحی سایت | طراحی سایت ارزان | قیمت طراحی سایت» —
+- Keyword-stuffed titles: «طراحی سایت | طراحی سایت ارزان | قیمت طراحی سایت»,
   a 2015 fossil that now marks spam.
-- The «در دنیای امروز» intro (T4) — readers bounce, rankings follow.
+- The «در دنیای امروز» intro (T4), readers bounce, rankings follow.
 - Generic listicles with no Iranian reality (prices in dollars, examples
   from Amazon when the reader uses دیجی‌کالا).
-- AI-tell clusters (T1–T18) — helpful-content systems and human readers
+- AI-tell clusters (T1–T18), helpful-content systems and human readers
   converge on the same judgment.
 - Register mistakes: service pages are formal-but-human; blogs semi-formal.
   A خودمونی pricing page undermines purchase trust exactly at the decision
@@ -2380,16 +2700,16 @@ FAQ — never as a stuffed list):
 
 ### B1. The two questions before any copy
 
-1. **Register** — from the detection procedure in writing-style.md. Casual
+1. **Register**, from the detection procedure in writing-style.md. Casual
    copy in the wrong place is not "punchy", it's costly.
 2. **The ONE promise.** Each page/post/ad makes one promise. If the draft
    makes three, it makes none.
 
 ### B2. Structures that work in Persian
 
-**PAS (درد ← تشدید ← راه‌حل)** — the workhorse:
+**PAS (درد ← تشدید ← راه‌حل)**, the workhorse:
 > مشتری اسمتان را گوگل می‌کند و چیزی پیدا نمی‌کند. (درد)
-> رقیبتان را اما پیدا می‌کند — با سایتی که ساعت ۲ شب هم سفارش می‌گیرد. (تشدید)
+> رقیبتان را اما پیدا می‌کند, با سایتی که ساعت ۲ شب هم سفارش می‌گیرد. (تشدید)
 > سایت فروشگاهی شما در ۴۵ روز آماده می‌شود؛ از طراحی تا اولین سفارش. (راه‌حل)
 
 **AIDA** for longer landing pages: hook → مزیت‌های ملموس → اثبات → CTA.
@@ -2411,7 +2731,7 @@ State the feature, then translate it into the customer's life:
 | پنل مدیریت سفارش | آشپزخانه بدون تلفن‌بازی سفارش را می‌بیند |
 | نسخه‌ی موبایل‌محور | مشتریِ توی تاکسی هم راحت سفارش می‌دهد |
 
-(That last one is semi-formal register — fine for web copy, not for a
+(That last one is semi-formal register, fine for web copy, not for a
 proposal. Benefits inherit the artifact's register.)
 
 ### B4. CTA by register
@@ -2426,7 +2746,7 @@ One primary CTA per artifact; repeat it, don't multiply it.
 
 ### B5. Money, honesty, and Persian-specific trust
 
-- **Prices: always name the unit** — تومان vs ریال ambiguity has burned
+- **Prices: always name the unit**, تومان vs ریال ambiguity has burned
   enough customers that unlabeled numbers read as a trick. Persian digits,
   thousands separator: «۸۵٬۰۰۰٬۰۰۰ تومان». Ranges honestly: «از ۳ میلیون
   تومان شروع می‌شود» only if something real costs ۳.
@@ -2438,22 +2758,22 @@ One primary CTA per artifact; repeat it, don't multiply it.
 - **تعارف calibration:** warmth yes, ritual no. «قابل شما را ندارد» jokes
   belong in casual social copy at most; B2B copy earns trust with clarity.
 - **Microcopy:** buttons = short verb phrases («افزودن به سبد خرید»،
-  «ثبت سفارش»، «ادامه»). Error messages: polite, direct, actionable —
+  «ثبت سفارش»، «ادامه»). Error messages: polite, direct, actionable,
   «کد تخفیف معتبر نیست. دوباره بررسی کنید یا بدون کد ادامه دهید.»
 
 ### B6. Landing page skeleton (Persian)
 
-1. هدلاین — the one promise, in the reader's words
-2. زیرتیتر — how, in one sentence
-3. ۳ مزیت — concrete, feature→benefit translated
-4. اثبات — real نمونه‌کار / real numbers / real testimonial (with permission)
-5. رفع اعتراض — سوالات متداول: قیمت، زمان، پشتیبانی، «اگر راضی نبودم؟»
-6. CTA — repeated after each scroll-depth section, same verb each time
+1. هدلاین, the one promise, in the reader's words
+2. زیرتیتر, how, in one sentence
+3. ۳ مزیت, concrete, feature→benefit translated
+4. اثبات, real نمونه‌کار / real numbers / real testimonial (with permission)
+5. رفع اعتراض, سوالات متداول: قیمت، زمان، پشتیبانی، «اگر راضی نبودم؟»
+6. CTA, repeated after each scroll-depth section, same verb each time
 
 ## Part C: Content quality standards (E-E-A-T for Persian sites)
 
 Google evaluates experience/expertise/authoritativeness/trust on competitive
-queries across the board — and its AI-content detection improves every update.
+queries across the board, and its AI-content detection improves every update.
 The writing-side signals, Persian-adapted:
 
 - **Named authors with real bios** (نویسنده با نام، تخصص و عکس). Anonymous
@@ -2469,20 +2789,20 @@ The writing-side signals, Persian-adapted:
   exactly what quality systems flag as generic content. De-AI-ing IS an
   E-E-A-T intervention.
 
-**Word-count floors by page type** (floors, not targets — depth follows intent):
+**Word-count floors by page type** (floors, not targets, depth follows intent):
 homepage ~500، صفحه‌ی خدمات ~800، پست بلاگ ~1500، صفحه‌ی محصول ~400،
 لندینگ ~600، سوالات متداول ~800. Below these, pages read thin to users and
 crawlers alike; padding above them with fluff is equally fatal.
 
-**The doorway-page trap — the classic Iranian agency mistake:** mass-produced
+**The doorway-page trap, the classic Iranian agency mistake:** mass-produced
 «طراحی سایت در تهران / کرج / شیراز / تبریز...» pages with only the city name
 swapped. Google's doorway detection penalizes the whole site. A location page
 is publishable only with genuinely local content: local projects/clients,
 محله and landmark references, a local contact signal. Can't produce that for
-30 cities? Then don't publish 30 pages — one strong «خدمات در سراسر ایران»
+30 cities? Then don't publish 30 pages, one strong «خدمات در سراسر ایران»
 page outranks 30 thin clones after the penalty.
 
-**بریف محتوا (content brief) template** — fill before writing any SEO piece:
+**بریف محتوا (content brief) template**, fill before writing any SEO piece:
 
 ```
 کلیدواژه‌ی اصلی: ...        اینتنت: اطلاعاتی/مقایسه‌ای/تراکنشی
@@ -2496,15 +2816,15 @@ CTA و مقصدش: ...
 ```
 
 **Division of labor:** this skill owns the Persian *writing* layer. Full
-technical SEO — site audits, schema validation, Core Web Vitals, backlinks,
-maps/local packs — belongs to dedicated SEO tooling (e.g. an SEO plugin or
+technical SEO, site audits, schema validation, Core Web Vitals, backlinks,
+maps/local packs, belongs to dedicated SEO tooling (e.g. an SEO plugin or
 agency toolchain); write to their briefs and findings rather than guessing
 technical facts.
 
 ### Verification for SEO/copy deliverables
 
 Same pipeline as all Persian text: `persian_cleanup.py --edit` →
-`fa_lint.py --check` → the native test — plus four genre checks:
+`fa_lint.py --check` → the native test, plus four genre checks:
 does the title match ONE intent? is every factual claim sourced from the
 user/brief? does the CTA verb match the register? does every page in a batch
 carry genuinely unique content (no doorway clones)?
@@ -2513,13 +2833,13 @@ carry genuinely unique content (no doorway clones)?
 
 ---
 
-# PART 10 — Fonts
+# PART 13, Fonts
 
 # Persian fonts: catalog, pairing, embedding
 
-All fonts here are SIL OFL — free for commercial use, embedding allowed.
+All fonts here are SIL OFL, free for commercial use, embedding allowed.
 Bundled families live in `assets/fonts/`. The rest need
-the download_fonts script (full package; chat-only AIs apply the equivalent rules manually) (requires GitHub access — will NOT work in
+the download_fonts script (full package; chat-only AIs apply the equivalent rules manually) (requires GitHub access, will NOT work in
 offline/allowlisted sandboxes; in that case use only what's bundled, or ask
 the user to drop TTFs into the project folder).
 
@@ -2528,16 +2848,16 @@ the user to drop TTFs into the project folder).
 | Font | Personality | Use for | Avoid for | Weights |
 |---|---|---|---|---|
 | **Dastkhat Bar** ★bundled, default display | Geometric, modern, dots merged into bars; recognizably Persian-made | Titles, headings, covers, posters, slides, social images, logos | Long body paragraphs (use Vazirmatn) | 4 bundled (Regular, Medium, Bold, Black); 9 + variable upstream |
-| **Vazirmatn** ★bundled | Neutral, clean, contemporary; the Persian Inter | Body text, UI, documents, anything | — (the safe default) | 9 (Thin–Black) |
+| **Vazirmatn** ★bundled | Neutral, clean, contemporary; the Persian Inter | Body text, UI, documents, anything |, (the safe default) | 9 (Thin–Black) |
 | **Lalezar** ★bundled | Loud, friendly, poster/tabloid display | Headlines, covers, banners, campaign titles | Body text, long headings | 1 |
-| **Shabnam** | Softer, rounder Vazir sibling | Body alternative, friendly docs | — | 5 + FD variants |
+| **Shabnam** | Softer, rounder Vazir sibling | Body alternative, friendly docs |, | 5 + FD variants |
 | **Sahel** | Modern, slightly condensed | Headings, dashboards, UI labels | Dense long-form body | 3 + FD |
 | **Samim** | Sober text face tuned for reading | Long reports, articles, books | Display sizes | 3 + FD |
 | **Parastoo** | Bookish, literary, mild serif flavor | Formal letters, literary/academic docs | Modern tech branding | 2 + FD |
 | **Tanha** | Thin, elegant, airy display | Pull quotes, elegant covers, invitations | Body text (too light) | 1 |
 | **Gandom** | Warm, rounded, approachable | Casual brochures, kids/food/lifestyle content | Corporate formal docs | 2 + FD |
 
-("FD" variants ship with built-in Farsi digit glyphs mapped to ASCII digits —
+("FD" variants ship with built-in Farsi digit glyphs mapped to ASCII digits,
 prefer real Persian digit characters instead; see orthography.md.)
 
 Sources (for `download_fonts.py` or manual download):
@@ -2593,12 +2913,12 @@ upstream `Webfonts/` folder with `dastkhat.css`) next to the page.
 
 ## Typography rules for Persian
 
-- **Line height:** Persian needs more leading than Latin — 1.6–2.0 in CSS,
+- **Line height:** Persian needs more leading than Latin, 1.6–2.0 in CSS,
   `line: 312+` (≥1.3) in docx, more for headings. Tight leading clips
   ascenders and dots.
 - **Size:** Persian x-height runs small; bump body ~1pt/10% over the Latin
   equivalent (11–12pt docx body, 16–18px web).
-- **Never letter-space** (`letter-spacing`/character spacing) — Persian letters
+- **Never letter-space** (`letter-spacing`/character spacing), Persian letters
   join; tracking tears the joins apart. Not even for headings. Use size/weight/
   color for emphasis instead.
 - **Never fake bold/italic.** Use real weights. Italic barely exists in Persian
@@ -2613,7 +2933,7 @@ upstream `Webfonts/` folder with `dastkhat.css`) next to the page.
 
 ### docx (docx-js / python-docx)
 Font name exactly as the family name: `"Vazirmatn"`, `"Lalezar"`.
-Always with `hint: "cs"` (docx-js) or `w:rFonts w:cs=` (python-docx) — see
+Always with `hint: "cs"` (docx-js) or `w:rFonts w:cs=` (python-docx), see
 docx-pdf.md. The font must be installed on the converting machine
 (`bash the install_fonts script (full package; chat-only AIs apply the equivalent rules manually)) or LibreOffice substitutes DejaVu.
 
@@ -2631,7 +2951,7 @@ body {
 }
 ```
 Online pages can use Google Fonts (`family=Vazirmatn:wght@100..900` or
-`family=Lalezar`); offline/PDF-print pages must reference local files —
+`family=Lalezar`); offline/PDF-print pages must reference local files,
 copy them from `assets/fonts/`.
 
 ### pptx
@@ -2647,25 +2967,25 @@ ok = all(ord(c) in cmap for c in "•·۱۲۳؟،؛«»٪٬")
 ```
 Known result for the bundled fonts (Dastkhat Bar checked too): • · and all Persian punctuation/digits are
 present; ▪ ■ ✓ ● ◆ are NOT (they silently fall back to DejaVu in PDFs). Check
-before using anything fancier than • — `verify_pdf.py` will catch the fallback
+before using anything fancier than •, `verify_pdf.py` will catch the fallback
 after the fact, but checking first is cheaper.
 
 
 
 ---
 
-# PART 11 — Word/DOCX + PDF
+# PART 14, Word/DOCX + PDF
 
 # Persian DOCX + PDF: RTL and pagination recipes
 
 Battle-tested fixes from real Persian proposal production. The docx-js (npm `docx`)
 examples are the reference implementation; python-docx equivalents follow at the
-end. Read the whole file before generating a Persian Word document — most of these
+end. Read the whole file before generating a Persian Word document, most of these
 failures are invisible until you convert to PDF and look.
 
 **Pick your library FIRST, in 10 seconds:** if `docx` (npm) is already importable,
-use the docx-js recipes. If not — and in sandboxed environments npm installs are
-often blocked — do NOT spend time fighting the package manager: go straight to
+use the docx-js recipes. If not, and in sandboxed environments npm installs are
+often blocked, do NOT spend time fighting the package manager: go straight to
 python-docx (§6), which ships in most sandboxes and sets the exact same OOXML
 flags. The concepts in §1–§5 (START-not-RIGHT, bidi, cs fonts, keepNext,
 cantSplit) apply identically to both libraries.
@@ -2693,18 +3013,18 @@ reusable part; the styling is not.
 ### 1.1 The core trap: RIGHT means visual LEFT in RTL
 
 In OOXML, when `bidirectional: true` is set, `AlignmentType.RIGHT` is interpreted
-as "end of text" — and in RTL, "end" is the **visual left**. Persian text aligned
+as "end of text", and in RTL, "end" is the **visual left**. Persian text aligned
 RIGHT renders left-aligned. Use `START`, which in RTL always means visual right.
 
 ```javascript
-// ❌ WRONG — left-aligns Persian in RTL
+// ❌ WRONG, left-aligns Persian in RTL
 new Paragraph({
   alignment: AlignmentType.RIGHT,
   bidirectional: true,
   children: [new TextRun({ text: "متن فارسی", font: { name: "Vazirmatn" } })]
 })
 
-// ✅ RIGHT — visually right-aligned
+// ✅ RIGHT, visually right-aligned
 new Paragraph({
   alignment: AlignmentType.START,
   bidirectional: true,
@@ -2718,7 +3038,7 @@ new Paragraph({
 
 `hint: "cs"` (Complex Script) tells Word this font applies to the Persian/Arabic
 script run. Without it Word may pick a different font for Persian glyphs.
-Audit rule: **grep your generator for `AlignmentType.RIGHT` — every hit is a bug**
+Audit rule: **grep your generator for `AlignmentType.RIGHT`, every hit is a bug**
 (use `END` only when you deliberately want visual left, e.g. a Latin code block).
 
 Define a helper once and use it for all Persian runs:
@@ -2744,8 +3064,8 @@ new Table({
   rows: [new TableRow({
     cantSplit: true,
     children: [
-      new TableCell({ children: [/* first item — visual RIGHT */] }),
-      new TableCell({ children: [/* second item — visual LEFT */] }),
+      new TableCell({ children: [/* first item, visual RIGHT */] }),
+      new TableCell({ children: [/* second item, visual LEFT */] }),
     ]
   })]
 })
@@ -2768,7 +3088,7 @@ const toFa = (n) => String(n).replace(/[0-9]/g, d => faDigits[+d]);
 fa(toFa(i + 1) + ".  ", { bold: true })
 ```
 
-Prices too: «۲۵٬۰۰۰٬۰۰۰ تومان» (U+066C or ، as thousands separator — pick one
+Prices too: «۲۵٬۰۰۰٬۰۰۰ تومان» (U+066C or ، as thousands separator, pick one
 and be consistent).
 
 ### 1.4 Symbols: verify glyphs exist
@@ -2784,10 +3104,10 @@ print(0x2299 in cmap)  # ⊙ supported?
 
 Verified safe in the bundled Dastkhat Bar, Vazirmatn and Lalezar: `•` (U+2022), `·` (U+00B7).
 NOT in Dastkhat Bar/Vazirmatn/Lalezar (falls back to DejaVu): ▪ ■ ⊙ ◆ ✓ ✕ ● ○ and emoji.
-Other Persian fonts have different coverage — run the check above before using
+Other Persian fonts have different coverage, run the check above before using
 any symbol; a fallback shows up later as a DejaVu row in `pdffonts`.
 
-### 1.5 Every section: bidi — and VERIFY it reached the XML
+### 1.5 Every section: bidi, and VERIFY it reached the XML
 
 ```javascript
 sections.push({
@@ -2802,7 +3122,7 @@ sections.push({
 **Setting it is not the same as it being written.** Some docx-js versions
 silently drop `bidi` from section properties, and in python-docx it is easy to
 append `<w:bidi/>` in the wrong position. `<w:bidi/>` must be the FIRST child
-of `<w:sectPr>` (OOXML enforces child order — appended at the end, renderers
+of `<w:sectPr>` (OOXML enforces child order, appended at the end, renderers
 ignore it). Always check the produced file, not your source code:
 
 ```bash
@@ -2814,7 +3134,7 @@ unzip -p output.docx word/document.xml | grep -o '<w:sectPr[^>]*>.\{0,20\}'
 **What section bidi actually controls** (measured, LibreOffice render):
 it sets the section's BASE direction, which every element without its own
 explicit direction inherits. A table with no `bidiVisual` renders its first
-column on the LEFT without section bidi, and on the RIGHT with it — a silent
+column on the LEFT without section bidi, and on the RIGHT with it, a silent
 column-order reversal. Paragraphs and runs that DO carry their own
 `bidirectional`/`rightToLeft` flags render correctly either way, so a
 fully-flagged document may look fine and still be a trap: the first element
@@ -2824,7 +3144,7 @@ Treat section bidi as the safety net, not the mechanism: set it, verify it in
 the XML, AND set the per-paragraph/run/table flags. Belt and braces, because
 each covers what the other misses.
 
-**Patch it post-generation when the library drops it** — language-agnostic,
+**Patch it post-generation when the library drops it**, language-agnostic,
 works on any .docx from any toolchain:
 
 ```python
@@ -2858,7 +3178,7 @@ styles: {
     document: {
       run: {
         font: { name: "Vazirmatn", hint: "cs" },
-        size: 22,            // 11pt — half-points
+        size: 22,            // 11pt, half-points
         rightToLeft: true,
       },
       paragraph: {
@@ -2872,7 +3192,7 @@ styles: {
 
 ---
 
-## 2. Divider / full-bleed pages (OPTIONAL — only if the design calls for them)
+## 2. Divider / full-bleed pages (OPTIONAL, only if the design calls for them)
 
 This whole section is a technique, not a recommendation. Plain documents need
 no divider pages. Build them only when the user's design or brand asks for
@@ -2910,7 +3230,7 @@ sections.push({
 ### White bars on dark pages (LibreOffice)
 
 LibreOffice enforces a minimum header/footer margin, leaving white strips on
-full-bleed dark pages. Fix in PDF post-processing with PyMuPDF — paint the
+full-bleed dark pages. Fix in PDF post-processing with PyMuPDF, paint the
 background color over the strips (set `BG` to the page's own color):
 
 ```python
@@ -2955,7 +3275,7 @@ function sectionHeading(text) {
     spacing: { before: 480, after: 280, line: 600, lineRule: "atLeast" },
     keepNext: true,
     keepLines: true,
-    // border/color OPTIONAL and neutral — omit for plain output; set only
+    // border/color OPTIONAL and neutral, omit for plain output; set only
     // from the user's brief or brand. Structure is what matters here.
     children: [
       fa("•  ", { size: 32, bold: true }),   // • verified in Vazirmatn; ▪ is NOT
@@ -2970,7 +3290,7 @@ workflow-step titles (keep with their description).
 
 ### 3.2 Unsplittable cards
 
-Wrap each card/box in a single-cell table with `cantSplit` — if it doesn't fit,
+Wrap each card/box in a single-cell table with `cantSplit`, if it doesn't fit,
 the whole card moves to the next page instead of tearing in half:
 
 ```javascript
@@ -2997,7 +3317,7 @@ items.push(new Table({
 }));
 ```
 
-Caveat: a card taller than one page will overflow — keep cards under ~¾ page.
+Caveat: a card taller than one page will overflow, keep cards under ~¾ page.
 
 ### 3.3 No blank pages
 
@@ -3024,7 +3344,7 @@ Second, manual `PageBreak` right before a section break:
 items.push(new Paragraph({ children: [new TextRun({ text: "" })] }));
 items.push(new Paragraph({ children: [new PageBreak()] }));
 
-// ✅ a new section already starts a new page — no PageBreak needed
+// ✅ a new section already starts a new page, no PageBreak needed
 ```
 
 ### 3.4 Paragraph integrity
@@ -3061,12 +3381,12 @@ new TableRow({ cantSplit: true, children: dataCells });                      // 
 4. Verify (§5).
 
 Persian sizing guidance: body 11–12pt, line spacing ≥1.3 (`line: 312+`);
-headings need `lineRule: "atLeast"` with generous values — Persian ascenders/
+headings need `lineRule: "atLeast"` with generous values, Persian ascenders/
 descenders clip in tight exact line heights.
 
 ---
 
-## 4.5 Package integrity — "Word says the file is corrupt"
+## 4.5 Package integrity, "Word says the file is corrupt"
 
 RTL correctness is worthless if Word refuses to open the file at all. A .docx is
 a ZIP of XML parts, and a few structural rules decide whether Office accepts it:
@@ -3079,7 +3399,7 @@ a ZIP of XML parts, and a few structural rules decide whether Office accepts it:
 | Every XML part well-formed, no control chars (<0x20 except tab/LF/CR) | one stray byte kills the whole document |
 | No duplicate part names | only the first wins; Word complains |
 
-**python-docx ships a Word-for-Mac-2011 template — verified, not folklore.**
+**python-docx ships a Word-for-Mac-2011 template, verified, not folklore.**
 Every document created with `Document()` inherits these artifacts:
 
 ```
@@ -3100,12 +3420,12 @@ python3 scripts/verify_docx.py out.docx --fix --sanitize
 
 `--sanitize` removes the stray parts, strips their references from
 `[Content_Types].xml` and the `.rels` files (leaving them would create dangling
-relationships — worse than the artifacts), and normalises the XML declarations.
+relationships, worse than the artifacts), and normalises the XML declarations.
 It re-validates afterwards and refuses to hand back a package it just broke.
 Measured on a real proposal: 17 parts → 15, content and RTL flags identical,
 PDF conversion still clean.
 
-**The nuclear option — LibreOffice round-trip.** LibreOffice parses leniently
+**The nuclear option, LibreOffice round-trip.** LibreOffice parses leniently
 and re-serialises into a clean, Office-compliant package, which fixes most
 inherited corruption in one step:
 
@@ -3114,7 +3434,7 @@ soffice --headless --convert-to docx --outdir <OTHER_dir> input.docx
 ```
 
 Input and output directories must differ, or soffice silently fails. Caveat:
-a round-trip re-renders styles, so re-run the RTL checks afterwards — it can
+a round-trip re-renders styles, so re-run the RTL checks afterwards, it can
 also drop or alter formatting you set deliberately. Prefer `--sanitize` for
 files you generated; keep the round-trip for files that arrive already broken.
 
@@ -3122,7 +3442,7 @@ files you generated; keep the round-trip for files that arrive already broken.
 bytes `PK\x03\x04`; run `verify_docx.py` to name the defective part; try the
 LibreOffice round-trip; only then do manual surgery (rebuild the ZIP with
 `[Content_Types].xml` first, dropping the offending part and every reference to
-it). Never edit the user's original — always work on a copy.
+it). Never edit the user's original, always work on a copy.
 
 ## 5. Verification checklist (run every time)
 
@@ -3225,7 +3545,7 @@ Notes that bite in python-docx specifically:
 - `w:szCs` matters: without it, complex-script text ignores your size.
 - `w:bCs` matters: bold Persian needs it, or only Latin runs embolden.
 - The unsplittable-card trick is identical: 1×1 table + `cant_split(row)`.
-- Same digits/symbols/verification rules as above — they're format rules,
+- Same digits/symbols/verification rules as above, they're format rules,
   not library rules.
 
 ### 6.1 Three failures the per-paragraph helpers do NOT fix
@@ -3259,7 +3579,7 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
     _set(OxmlElement('w:bidi'), st.element.get_or_add_pPr())
 
     # Built-in Heading styles: Persian font, bidi, and NO inherited color.
-    # Word's Heading 1-4 default to blue — an accent the user never asked for.
+    # Word's Heading 1-4 default to blue, an accent the user never asked for.
     for i in range(1, 5):
         try:
             h = doc.styles[f'Heading {i}']
@@ -3283,7 +3603,7 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
 `doc.add_paragraph(style='List Number')` writes numbering into `numbering.xml`,
 which carries no bidi and renders Latin `1.` on the wrong side; the `List
 Bullet` glyph comes from OpenSymbol and drags a fallback font into the PDF.
-Number manually instead — the marker becomes a normal Persian run you control:
+Number manually instead, the marker becomes a normal Persian run you control:
 
 ```python
 FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
@@ -3291,7 +3611,7 @@ to_fa = lambda n: str(n).translate(str.maketrans("0123456789", FA_DIGITS))
 
 for i, item in enumerate(items, 1):
     p = rtl_paragraph(doc.add_paragraph())
-    fa_run(p, f"{to_fa(i)}.  ")     # ۱.  ۲.  ۳. — stays RTL, right side
+    fa_run(p, f"{to_fa(i)}.  ")     # ۱.  ۲.  ۳., stays RTL, right side
     fa_run(p, item)
 
 for item in bullets:
@@ -3302,7 +3622,7 @@ for item in bullets:
 Indent with `p.paragraph_format.right_indent` (RTL side), not `left_indent`.
 
 **Headers and footers are separate XML parts** (`header1.xml`, `footer1.xml`)
-and inherit nothing from the body — apply `rtl_paragraph` + `fa_run` to each:
+and inherit nothing from the body, apply `rtl_paragraph` + `fa_run` to each:
 
 ```python
 for section in doc.sections:
@@ -3311,23 +3631,23 @@ for section in doc.sections:
             rtl_paragraph(p)
             # rebuild text through fa_run so the cs font/rtl flags exist
 ```
-Page numbers in footers: a Latin field digit flips the line — prefer a Persian
+Page numbers in footers: a Latin field digit flips the line, prefer a Persian
 literal, or accept Latin numerals in the footer only.
 
 **Confirm the fix in the output, not the code:** `pdffonts out.pdf` must list
 your Persian font and nothing else. A `DejaVu` or `OpenSymbol` row means a
-glyph fell back — usually a list bullet or a symbol from §1.4.
+glyph fell back, usually a list bullet or a symbol from §1.4.
 the verify_pdf script (full package; chat-only AIs apply the equivalent rules manually) flags this automatically.
 
 
 
 ---
 
-# PART 12 — PowerPoint
+# PART 15, PowerPoint
 
 # Persian PowerPoint: RTL slides with python-pptx
 
-PowerPoint has no document-level RTL switch — direction is set per paragraph
+PowerPoint has no document-level RTL switch, direction is set per paragraph
 and per run, which is why half-fixed Persian decks are so common. Every text
 frame needs the treatment below.
 
@@ -3341,7 +3661,7 @@ from lxml import etree
 
 def rtl_paragraph(paragraph, align=PP_ALIGN.RIGHT):
     """RTL direction + visual-right alignment for a pptx paragraph.
-    In DrawingML (unlike OOXML/docx!) algn='r' is PHYSICAL right — safe to use."""
+    In DrawingML (unlike OOXML/docx!) algn='r' is PHYSICAL right, safe to use."""
     paragraph.alignment = align
     pPr = paragraph._p.get_or_add_pPr()
     pPr.set('rtl', '1')
@@ -3356,7 +3676,7 @@ def fa_run(run, font='Vazirmatn', size=18, bold=False, color=None):
     cs = rPr.find(qn('a:cs'))
     if cs is None:
         cs = etree.SubElement(rPr, qn('a:cs'))
-    cs.set('typeface', font)      # complex-script typeface — REQUIRED for Persian
+    cs.set('typeface', font)      # complex-script typeface, REQUIRED for Persian
 
 def fa_text_frame(tf, font='Vazirmatn', size=18):
     """Apply to every paragraph+run in a text frame."""
@@ -3394,7 +3714,7 @@ buChar = etree.SubElement(pPr, qn('a:buChar')); buChar.set('char', '•')
 ```
 
 Numbered lists: `buAutoNum` renders Latin digits only. For Persian numbering,
-disable auto bullets (`a:buNone`) and prefix runs manually: «۱. »، «۲. » —
+disable auto bullets (`a:buNone`) and prefix runs manually: «۱. »، «۲. »,
 Persian digits keep the line RTL (same rule as docx).
 
 ## Tables
@@ -3402,11 +3722,11 @@ Persian digits keep the line RTL (same rule as docx).
 `a:tbl` has no bidiVisual equivalent that survives PowerPoint round-trips.
 Build RTL tables by **reversing column order yourself** (first data column =
 rightmost cell) and applying `rtl_paragraph`/`fa_run` to every cell. Header
-row: bold + fill; keep rows short — pptx tables don't paginate.
+row: bold + fill; keep rows short, pptx tables don't paginate.
 
 ## Fonts and delivery
 
-- Use bundled Vazirmatn (+ Lalezar for title slides) — see fonts.md pairings.
+- Use bundled Vazirmatn (+ Lalezar for title slides), see fonts.md pairings.
 - PowerPoint font embedding is flaky cross-platform (and python-pptx can't do
   it). If the deck travels beyond machines with the fonts installed, ALWAYS
   ship a PDF export alongside: install fonts (`bash the install_fonts script (full package; chat-only AIs apply the equivalent rules manually)),
@@ -3419,7 +3739,7 @@ row: bold + fill; keep rows short — pptx tables don't paginate.
 
 Apply html-css.md rules in the source HTML: `<html dir="rtl" lang="fa">`,
 Vazirmatn @font-face, `text-align: right`, Persian digits, no letter-spacing.
-Then visually verify a rendered screenshot of at least the first 3 slides —
+Then visually verify a rendered screenshot of at least the first 3 slides,
 bidi bugs in HTML pipelines show up as scrambled punctuation at line edges.
 
 ## Checklist
@@ -3435,7 +3755,7 @@ bidi bugs in HTML pipelines show up as scrambled punctuation at line edges.
 
 ---
 
-# PART 13 — HTML / CSS / email
+# PART 16, HTML / CSS / email
 
 # Persian HTML/CSS: RTL web pages, emails, and HTML→PDF
 
@@ -3471,9 +3791,9 @@ component survives reuse.
 ```css
 body {
   font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
-  font-size: 17px;          /* Persian reads small — go one step larger */
+  font-size: 17px;          /* Persian reads small, go one step larger */
   line-height: 1.8;         /* 1.6 minimum; Persian clips below that */
-  letter-spacing: 0;        /* NEVER track Persian — it breaks letter joins */
+  letter-spacing: 0;        /* NEVER track Persian, it breaks letter joins */
 }
 h1, h2, h3 { line-height: 1.5; font-weight: 700; }  /* real weights, no faux bold */
 ```
@@ -3495,7 +3815,7 @@ disrupt bidi ordering. Tools:
 ```
 
 CSS equivalent: `unicode-bidi: isolate` (default for `<bdi>`).
-Fix stray punctuation jumping to the wrong side with `&lrm;`/`&rlm;` marks —
+Fix stray punctuation jumping to the wrong side with `&lrm;`/`&rlm;` marks,
 but if you need many of them, wrap the fragment in `<bdi>` instead.
 
 Numbers: use Persian digits ۰-۹ in prose (they inherit RTL correctly).
@@ -3503,7 +3823,7 @@ Keep inputs like phone/URL fields `dir="ltr"` with `text-align: start`.
 
 ### Layout mirroring
 
-- Flex/grid auto-mirror under `dir=rtl` — write `flex-direction: row` and let
+- Flex/grid auto-mirror under `dir=rtl`, write `flex-direction: row` and let
   the browser flip it. Don't write `row-reverse` to "fix" RTL; that double-flips.
 - Icons with direction (arrows, chevrons, back buttons): mirror with
   `[dir="rtl"] .icon-arrow { transform: scaleX(-1); }`. Symmetric icons stay.
@@ -3530,13 +3850,13 @@ See fonts.md for the catalog. Online: Google Fonts serves Vazirmatn and Lalezar:
 ```
 
 Offline / HTML→PDF / email: embed local files from `assets/fonts/` via
-`@font-face`. Never rely on system fonts for Persian — Windows falls back to
+`@font-face`. Never rely on system fonts for Persian, Windows falls back to
 Segoe UI (passable), macOS to Geeza Pro (wrong flavor), Linux to DejaVu (broken).
 
 ## HTML email
 
 Email clients strip `<style>` unpredictably:
-- `dir="rtl"` attribute on every structural `<table>`, `<td>`, `<div>` — not CSS.
+- `dir="rtl"` attribute on every structural `<table>`, `<td>`, `<div>`, not CSS.
 - Inline styles only: `style="font-family:Tahoma,Arial; text-align:right; direction:rtl"`.
 - Web fonts don't load in most clients → Tahoma is the classic Persian-safe
   email font stack.
@@ -3554,7 +3874,7 @@ p { orphans: 2; widows: 2; }                   /* no lonely lines */
 .divider-page { break-before: page; break-after: page; }
 ```
 
-- weasyprint honors `break-*` well and embeds @font-face fonts — good default.
+- weasyprint honors `break-*` well and embeds @font-face fonts, good default.
 - Headless Chrome (`--print-to-pdf`) also works; ensure fonts are installed
   (`bash the install_fonts script (full package; chat-only AIs apply the equivalent rules manually)) or referenced via @font-face with absolute
   paths.
@@ -3577,7 +3897,7 @@ p { orphans: 2; widows: 2; }                   /* no lonely lines */
 
 ---
 
-# PART 14 — Images, reportlab PDFs, Excel
+# PART 17, Images, reportlab PDFs, Excel
 
 # Persian patches for format-skill toolchains
 
@@ -3589,7 +3909,7 @@ pptx → pptx.md; this file covers the rest.)
 ## 1. Images & posters (canvas-design skill, PIL/Pillow)
 
 Naive `draw.text(..., 'سلام دنیا')` renders Persian LEFT-to-right with
-DISCONNECTED letters — instantly, obviously broken to any reader.
+DISCONNECTED letters, instantly, obviously broken to any reader.
 
 **Check raqm first** (complex-script shaping engine in Pillow):
 
@@ -3598,7 +3918,7 @@ from PIL import features
 assert features.check('raqm')   # True in most modern Pillow builds
 ```
 
-**With raqm (the normal case)** — pass direction and language, anchor right:
+**With raqm (the normal case)**, pass direction and language, anchor right:
 
 ```python
 from PIL import Image, ImageDraw, ImageFont
@@ -3613,9 +3933,9 @@ draw.text(
 ```
 
 - Multi-line: draw each line separately (or `multiline_text` with
-  `direction='rtl'` + `align='right'`), line height ≥ 1.6 × font size —
+  `direction='rtl'` + `align='right'`), line height ≥ 1.6 × font size,
   Persian clips in tight leading.
-- Mixed Persian/Latin in one line: raqm handles bidi correctly — do NOT
+- Mixed Persian/Latin in one line: raqm handles bidi correctly, do NOT
   reverse strings manually.
 - Never letter-space; use Dastkhat Bar (`assets/fonts/DastkhatBar-Black.ttf`) for display headlines, Vazirmatn otherwise
   (fonts.md pairings apply to posters too).
@@ -3631,7 +3951,7 @@ shaped = get_display(arabic_reshaper.reshape('سلام دنیا'))
 draw.text((x, y), shaped, font=font)   # per line; bidi already applied
 ```
 
-These packages may not be installable in sandboxed environments — if neither
+These packages may not be installable in sandboxed environments, if neither
 raqm nor reshaper is available, render the text via HTML→screenshot instead
 of PIL.
 
@@ -3666,7 +3986,7 @@ c.drawRightString(page_width - margin, y, line)   # right-anchored per line
 ```
 
 Manipulating EXISTING Persian PDFs (merge/split/rotate/extract via pypdf,
-form-filling) is safe — those operations never touch text shaping.
+form-filling) is safe, those operations never touch text shaping.
 Always finish with the verify_pdf script (full package; chat-only AIs apply the equivalent rules manually) out.pdf --expect-font Vazirmatn`.
 
 ## 3. Excel (xlsx skill, openpyxl / pandas)
@@ -3700,7 +4020,7 @@ for cell in row:
 - Headers, sheet names, chart titles: Persian, Vazirmatn, bold.
 - pandas: `df.to_excel(...)` first, then reopen with openpyxl to apply
   rightToLeft + fonts + alignment (pandas can't set them).
-- Column order: with rightToLeft the first column (A) displays rightmost —
+- Column order: with rightToLeft the first column (A) displays rightmost,
   which is where Persian readers expect the first column. Write data in
   logical order and let the view mirror it.
 

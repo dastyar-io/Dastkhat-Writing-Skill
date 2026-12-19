@@ -2,7 +2,7 @@
 
 AI Persian fails in a specific way: it is *too correct*. Too formal, too کتابی,
 inflated with ceremony that no working Iranian writer uses. The fix is not
-"be casual everywhere" — a slangy proposal is as wrong as a bureaucratic
+"be casual everywhere", a slangy proposal is as wrong as a bureaucratic
 Instagram caption. The fix is: pick the right register, then strip the tells.
 
 ## Part 1: Register detection
@@ -44,17 +44,17 @@ Cues that flip toward casual: کپشن، استوری، پست اینستا، ت
 
 ### نامه اداری conventions (Formal-اداری)
 
-Persian administrative letters have fixed furniture — using it correctly IS
+Persian administrative letters have fixed furniture, using it correctly IS
 the register:
 
 - **Structure:** موضوع (one line) ← گیرنده با سمت ← «با سلام و احترام؛» ←
   body (short, one request per letter) ← closing formula ← نام، سمت، تاریخ.
 - **Honorifics:** جناب آقای / سرکار خانم + [دکتر/مهندس] + surname;
   «مدیریت محترم ...»، «ریاست محترم ...». Never تو، never first names.
-- **Openers:** «با سلام و احترام؛» or «احتراماً، به استحضار می‌رساند...» —
+- **Openers:** «با سلام و احترام؛» or «احتراماً، به استحضار می‌رساند...»,
   one احتراماً maximum; stacking ceremony reads as parody.
 - **Closers:** «با تشکر و احترام»، «پیشاپیش از همکاری شما سپاسگزارم».
-- Body verbs stay است/می‌شود (NOT می‌باشد — even اداری doesn't excuse it;
+- Body verbs stay است/می‌شود (NOT می‌باشد, even اداری doesn't excuse it;
   it only feels mandatory because bad letters normalized it).
 - Requests: «خواهشمند است دستور فرمایید...» is the standard polite-request
   formula and is correct here, though it would be fossil anywhere else.
@@ -64,7 +64,7 @@ the register:
 Formal Persian does NOT mean bureaucratic Persian. The models default to اداری
 ceremony; real professional writing is closer to a smart person talking carefully:
 
-- **است، شد، کرد** — never می‌باشد، گردید، به عمل آورد. The می‌باشد register is
+- **است، شد، کرد**, never می‌باشد، گردید، به عمل آورد. The می‌باشد register is
   a government-office fossil; in a proposal it reads as either lazy or machine.
 - Short sentences. One idea per sentence. Persian tolerates long chains of
   که-clauses; readers don't.
@@ -74,7 +74,7 @@ ceremony; real professional writing is closer to a smart person talking carefull
 - Warmth is allowed. تعارف is allowed in openings/closings of letters
   (یک سطر، نه یک بند). Flattery-padding is not.
 
-**The warmth trap — «انسانی» یعنی روان، نه خودمونی.** Over-correcting away from
+**The warmth trap, «انسانی» یعنی روان، نه خودمونی.** Over-correcting away from
 کتابی lands in colloquial idiom, which in a proposal or contract reads as
 unprofessional to exactly the client you're trying to win. In proposals,
 contracts, invoices, official letters and reports, these do NOT belong:
@@ -83,7 +83,7 @@ contracts, invoices, official letters and reports, these do NOT belong:
   «رهایتان نمی‌کنیم» (→ همراهتان می‌مانیم)، «نه آخر کار» (→ و به پایان پروژه
   موکول نمی‌شود)، «پیش خودتان می‌ماند» (→ در اختیار خودتان باقی می‌ماند)
 - Spoken sentence shapes: «همین هفته یک جلسه بگذاریم» → «پیشنهاد می‌کنیم همین
-  هفته جلسه‌ای کوتاه برگزار شود» — the suggestion stays, the register rises.
+  هفته جلسه‌ای کوتاه برگزار شود», the suggestion stays, the register rises.
 - Where warmth in a formal document actually comes from: short clear sentences،
   concrete numbers، direct «شما»، and ONE warm line in the closing. Not chatty
   idioms scattered through the body.
@@ -113,7 +113,7 @@ For social/chat contexts, written Persian mirrors speech:
   strangers is rude; overusing formal شما forms with friends is cold.
 - **تعارف:** exists even casually («قابلی نداره»، «مخلصیم») but one beat of it.
   Don't stack three politeness rituals in a DM.
-- **هکسره — the error that undoes everything else.** Colloquial writing is
+- **هکسره, the error that undoes everything else.** Colloquial writing is
   exactly where the «ـه» clitic (= است) lives, so it is also where writers
   collide it with the ezafe kasre. «این کتابه» (this is a book) is right;
   «کتابه من» is wrong and should be «کتابِ من». One هکسره in an Instagram
@@ -126,22 +126,22 @@ and hold it. (Exception: quoting someone's speech inside formal text.)
 
 Brand-fact rule (all registers, especially marketing copy): use only facts the
 user or their brief actually provides. Never invent stats, years of experience,
-client counts, partner names, or hashtags — an invented «۹۷٪ رضایت» or a brand
+client counts, partner names, or hashtags, an invented «۹۷٪ رضایت» or a brand
 hashtag the user never asked for damages trust more than a plain sentence. No
 facts available? Write generic-but-concrete claims and tell the user which
-blanks to fill. The full discipline — separating واقعیت from نظر, پیش‌بینی and
-ادعا, and what to do with contradictory sources — is in content-structures.md §3.
+blanks to fill. The full discipline, separating واقعیت from نظر, پیش‌بینی and
+ادعا, and what to do with contradictory sources, is in content-structures.md §3.
 
 Point of view is a separate axis from register, and an easy one to get wrong:
 impersonal for facts and mechanisms, second person for what the reader does
-(the verb alone — repeating «شما» reads as translated English), «ما» only for
+(the verb alone, repeating «شما» reads as translated English), «ما» only for
 the organization's own actions and responsibilities. See content-structures.md
 §1 for the full table; social-channels.md covers what changes per channel.
 
-## Part 2: Persian AI tells — find and rewrite
+## Part 2: Persian AI tells, find and rewrite
 
 These are the patterns that make Iranian readers say «اینو ربات نوشته». Scan for
-every one; rewrite, don't delete — keep the meaning, lose the tell. Watch for
+every one; rewrite, don't delete, keep the meaning, lose the tell. Watch for
 **clusters**: one «همچنین» is fine; همچنین + می‌باشد + «در دنیای امروز» is a confession.
 
 ### T1. می‌باشد disease (copula inflation)
@@ -149,7 +149,7 @@ The single loudest tell. Also: به شمار می‌رود، محسوب می‌�
 قرار دارد (for است), گردیده است.
 
 > ❌ وردپرس یکی از محبوب‌ترین سیستم‌های مدیریت محتوا می‌باشد و ابزاری قدرتمند محسوب می‌شود.
-> ✅ وردپرس محبوب‌ترین سیستم مدیریت محتواست — قدرتش هم دقیقاً از همین‌جا می‌آید.
+> ✅ وردپرس محبوب‌ترین سیستم مدیریت محتواست, قدرتش هم دقیقاً از همین‌جا می‌آید.
 
 ### T2. Ceremonial filler announcements
 لازم به ذکر است که، شایان ذکر است، قابل توجه است که، همان‌طور که می‌دانید،
@@ -164,7 +164,7 @@ The single loudest tell. Also: به شمار می‌رود، محسوب می‌�
 with the concrete claim.
 
 > ❌ سئو نقش بسزایی در موفقیت کسب‌وکار شما ایفا می‌کند.
-> ✅ اگر در نتایج گوگل دیده نشوید، مشتری هم ندارید — سئو یعنی همین.
+> ✅ اگر در نتایج گوگل دیده نشوید، مشتری هم ندارید, سئو یعنی همین.
 
 ### T4. Generic openers and closers
 Openers: در دنیای امروز، در عصر دیجیتال، امروزه با پیشرفت تکنولوژی، با گسترش
@@ -183,7 +183,7 @@ Openers: در دنیای امروز، در عصر دیجیتال، امروزه 
 > هزار سفارش دارند.
 
 ### T7. Rule of three
-سریع، آسان و مطمئن؛ طراحی، توسعه و پشتیبانی — the triad rhythm is an AI
+سریع، آسان و مطمئن؛ طراحی، توسعه و پشتیبانی, the triad rhythm is an AI
 fingerprint in Persian exactly as in English. Two items, or four, or one
 developed idea.
 
@@ -193,19 +193,19 @@ sentence ends. State the positive claim plainly.
 
 ### T9. Tacked-on analysis clauses (the -ing disease in Persian)
 که نشان‌دهنده‌ی ... است، که بیانگر ... می‌باشد، که حاکی از ... است،
-که گواهی است بر — fake depth suffixes. If the analysis matters, give it its
+که گواهی است بر, fake depth suffixes. If the analysis matters, give it its
 own sentence with evidence; usually, delete.
 
 ### T10. Vague authority
-کارشناسان معتقدند، مطالعات نشان می‌دهد، تحقیقات ثابت کرده — with no named
+کارشناسان معتقدند، مطالعات نشان می‌دهد، تحقیقات ثابت کرده, with no named
 source. Name it (طبق گزارش ۲۰۲۴ Semrush...) or drop the appeal.
 
 ### T11. False ranges
-«از طراحی سایت گرفته تا سئو و تولید محتوا» when the items aren't on any scale —
+«از طراحی سایت گرفته تا سئو و تولید محتوا» when the items aren't on any scale,
 just list the services.
 
 ### T12. Em dashes and English punctuation rhythm
-Persian prose traditionally has no em dash; ChatGPT-style «متن — توضیح — ادامه»
+Persian prose traditionally has no em dash; ChatGPT-style «متن, توضیح, ادامه»
 is a hard tell. Use «،»، «؛»، parentheses، or a new sentence. (This file uses
 one for contrast; your deliverables get zero.)
 
@@ -220,25 +220,25 @@ an Iranian didn't write it.
 connects naturally with و، هم، تازه (casual), or nothing.
 
 ### T15. Fake tanvin words
-گاهاً، دوماً، ناچاراً — tanvin on Persian words is wrong (tanvin is Arabic
+گاهاً، دوماً، ناچاراً, tanvin on Persian words is wrong (tanvin is Arabic
 morphology). Use گاهی، دوم اینکه، به‌ناچار. (Real Arabic loans keep it:
 واقعاً، حتماً، اصلاً، لطفاً.)
 
 ### T16. Bold-header bullet lists
 The «**سرعت بالا:** توضیح» list format is ChatGPT furniture. In prose
-deliverables, write paragraphs. Bullets only when the content is truly a list —
+deliverables, write paragraphs. Bullets only when the content is truly a list,
 and then plain bullets, no bold-colon headers. To mark what matters inside
 a sentence, put it in «گیومه» (orthography.md §4.1), not in bold.
 
 ### T17. Sycophantic chat residue
-سؤال بسیار خوبی است!، البته!، خوشحال می‌شوم کمک کنم، امیدوارم مفید بوده باشد —
+سؤال بسیار خوبی است!، البته!، خوشحال می‌شوم کمک کنم، امیدوارم مفید بوده باشد,
 chatbot correspondence pasted into content. Delete on sight.
 Same for instruction echoes: طبق درخواست، بر اساس توضیحات شما، مطابق دستور
-ارائه‌شده — the text answers a prompt nobody else can see.
+ارائه‌شده, the text answers a prompt nobody else can see.
 
-### T18. Universal tells (from the English humanizer — they transfer)
+### T18. Universal tells (from the English humanizer, they transfer)
 Elegant variation (وب‌سایت/سایت/پلتفرم/پورتال cycling for one thing);
-passive hiding the actor (تصمیم گرفته شد — by whom?); excessive hedging
+passive hiding the actor (تصمیم گرفته شد, by whom?); excessive hedging
 (شاید بتوان گفت که احتمالاً); staccato manufactured drama; aphorism formulas
 («سئو زبانِ اعتماد است»); emojis decorating headings; Title Case in Latin
 brand names mid-Persian is fine, but no ALL-CAPS shouting.
@@ -246,18 +246,18 @@ brand names mid-Persian is fine, but no ALL-CAPS shouting.
 ## Part 3: What NOT to flag
 
 - **Correct formal Persian is not a tell.** A contract in proper formal register
-  is supposed to be formal — just not می‌باشد-formal.
+  is supposed to be formal, just not می‌باشد-formal.
 - **تعارف is human.** One line of «با احترام» or «قربان شما» in a letter is
   culture, not AI. Only flag stacked, empty ceremony.
-- **Poetry and literary prose** play by their own rules — سعدی gets to use
+- **Poetry and literary prose** play by their own rules, سعدی gets to use
   constructions a proposal can't. Don't "humanize" quoted poetry, آیات, titles,
   or proper names. Never edit inside quotations.
 - **Loanwords are normal.** Iranians say آپدیت، پیج، استوری، دیجیتال مارکتینگ.
   Forcing pure-Persian coinages (تارنما for سایت) sounds weirder than the loan.
-- **One همچنین, one خیلی, one exclamation** — isolated instances mean nothing.
+- **One همچنین, one خیلی, one exclamation**, isolated instances mean nothing.
   Look for clusters.
 
-## Part 3.5: Why machine prose reads flat — the underlying mechanism
+## Part 3.5: Why machine prose reads flat, the underlying mechanism
 
 T1–T18 are symptoms. Two properties of how language models generate text
 explain most of them, and knowing the cause lets you fix cases the list doesn't
@@ -269,11 +269,11 @@ one. In Persian this surfaces as the safe collocation every single time:
 «اهمیت» always arriving with «ویژه‌ای»، «نقش» with «بسزایی»، «تیم» with
 «مجرب». Nothing is wrong with any one of them; the tell is that no phrase ever
 surprises. A human writer, even a careful one, occasionally reaches for the
-less obvious word — and that irregularity is what reads as a person thinking.
+less obvious word, and that irregularity is what reads as a person thinking.
 
 **Uniformity (burstiness).** Human writing varies: a 6-word sentence next to a
 30-word one, a two-line paragraph after a dense one, a section that runs long
-because the idea deserved it. Generated text clusters in a narrow band —
+because the idea deserved it. Generated text clusters in a narrow band,
 sentences mostly 15–20 words, paragraphs of equal weight, sections of equal
 length, every list with the same number of items. The prose has no dynamics.
 
@@ -293,12 +293,12 @@ which is the change a reader actually feels. A text with perfect variance and
 use rhythm to catch what's left.
 
 **What actually creates variation** is having something specific to say. Uneven
-sentences are a *consequence* of real content — a precise number, a caveat, an
+sentences are a *consequence* of real content, a precise number, a caveat, an
 aside, a change of mind mid-paragraph. Padding a draft with artificially short
 sentences produces staccato drama (T18), not humanity. Write the specifics and
 the rhythm follows.
 
-## Part 3.6: About AI detectors — what to tell a client, and what not to chase
+## Part 3.6: About AI detectors, what to tell a client, and what not to chase
 
 Persian writers, and Iranians writing in English, get caught by these tools
 disproportionately, so the facts matter:
@@ -306,7 +306,7 @@ disproportionately, so the facts matter:
 - A 2023 evaluation of 14 detection tools found **all scored under 80% accuracy,
   and only 5 above 70%**; accuracy degrades further on paraphrased text.
 - **Non-native English writers are falsely flagged at an average rate of 61.3%**
-  in one study of seven detectors — a system that flags most second-language
+  in one study of seven detectors, a system that flags most second-language
   writing as machine-written is not measuring what it claims to.
 - Reported false-positive rates run as high as 50% in journalistic testing, and
   differ by writer demographic (20% for Black students vs 7% for white students
@@ -317,23 +317,23 @@ disproportionately, so the facts matter:
 
 Three practical consequences:
 
-1. **Never treat a detector score as evidence** — of your text or anyone's.
+1. **Never treat a detector score as evidence**, of your text or anyone's.
    It is a probabilistic guess about style, not a finding about authorship.
 2. **Don't rewrite good Persian to please a tool.** Chasing a score pushes
-   writers toward deliberately clumsy prose, which is worse for the reader —
+   writers toward deliberately clumsy prose, which is worse for the reader,
    the only audience that matters.
 3. **If a client or institution raises a false flag**, the evidence above is the
    answer: point to the measured false-positive rates for second-language
    writers and to the institutions that abandoned these tools.
 
 **The boundary this skill holds.** Everything here is aimed at prose that is
-genuinely better — specific, varied, honest, in the right register. That is
+genuinely better, specific, varied, honest, in the right register. That is
 also, incidentally, prose that reads as human, because it is written like one.
 What this skill will not do is help misrepresent authorship: no invisible
 characters, no homoglyph substitution, no watermark stripping, no injected
 typos. Those tricks damage the text, help no reader, and in a context where
-disclosure is required — a thesis, a journal submission, a client contract, an
-employer's AI policy — the honest move is to follow that policy and say what
+disclosure is required, a thesis, a journal submission, a client contract, an
+employer's AI policy, the honest move is to follow that policy and say what
 was AI-assisted. Improving writing and hiding its origin are different jobs;
 this skill does the first.
 
@@ -354,24 +354,24 @@ protect them through the rewrite.
    Name the remaining tells honestly.
 5. Rewrite into the final. Deliver only the final unless asked for the audit.
 
-### Worked example (formal-but-human — **website copy**, the loosest end of
+### Worked example (formal-but-human, **website copy**, the loosest end of
 this register; a proposal would keep the same directness but formal vocabulary
-throughout — see the warmth-trap list above)
+throughout, see the warmth-trap list above)
 
 **Before (AI):**
 > در دنیای امروز، داشتن وب‌سایت از اهمیت ویژه‌ای برخوردار می‌باشد. وب‌سایت نه
 > تنها ویترین کسب‌وکار شما محسوب می‌شود، بلکه نقش بسزایی در جذب مشتریان جدید
 > ایفا می‌کند. لازم به ذکر است که تیم ما با تجربه‌ای بی‌نظیر، خدماتی سریع،
-> باکیفیت و مقرون‌به‌صرفه ارائه می‌دهد — از طراحی گرفته تا سئو و پشتیبانی.
+> باکیفیت و مقرون‌به‌صرفه ارائه می‌دهد, از طراحی گرفته تا سئو و پشتیبانی.
 > در نهایت می‌توان گفت انتخاب ما، انتخابی هوشمندانه است.
 
 **After:**
 > مشتری قبل از این‌که به شما زنگ بزند، اسمتان را گوگل می‌کند. اگر چیزی پیدا
-> نکند — یا بدتر، سایتی پیدا کند که در موبایل به‌هم‌ریخته است — سراغ رقیبتان
+> نکند, یا بدتر، سایتی پیدا کند که در موبایل به‌هم‌ریخته است, سراغ رقیبتان
 > می‌رود. کار ما همین است: سایتی که پیدا می‌شود و اعتماد می‌سازد. طراحی و سئو
 > را ما انجام می‌دهیم؛ بعد از تحویل هم رهایتان نمی‌کنیم. نمونه‌کارها را ببینید
 > و اگر سؤالی بود، همین امروز جواب می‌دهیم.
 
-(Note: the After still failed one check — it uses an em dash twice. Final pass
+(Note: the After still failed one check, it uses an em dash twice. Final pass
 replaces them: «اگر چیزی پیدا نکند، یا بدتر، سایتی پیدا کند که...». This is
 exactly why the audit step exists.)

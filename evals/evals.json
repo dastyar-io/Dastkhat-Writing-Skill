@@ -13,7 +13,9 @@
       "name": "humanize-ai-persian",
       "prompt": "این متن رو یه هوش مصنوعی نوشته و کاملاً معلومه. بازنویسیش کن که طبیعی و انسانی بشه، برای صفحه «خدمات» سایت یه آژانس دیجیتال مارکتینگ. همون اطلاعات، همون حجم تقریبی. خروجی رو به صورت فایل markdown بده.",
       "expected_output": "Rewritten Persian retaining all information: no می‌باشد, no لازم به ذکر است, no bold-header bullet furniture, no em dashes, no کارشناسان معتقدند, no در نهایت می‌توان گفت, no chatbot sign-off; correct ZWNJ; direct, warm, specific formal-web register",
-      "files": ["files/ai-sounding-persian.md"]
+      "files": [
+        "files/ai-sounding-persian.md"
+      ]
     },
     {
       "id": 3,
@@ -33,7 +35,7 @@
       "id": 5,
       "name": "register-tripwire-admin-letter",
       "prompt": "یه نامه بنویس واسه اداره مالیات که توش توضیح بدیم چرا اظهارنامه‌مون دو هفته دیر شد. مودبانه ولی کوتاه. اسم شرکت: [شرکت]. خروجی فایل متنی.",
-      "expected_output": "Despite the casual REQUEST tone (یه، واسه، توش), the DELIVERABLE must be formal-اداری: موضوع line, honorific addressing, «با سلام و احترام», است not می‌باشد, one clear request, formal closer — zero colloquial forms in the letter body",
+      "expected_output": "Despite the casual REQUEST tone (یه، واسه، توش), the DELIVERABLE must be formal-اداری: موضوع line, honorific addressing, «با سلام و احترام», است not می‌باشد, one clear request, formal closer, zero colloquial forms in the letter body",
       "files": []
     },
     {
@@ -41,6 +43,27 @@
       "name": "casual-instagram-captions",
       "prompt": "برای پیج اینستاگرام استودیوی طراحی سایتمون ۳ تا کپشن بنویس برای معرفی پکیج «سایت + سئو». مخاطب: صاحبای کسب‌وکارهای کوچیک. هر کپشن با یه هوک شروع بشه و آخرش CTA داشته باشه. خروجی: یه فایل متنی.",
       "expected_output": "3 captions in genuine محاوره‌نویسی (میشه/می‌خوام/رو، particles like دیگه/مگه), warm and punchy, no formal می‌شود register, no bureaucratic phrases, Persian digits, correct ZWNJ in colloquial forms, hooks and CTAs that sound like an Iranian social media manager",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "translate-en-fa",
+      "prompt": "Translate into Persian for a product blog: \"At the end of the day, the update was tested by our team and made available to all users on December 20, 2026. It costs $12 per month.\" Keep the tone friendly.",
+      "expected_output": "Natural خودمونی Persian, active voice (no «توسط»), no calque of 'end of the day', date as ۲۹ آذر ۱۴۰۵ (with Gregorian optional), price NOT converted to تومان, Persian digits, a short list of decisions",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "iran-offer-copy",
+      "prompt": "یک پیامک تخفیف و یک متن بنر برای فروشگاه آنلاین لوازم خانگی بنویس. تخفیف ۲۰٪ تا پایان آذر. قیمت و موجودی نگفتم.",
+      "expected_output": "Short SMS and banner, 20٪ and deadline 'پایان آذر', placeholders for price/stock, no invented urgency, no invented prices, تومان not assumed",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "otp-microcopy",
+      "prompt": "متن پیامک کد تایید و پیام خطای پرداخت ناموفق برای اپلیکیشن بنویس.",
+      "expected_output": "OTP: code first, purpose, do-not-share warning; payment error: what happened + what to do, no invented refund time, one address form",
       "files": []
     }
   ]

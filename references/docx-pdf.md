@@ -2,12 +2,12 @@
 
 Battle-tested fixes from real Persian proposal production. The docx-js (npm `docx`)
 examples are the reference implementation; python-docx equivalents follow at the
-end. Read the whole file before generating a Persian Word document — most of these
+end. Read the whole file before generating a Persian Word document, most of these
 failures are invisible until you convert to PDF and look.
 
 **Pick your library FIRST, in 10 seconds:** if `docx` (npm) is already importable,
-use the docx-js recipes. If not — and in sandboxed environments npm installs are
-often blocked — do NOT spend time fighting the package manager: go straight to
+use the docx-js recipes. If not, and in sandboxed environments npm installs are
+often blocked, do NOT spend time fighting the package manager: go straight to
 python-docx (§6), which ships in most sandboxes and sets the exact same OOXML
 flags. The concepts in §1–§5 (START-not-RIGHT, bidi, cs fonts, keepNext,
 cantSplit) apply identically to both libraries.
@@ -35,18 +35,18 @@ reusable part; the styling is not.
 ### 1.1 The core trap: RIGHT means visual LEFT in RTL
 
 In OOXML, when `bidirectional: true` is set, `AlignmentType.RIGHT` is interpreted
-as "end of text" — and in RTL, "end" is the **visual left**. Persian text aligned
+as "end of text", and in RTL, "end" is the **visual left**. Persian text aligned
 RIGHT renders left-aligned. Use `START`, which in RTL always means visual right.
 
 ```javascript
-// ❌ WRONG — left-aligns Persian in RTL
+// ❌ WRONG, left-aligns Persian in RTL
 new Paragraph({
   alignment: AlignmentType.RIGHT,
   bidirectional: true,
   children: [new TextRun({ text: "متن فارسی", font: { name: "Vazirmatn" } })]
 })
 
-// ✅ RIGHT — visually right-aligned
+// ✅ RIGHT, visually right-aligned
 new Paragraph({
   alignment: AlignmentType.START,
   bidirectional: true,
@@ -60,7 +60,7 @@ new Paragraph({
 
 `hint: "cs"` (Complex Script) tells Word this font applies to the Persian/Arabic
 script run. Without it Word may pick a different font for Persian glyphs.
-Audit rule: **grep your generator for `AlignmentType.RIGHT` — every hit is a bug**
+Audit rule: **grep your generator for `AlignmentType.RIGHT`, every hit is a bug**
 (use `END` only when you deliberately want visual left, e.g. a Latin code block).
 
 Define a helper once and use it for all Persian runs:
@@ -86,8 +86,8 @@ new Table({
   rows: [new TableRow({
     cantSplit: true,
     children: [
-      new TableCell({ children: [/* first item — visual RIGHT */] }),
-      new TableCell({ children: [/* second item — visual LEFT */] }),
+      new TableCell({ children: [/* first item, visual RIGHT */] }),
+      new TableCell({ children: [/* second item, visual LEFT */] }),
     ]
   })]
 })
@@ -110,7 +110,7 @@ const toFa = (n) => String(n).replace(/[0-9]/g, d => faDigits[+d]);
 fa(toFa(i + 1) + ".  ", { bold: true })
 ```
 
-Prices too: «۲۵٬۰۰۰٬۰۰۰ تومان» (U+066C or ، as thousands separator — pick one
+Prices too: «۲۵٬۰۰۰٬۰۰۰ تومان» (U+066C or ، as thousands separator, pick one
 and be consistent).
 
 ### 1.4 Symbols: verify glyphs exist
@@ -126,10 +126,10 @@ print(0x2299 in cmap)  # ⊙ supported?
 
 Verified safe in the bundled Dastkhat Bar, Vazirmatn and Lalezar: `•` (U+2022), `·` (U+00B7).
 NOT in Dastkhat Bar/Vazirmatn/Lalezar (falls back to DejaVu): ▪ ■ ⊙ ◆ ✓ ✕ ● ○ and emoji.
-Other Persian fonts have different coverage — run the check above before using
+Other Persian fonts have different coverage, run the check above before using
 any symbol; a fallback shows up later as a DejaVu row in `pdffonts`.
 
-### 1.5 Every section: bidi — and VERIFY it reached the XML
+### 1.5 Every section: bidi, and VERIFY it reached the XML
 
 ```javascript
 sections.push({
@@ -144,7 +144,7 @@ sections.push({
 **Setting it is not the same as it being written.** Some docx-js versions
 silently drop `bidi` from section properties, and in python-docx it is easy to
 append `<w:bidi/>` in the wrong position. `<w:bidi/>` must be the FIRST child
-of `<w:sectPr>` (OOXML enforces child order — appended at the end, renderers
+of `<w:sectPr>` (OOXML enforces child order, appended at the end, renderers
 ignore it). Always check the produced file, not your source code:
 
 ```bash
@@ -156,7 +156,7 @@ unzip -p output.docx word/document.xml | grep -o '<w:sectPr[^>]*>.\{0,20\}'
 **What section bidi actually controls** (measured, LibreOffice render):
 it sets the section's BASE direction, which every element without its own
 explicit direction inherits. A table with no `bidiVisual` renders its first
-column on the LEFT without section bidi, and on the RIGHT with it — a silent
+column on the LEFT without section bidi, and on the RIGHT with it, a silent
 column-order reversal. Paragraphs and runs that DO carry their own
 `bidirectional`/`rightToLeft` flags render correctly either way, so a
 fully-flagged document may look fine and still be a trap: the first element
@@ -166,7 +166,7 @@ Treat section bidi as the safety net, not the mechanism: set it, verify it in
 the XML, AND set the per-paragraph/run/table flags. Belt and braces, because
 each covers what the other misses.
 
-**Patch it post-generation when the library drops it** — language-agnostic,
+**Patch it post-generation when the library drops it**, language-agnostic,
 works on any .docx from any toolchain:
 
 ```python
@@ -200,7 +200,7 @@ styles: {
     document: {
       run: {
         font: { name: "Vazirmatn", hint: "cs" },
-        size: 22,            // 11pt — half-points
+        size: 22,            // 11pt, half-points
         rightToLeft: true,
       },
       paragraph: {
@@ -214,7 +214,7 @@ styles: {
 
 ---
 
-## 2. Divider / full-bleed pages (OPTIONAL — only if the design calls for them)
+## 2. Divider / full-bleed pages (OPTIONAL, only if the design calls for them)
 
 This whole section is a technique, not a recommendation. Plain documents need
 no divider pages. Build them only when the user's design or brand asks for
@@ -252,7 +252,7 @@ sections.push({
 ### White bars on dark pages (LibreOffice)
 
 LibreOffice enforces a minimum header/footer margin, leaving white strips on
-full-bleed dark pages. Fix in PDF post-processing with PyMuPDF — paint the
+full-bleed dark pages. Fix in PDF post-processing with PyMuPDF, paint the
 background color over the strips (set `BG` to the page's own color):
 
 ```python
@@ -297,7 +297,7 @@ function sectionHeading(text) {
     spacing: { before: 480, after: 280, line: 600, lineRule: "atLeast" },
     keepNext: true,
     keepLines: true,
-    // border/color OPTIONAL and neutral — omit for plain output; set only
+    // border/color OPTIONAL and neutral, omit for plain output; set only
     // from the user's brief or brand. Structure is what matters here.
     children: [
       fa("•  ", { size: 32, bold: true }),   // • verified in Vazirmatn; ▪ is NOT
@@ -312,7 +312,7 @@ workflow-step titles (keep with their description).
 
 ### 3.2 Unsplittable cards
 
-Wrap each card/box in a single-cell table with `cantSplit` — if it doesn't fit,
+Wrap each card/box in a single-cell table with `cantSplit`, if it doesn't fit,
 the whole card moves to the next page instead of tearing in half:
 
 ```javascript
@@ -339,7 +339,7 @@ items.push(new Table({
 }));
 ```
 
-Caveat: a card taller than one page will overflow — keep cards under ~¾ page.
+Caveat: a card taller than one page will overflow, keep cards under ~¾ page.
 
 ### 3.3 No blank pages
 
@@ -366,7 +366,7 @@ Second, manual `PageBreak` right before a section break:
 items.push(new Paragraph({ children: [new TextRun({ text: "" })] }));
 items.push(new Paragraph({ children: [new PageBreak()] }));
 
-// ✅ a new section already starts a new page — no PageBreak needed
+// ✅ a new section already starts a new page, no PageBreak needed
 ```
 
 ### 3.4 Paragraph integrity
@@ -403,12 +403,12 @@ new TableRow({ cantSplit: true, children: dataCells });                      // 
 4. Verify (§5).
 
 Persian sizing guidance: body 11–12pt, line spacing ≥1.3 (`line: 312+`);
-headings need `lineRule: "atLeast"` with generous values — Persian ascenders/
+headings need `lineRule: "atLeast"` with generous values, Persian ascenders/
 descenders clip in tight exact line heights.
 
 ---
 
-## 4.5 Package integrity — "Word says the file is corrupt"
+## 4.5 Package integrity, "Word says the file is corrupt"
 
 RTL correctness is worthless if Word refuses to open the file at all. A .docx is
 a ZIP of XML parts, and a few structural rules decide whether Office accepts it:
@@ -421,7 +421,7 @@ a ZIP of XML parts, and a few structural rules decide whether Office accepts it:
 | Every XML part well-formed, no control chars (<0x20 except tab/LF/CR) | one stray byte kills the whole document |
 | No duplicate part names | only the first wins; Word complains |
 
-**python-docx ships a Word-for-Mac-2011 template — verified, not folklore.**
+**python-docx ships a Word-for-Mac-2011 template, verified, not folklore.**
 Every document created with `Document()` inherits these artifacts:
 
 ```
@@ -442,12 +442,12 @@ python3 scripts/verify_docx.py out.docx --fix --sanitize
 
 `--sanitize` removes the stray parts, strips their references from
 `[Content_Types].xml` and the `.rels` files (leaving them would create dangling
-relationships — worse than the artifacts), and normalises the XML declarations.
+relationships, worse than the artifacts), and normalises the XML declarations.
 It re-validates afterwards and refuses to hand back a package it just broke.
 Measured on a real proposal: 17 parts → 15, content and RTL flags identical,
 PDF conversion still clean.
 
-**The nuclear option — LibreOffice round-trip.** LibreOffice parses leniently
+**The nuclear option, LibreOffice round-trip.** LibreOffice parses leniently
 and re-serialises into a clean, Office-compliant package, which fixes most
 inherited corruption in one step:
 
@@ -456,7 +456,7 @@ soffice --headless --convert-to docx --outdir <OTHER_dir> input.docx
 ```
 
 Input and output directories must differ, or soffice silently fails. Caveat:
-a round-trip re-renders styles, so re-run the RTL checks afterwards — it can
+a round-trip re-renders styles, so re-run the RTL checks afterwards, it can
 also drop or alter formatting you set deliberately. Prefer `--sanitize` for
 files you generated; keep the round-trip for files that arrive already broken.
 
@@ -464,7 +464,7 @@ files you generated; keep the round-trip for files that arrive already broken.
 bytes `PK\x03\x04`; run `verify_docx.py` to name the defective part; try the
 LibreOffice round-trip; only then do manual surgery (rebuild the ZIP with
 `[Content_Types].xml` first, dropping the offending part and every reference to
-it). Never edit the user's original — always work on a copy.
+it). Never edit the user's original, always work on a copy.
 
 ## 5. Verification checklist (run every time)
 
@@ -567,7 +567,7 @@ Notes that bite in python-docx specifically:
 - `w:szCs` matters: without it, complex-script text ignores your size.
 - `w:bCs` matters: bold Persian needs it, or only Latin runs embolden.
 - The unsplittable-card trick is identical: 1×1 table + `cant_split(row)`.
-- Same digits/symbols/verification rules as above — they're format rules,
+- Same digits/symbols/verification rules as above, they're format rules,
   not library rules.
 
 ### 6.1 Three failures the per-paragraph helpers do NOT fix
@@ -601,7 +601,7 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
     _set(OxmlElement('w:bidi'), st.element.get_or_add_pPr())
 
     # Built-in Heading styles: Persian font, bidi, and NO inherited color.
-    # Word's Heading 1-4 default to blue — an accent the user never asked for.
+    # Word's Heading 1-4 default to blue, an accent the user never asked for.
     for i in range(1, 5):
         try:
             h = doc.styles[f'Heading {i}']
@@ -625,7 +625,7 @@ def persianize_styles(doc, font='Vazirmatn', size=11):
 `doc.add_paragraph(style='List Number')` writes numbering into `numbering.xml`,
 which carries no bidi and renders Latin `1.` on the wrong side; the `List
 Bullet` glyph comes from OpenSymbol and drags a fallback font into the PDF.
-Number manually instead — the marker becomes a normal Persian run you control:
+Number manually instead, the marker becomes a normal Persian run you control:
 
 ```python
 FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
@@ -633,7 +633,7 @@ to_fa = lambda n: str(n).translate(str.maketrans("0123456789", FA_DIGITS))
 
 for i, item in enumerate(items, 1):
     p = rtl_paragraph(doc.add_paragraph())
-    fa_run(p, f"{to_fa(i)}.  ")     # ۱.  ۲.  ۳. — stays RTL, right side
+    fa_run(p, f"{to_fa(i)}.  ")     # ۱.  ۲.  ۳., stays RTL, right side
     fa_run(p, item)
 
 for item in bullets:
@@ -644,7 +644,7 @@ for item in bullets:
 Indent with `p.paragraph_format.right_indent` (RTL side), not `left_indent`.
 
 **Headers and footers are separate XML parts** (`header1.xml`, `footer1.xml`)
-and inherit nothing from the body — apply `rtl_paragraph` + `fa_run` to each:
+and inherit nothing from the body, apply `rtl_paragraph` + `fa_run` to each:
 
 ```python
 for section in doc.sections:
@@ -653,10 +653,10 @@ for section in doc.sections:
             rtl_paragraph(p)
             # rebuild text through fa_run so the cs font/rtl flags exist
 ```
-Page numbers in footers: a Latin field digit flips the line — prefer a Persian
+Page numbers in footers: a Latin field digit flips the line, prefer a Persian
 literal, or accept Latin numerals in the footer only.
 
 **Confirm the fix in the output, not the code:** `pdffonts out.pdf` must list
 your Persian font and nothing else. A `DejaVu` or `OpenSymbol` row means a
-glyph fell back — usually a list bullet or a symbol from §1.4.
+glyph fell back, usually a list bullet or a symbol from §1.4.
 `scripts/verify_pdf.py` flags this automatically.

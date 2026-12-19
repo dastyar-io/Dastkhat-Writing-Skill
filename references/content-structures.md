@@ -6,13 +6,13 @@ to claim*. These are the disciplines that separate content a professional
 editorial team would publish from content that merely reads smoothly.
 
 Applies to educational articles, documentation, product and service pages,
-internal reference docs, and the long-form half of social content — in any
+internal reference docs, and the long-form half of social content, in any
 field. The examples below use ordinary business situations on purpose: the
 same rules govern a clinic's patient guide, a law firm's explainer, a
 workshop's how-to, and a software company's release note.
 Channel-specific mechanics live in social-channels.md.
 
-## 1. Point of view — the most-broken rule in Persian content
+## 1. Point of view, the most-broken rule in Persian content
 
 Most Persian brand content slips between «ما»، «شما» and impersonal narration
 inside a single paragraph. The result feels like a sales letter interrupting a
@@ -63,7 +63,7 @@ toward a product halfway through. Keep the three separated:
 - **Never delete limitations, prerequisites, or conditions of use.** They are
   the part of the text that proves the rest is honest.
 - **Don't present general industry knowledge as a proprietary advantage**, and
-  don't attack competitors — describe your own trade-offs instead.
+  don't attack competitors, describe your own trade-offs instead.
 - **Don't repeat the brand or product name without reason.** Once the reader
   knows whose text this is, repetition only reads as insecurity.
 
@@ -76,7 +76,7 @@ must keep the distinction between what is known and what is guessed:
 |---|---|---|
 | **واقعیت** | verifiable, in the source | state plainly |
 | **نظر** | someone's judgement | attribute it: «به گفته‌ی [نام یا نقش]...» |
-| **پیش‌بینی** | about the future | mark it: «انتظار می‌رود»، «احتمالاً» — never as settled fact |
+| **پیش‌بینی** | about the future | mark it: «انتظار می‌رود»، «احتمالاً», never as settled fact |
 | **ادعا** | asserted, unverified | attribute and, where it matters, note it is unverified |
 
 Working rules:
@@ -88,7 +88,7 @@ Working rules:
 - **If missing information blocks a correct answer**, ask one specific question
   before writing rather than guessing.
 - **Don't hide contradictions between sources.** Either present the
-  contradiction explicitly, or leave the disputed point out entirely — but
+  contradiction explicitly, or leave the disputed point out entirely, but
   never resolve it silently by picking the more convenient version.
 - **Volatile facts** (versions, prices, compatibility, limits, commands) should
   not be stated as permanent without verification. Date them or hedge them.
@@ -99,19 +99,19 @@ Working rules:
 
 Use this order and delete any section that has nothing real to say:
 
-1. **عنوان** — names the subject, problem, or result. No clickbait, no
+1. **عنوان**, names the subject, problem, or result. No clickbait, no
    curiosity gaps.
-2. **طرح مسئله** — one or two sentences: what this is about and why it matters.
+2. **طرح مسئله**, one or two sentences: what this is about and why it matters.
    Cut the historical preamble and the «در دنیای امروز» opener entirely.
-3. **زمینه لازم** — only the concept or prerequisite the reader needs in order
+3. **زمینه لازم**, only the concept or prerequisite the reader needs in order
    to follow the solution. Not everything you know about the topic.
-4. **بدنه** — the substance, in whichever pattern fits (§5).
-5. **نتیجه‌ی مورد انتظار** — what changes if the reader does this, or what
+4. **بدنه**, the substance, in whichever pattern fits (§5).
+5. **نتیجه‌ی مورد انتظار**, what changes if the reader does this, or what
    decision they can now make.
-6. **محدودیت، استثنا، هشدار** — version, platform, condition, risk,
+6. **محدودیت، استثنا، هشدار**, version, platform, condition, risk,
    irreversible effect. Placed *next to the relevant step*, not collected in a
    graveyard at the end.
-7. **جمع‌بندی** — compresses the answer or the decision criterion. Introduces
+7. **جمع‌بندی**, compresses the answer or the decision criterion. Introduces
    nothing new and does not restate the article.
 
 For a comprehensive article, the internal progression that works is:
@@ -132,11 +132,11 @@ action per step. Exact path and option names. The expected result of each step.
 Warnings sit beside the step they concern, never at the end.
 
 **نکته‌ای (tips).** Each tip gets a short heading and its own paragraph. Order
-by importance, execution order, or logic — not randomly. Keep recommendations
+by importance, execution order, or logic, not randomly. Keep recommendations
 visibly separate from requirements.
 
 **مقایسه‌ای (comparison).** Define the options and the criteria first. Apply
-*the same* criteria to every option — usually some of: use case, resources,
+*the same* criteria to every option, usually some of: use case, resources,
 scalability, management effort, cost, stability, security, required expertise.
 **Conclude conditionally**: which option suits which situation. Declaring an
 absolute winner is almost always a sign the comparison was rigged. If two
@@ -157,8 +157,8 @@ Never open with adjectives; open with the need.
 
 ## 6. Specialist terminology and proper names
 
-Applies to any field with its own vocabulary — medicine, law, finance,
-engineering, design, cooking — not just technology.
+Applies to any field with its own vocabulary, medicine, law, finance,
+engineering, design, cooking, not just technology.
 
 - **Keep the term the field actually uses.** If practitioners and readers say
   it in English (or in an established loanword), keep that form. Inventing an
@@ -167,14 +167,14 @@ engineering, design, cooking — not just technology.
   linguistic care.
 - **Explain on first use only**, with a plain Persian explanation in
   parentheses, then use one fixed form for the rest of the text. Consistency
-  beats variety here — synonym-cycling a specialist term confuses readers and
+  beats variety here, synonym-cycling a specialist term confuses readers and
   is an AI tell (writing-style.md T18).
 - **Never translate official names**: product names, menu items, buttons,
   options, form fields, legal titles, drug names, standards. Whatever the
   reader will see in front of them is what the text must say, unchanged.
 - Keep the boundary between the official name and your Persian explanation
   visible, so the reader knows which words to look for.
-- Write names, figures, units, dates and any codes consistently throughout —
+- Write names, figures, units, dates and any codes consistently throughout,
   mixed conventions make one text look like it had several authors.
 - Where a field uses commands, formulas, references or identifiers, present
   them in a fixed format and keep them LTR when they're in Latin script
@@ -189,7 +189,7 @@ engineering, design, cooking — not just technology.
 - Cut redundant phrases, heavy nominalisation (اسم‌سازی: «انجام بررسی را به عمل
   آورد» → «بررسی کرد»), ambiguous pronouns, and translationese.
 - Replace a vague phrase with the precise word.
-- Keep the text scannable on a phone — but scannable is not the same as
+- Keep the text scannable on a phone, but scannable is not the same as
   fragmented; don't chop prose into disconnected lines.
 
 ## 8. Formatting discipline
@@ -200,14 +200,14 @@ engineering, design, cooking — not just technology.
   numbered list for unordered things implies an order that doesn't exist.
 - Keep list items grammatically parallel, and merge lists that overlap.
 - Start each bullet with the concept name, then a colon and a short practical
-  explanation — but avoid turning an entire article into bold-header bullets
+  explanation, but avoid turning an entire article into bold-header bullets
   (writing-style.md T16). Prose carries argument; lists carry inventories.
 - Avoid long, nested, or repetitive bullets.
 - **Tables** for three or more options across fixed criteria. For two options,
   a paragraph or short list is usually clearer.
 - Present advantages and limitations under separate, explicit labels.
-- Anything meant to be copied or typed exactly — a code snippet, a reference
-  number, a formula, an address — goes in code formatting and stays LTR when
+- Anything meant to be copied or typed exactly, a code snippet, a reference
+  number, a formula, an address, goes in code formatting and stays LTR when
   it's Latin script (html-css.md, docx-pdf.md).
 - Keep heading hierarchy regular and headings self-explanatory: a reader
   skimming only the headings should still learn the outline of the argument.
@@ -230,8 +230,8 @@ engineering, design, cooking — not just technology.
 - **One primary call to action**, only where it is the logical continuation of
   the content. Name the destination and what happens there. No pressure, no
   manufactured urgency.
-- Link to the most specific relevant page — the exact documentation page, not
-  the homepage — and say what the reader will find there.
+- Link to the most specific relevant page, the exact documentation page, not
+  the homepage, and say what the reader will find there.
 - For statistics, standards, security reports, and consequential claims, cite a
   credible, primary, current source, and state the date, period, unit, and
   context of the data.

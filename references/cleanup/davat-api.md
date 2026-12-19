@@ -203,7 +203,7 @@ matches a dictionary word.
 
 # With dictionary
 >>> normalize_persian("اللله", use_dictionary=True)
-'الله'                                   # preserved — dict knows الله has لل
+'الله'                                   # preserved, dict knows الله has لل
 
 >>> normalize_persian("موسسسسسه", use_dictionary=True)
 'موسسه'                                  # preserved

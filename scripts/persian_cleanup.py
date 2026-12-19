@@ -7,26 +7,26 @@ persian_cleanup.py
 A self-contained Persian-text cleanup, normalization, and editorial toolkit
 that merges two open-source projects:
 
-* **paknevis** (https://github.com/afshin-ir/paknevis) — a LibreOffice macro
+* **paknevis** (https://github.com/afshin-ir/paknevis), a LibreOffice macro
   for conservative Persian copy-editing: ZWNJ fixing for verbs / suffixes /
   possessives, Arabic→Persian character mapping, English→Persian punctuation
   and digits, ezafe kasre fixing, ellipsis fixing, repeated punctuation
   collapsing, and dictionary-assisted spell-checking.
 
-* **davat** (https://github.com/mh-salari/davat) — a Python library for
+* **davat** (https://github.com/mh-salari/davat), a Python library for
   aggressive Persian-text cleaning: link / mention / hashtag / emoji /
   markdown removal, multi-script stripping, extra-space collapsing, and a
   composable pipeline (`clean()` + `PERSIAN_STEPS` / `MINIMAL_STEPS`).
 
 Design goals
 ------------
-* **Zero external dependencies** — only Python 3.8+ and the standard library.
-* **Both APIs available** — call `clean()` (davat-style aggressive pipeline)
+* **Zero external dependencies**, only Python 3.8+ and the standard library.
+* **Both APIs available**, call `clean()` (davat-style aggressive pipeline)
   or `edit_persian()` (paknevis-style conservative editorial pass), or any
   individual function.
-* **CLI-friendly** — every function is reachable from the command line so an
+* **CLI-friendly**, every function is reachable from the command line so an
   AI agent can shell out without writing Python.
-* **Idempotent** — running `edit_persian()` twice gives the same output as
+* **Idempotent**, running `edit_persian()` twice gives the same output as
   running it once.
 
 Usage as a Python module
@@ -80,9 +80,9 @@ from typing import Callable, Iterable, List, Optional, Sequence, Union
 # Constants
 # ---------------------------------------------------------------------------
 
-__version__ = "2.3.0"  # keep in sync with SKILL.md and .claude-plugin/plugin.json
+__version__ = "2.4.0"  # keep in sync with SKILL.md and .claude-plugin/plugin.json
 
-# Zero-Width Non-Joiner (نیم‌فاصله) — the heart of Persian typography
+# Zero-Width Non-Joiner (نیم‌فاصله), the heart of Persian typography
 ZWNJ = "\u200c"
 
 # Persian digit map (Western Arabic → Persian)
@@ -106,7 +106,7 @@ _ARABIC_TO_PERSIAN = {
     ord("ٰ"): "",    # superscript alef
 }
 
-# Persian diacritics (harakat) — removed by normalize_persian()
+# Persian diacritics (harakat), removed by normalize_persian()
 _DIACRITICS = (
     "\u064b",  # fathatan
     "\u064c",  # dammatan
@@ -168,7 +168,7 @@ _MD_HEADING = re.compile(r"^#{1,6}\s+", flags=re.MULTILINE)
 _MD_LIST = re.compile(r"^\s*[-*+]\s+|^\s*\d+\.\s+", flags=re.MULTILINE)
 
 # Ellipsis regexes (3+ dots with optional spaces → single …)
-# We don't consume trailing whitespace — that's remove_extra_spaces's job.
+# We don't consume trailing whitespace, that's remove_extra_spaces's job.
 _ELLIPSIS_DOTS = re.compile(r"(?:\.\s*){2,}\.")        # ... or . . .
 _ELLIPSIS_MANY = re.compile(r"\.{4,}")                  # 4+ raw dots → …
 _ELLIPSIS_COLLAPSE = re.compile(r"\u2026{2,}")          # ……… → …
@@ -178,7 +178,7 @@ _REPEATED_PUNCT = re.compile(r"([!?؟])\1+")
 
 # Extra spaces around punctuation: "hello ? world" → "hello? world"
 # Punctuation spacing is a WITHIN-LINE concern: use [ \t], never \s.
-# \s matches newlines, so "پایان.\n\nشروع" would collapse to "پایان. شروع" —
+# \s matches newlines, so "پایان.\n\nشروع" would collapse to "پایان. شروع",
 # merging paragraphs and destroying Markdown structure (lists, headings, code
 # fences). That silent damage is worse than the spacing it fixes.
 _PUNCT_SPACE_BEFORE = re.compile(r"[ \t]+([!?؟:;,؛،.])")
@@ -192,7 +192,7 @@ _ACCIDENTAL_SPACE = re.compile(r"(?<![ \t])[ \t]{2,4}(?![ \t])")
 # Protected regions
 # ---------------------------------------------------------------------------
 # Typographic rules are correct for prose and wrong for code. Straight quotes
-# become «guillemets», ASCII digits become Persian, runs of spaces collapse —
+# become «guillemets», ASCII digits become Persian, runs of spaces collapse,
 # all of which silently break a code block, a command, or a table's alignment.
 # So the editorial pass lifts those regions out, processes the prose that is
 # left, and puts them back byte-identical.
@@ -203,7 +203,7 @@ _ACCIDENTAL_SPACE = re.compile(r"(?<![ \t])[ \t]{2,4}(?![ \t])")
 _PROTECT_OPEN = ""
 _PROTECT_CLOSE = ""
 
-# Fenced code first — it can legitimately contain ` and | characters.
+# Fenced code first, it can legitimately contain ` and | characters.
 _FENCED_CODE = re.compile(r"^[ \t]*(`{3,}|~{3,})[^\n]*\n(?:.*?\n)??[ \t]*\1[^\n]*$",
                           re.MULTILINE | re.DOTALL)
 _TABLE_ROW = re.compile(r"^[ \t]*\|.*$", re.MULTILINE)
@@ -293,7 +293,7 @@ _REPEATED_LETTER = re.compile(r"(.)\1{2,}")
 _REPEATED_LETTER_DICT = re.compile(r"(.)\1+")
 
 # Common Persian misspellings → correct form (curated subset for spellcheck)
-# This is NOT a full dictionary — it covers frequent mistakes.
+# This is NOT a full dictionary, it covers frequent mistakes.
 _COMMON_MISSPELLINGS = {
     "بهشتی": "بهشتی",
     "لطفا": "لطفاً",
@@ -344,7 +344,7 @@ def dictionary_candidates() -> List[str]:
 
     The dictionary is ~7 MB, so the repository keeps exactly ONE copy, in
     `assets/`. Robustness therefore has to come from looking in several places
-    rather than from shipping several copies — the trap a second copy sets is
+    rather than from shipping several copies, the trap a second copy sets is
     that the two drift apart and nobody can tell which one is authoritative.
     """
     here = os.path.dirname(os.path.abspath(__file__))
@@ -381,7 +381,7 @@ def load_dictionary(path: Optional[str] = None) -> set:
     """Load a Persian word list (one word per line).
 
     If `path` is None, searches `dictionary_candidates()`. Returns an empty
-    set if no file is found — callers should treat this as "no dictionary".
+    set if no file is found, callers should treat this as "no dictionary".
     """
     if path is None:
         path = resolve_dictionary_path()
@@ -412,7 +412,7 @@ _DICT_RANK: dict = {}
 
 # Unicode codepoint notation is metalanguage about characters, not a number in
 # the text. «U+06CC» converted to «U+۰۶CC» no longer names anything, and the
-# damage lands hardest on documents that discuss Persian typography — exactly
+# damage lands hardest on documents that discuss Persian typography, exactly
 # the documents this toolkit is written for.
 _CODEPOINT_RE = re.compile(r"U\+[0-9A-Fa-f]{4,6}(?:\.\.)?")
 
@@ -467,7 +467,7 @@ def remove_hashtags(text: str, keep_text: bool = True) -> str:
     preserved (just the # is stripped). If False, the whole hashtag is removed.
     """
     if keep_text:
-        # Replace '#' with empty — leaves the word behind
+        # Replace '#' with empty, leaves the word behind
         return re.sub(r"#(\S+)", r"\1", text)
     return _HASHTAG_RE.sub("", text)
 
@@ -540,7 +540,7 @@ def remove_ellipsis(text: str) -> str:
 
 def strip_characters(text: str, keep: Union[str, Sequence[str]] = "fa") -> str:
     """Keep only letters from the specified scripts. Drops everything else
-    (digits, punctuation, etc.) — replace with space.
+    (digits, punctuation, etc.), replace with space.
 
     `keep` may be "fa", "en", "ar", or a list like ["fa", "en"].
     """
@@ -748,7 +748,7 @@ def fix_zwnj_suffixes(text: str) -> str:
 
 def fix_zwnj_possessives(text: str) -> str:
     """Insert ZWNJ before possessive enclitics.
-    'خانه ام' → 'خانه‌ام', 'کتابت' (no space — already joined correctly).
+    'خانه ام' → 'خانه‌ام', 'کتابت' (no space, already joined correctly).
     """
     pattern = re.compile(
         r"([ء-یء-۾][ء-یء-۾]*?)\s+(" + "|".join(_POSSESSIVES) + r")\b"
@@ -840,9 +840,9 @@ def _dict_aware_collapse(text: str, dictionary: set) -> str:
 
     Algorithm per word:
       1. If word is already in dictionary → leave alone.
-      2. Try least-aggressive collapse (4+ → 2) — preserves legitimate doubles.
-      3. Try 3+ → 2 — preserves legitimate doubles in 3-letter runs.
-      4. Try 3+ → 1 — most aggressive, may break legitimate doubles.
+      2. Try least-aggressive collapse (4+ → 2), preserves legitimate doubles.
+      3. Try 3+ → 2, preserves legitimate doubles in 3-letter runs.
+      4. Try 3+ → 1, most aggressive, may break legitimate doubles.
       5. Pick the first candidate that's in the dictionary; else fall back to (4).
     """
     if not dictionary:
@@ -890,7 +890,7 @@ def spellcheck(
     if dictionary is None:
         dictionary = load_dictionary()
     if not dictionary:
-        # No dictionary — only apply curated common-misspelling table
+        # No dictionary, only apply curated common-misspelling table
         for wrong, right in _COMMON_MISSPELLINGS.items():
             text = re.sub(r"\b" + re.escape(wrong) + r"\b", right, text)
         return text
@@ -908,8 +908,8 @@ def spellcheck(
             return pre + _COMMON_MISSPELLINGS[core] + post
         # Levenshtein search within max_distance. Ranking among candidates:
         #   1. smaller edit distance
-        #   2. "doubled-letter collapse" candidates (متتن → متن) — the classic
-        #      fat-finger typo — beat everything else at the same distance
+        #   2. "doubled-letter collapse" candidates (متتن → متن), the classic
+        #      fat-finger typo, beat everything else at the same distance
         #   3. more frequent word (dictionary file order)
         collapsed = re.sub(r"(.)\1+", r"\1", core)
         best = None
@@ -999,7 +999,7 @@ EDITOR_STEPS = [
 
 def edit_persian(text: str, do_spellcheck: bool = False,
                  protect_code: bool = True) -> str:
-    """Paknevis-style editorial pass. Conservative — preserves all content
+    """Paknevis-style editorial pass. Conservative, preserves all content
     (links, mentions, hashtags, emojis all stay) but fixes typography:
     ZWNJ placement, Arabic→Persian chars, digits, punctuation, ezafe,
     ellipsis, repeated marks, extra spaces.
@@ -1077,15 +1077,15 @@ def fix_bidi(text: str) -> str:
 
     OPT-IN, for text that will be pasted or displayed as plain text or Markdown
     (chat, Telegram, GitHub, notes, email bodies). The better fix is always to
-    rewrite the sentence so it starts with a Persian word — «کتابخانه‌ی React
-    …» instead of «React …» — and this function is the fallback for lines that
+    rewrite the sentence so it starts with a Persian word, «کتابخانه‌ی React
+    …» instead of «React …», and this function is the fallback for lines that
     must start with a name or code identifier.
 
     Never use it on code, file names, data files, or HTML/DOCX (those carry
     direction in markup: dir="rtl", <w:bidi/>). The mark is invisible on
     purpose, which is also why it is kept out of the default --edit pipeline:
     invisible characters break search and copy-paste into code, so they must be
-    something you ask for. This is display direction, not concealment — the
+    something you ask for. This is display direction, not concealment, the
     output reads the same, it just renders the right way round.
 
     Idempotent; fenced code blocks are left untouched.

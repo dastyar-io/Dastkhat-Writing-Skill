@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-verify_pdf.py — post-generation checks for Persian PDFs.
+verify_pdf.py, post-generation checks for Persian PDFs.
 
 Usage:
   python3 verify_pdf.py output.pdf --expect-font Vazirmatn [--expect-font Lalezar]
@@ -9,7 +9,7 @@ Usage:
 Checks:
   1. page count
   2. near-empty pages (< --min-lines content lines) → orphan breaks / blank pages
-     (full-bleed image/divider pages naturally trip this — verify visually or allowlist)
+     (full-bleed image/divider pages naturally trip this, verify visually or allowlist)
   3. template leaks: undefined / NaN / null in extracted text
   4. Arabic ي ك ة or Arabic-Indic digits in text (should be Persian forms)
   5. em dashes in text (AI tell / wrong punctuation for Persian)
@@ -53,7 +53,7 @@ def font_report(pdf, expected):
             base = name.split('+')[-1].lower()
             if any(f in base for f in ('dejavu', 'liberation', 'nimbus', 'opensymbol',
                                        'notosans', 'freesans', 'geeza', 'arialunicode')):
-                errs.append(f'fallback font in PDF: {name} — a glyph was not found in your Persian '
+                errs.append(f'fallback font in PDF: {name}, a glyph was not found in your Persian '
                             f'font (often a built-in list bullet or an unverified symbol). '
                             f'See docx-pdf.md §6.1 and §1.4')
             elif expected and not any(e.lower() in base for e in expected):
@@ -73,7 +73,7 @@ def font_report(pdf, expected):
                 elif expected and not any(e.lower() in base for e in expected):
                     warns.append(f'unexpected font: {name}')
         except ImportError:
-            warns.append('pdffonts/pymupdf unavailable — font check skipped')
+            warns.append('pdffonts/pymupdf unavailable, font check skipped')
     return errs, warns
 
 def main():
@@ -96,7 +96,7 @@ def main():
         lines = [l.strip() for l in page.split('\n') if l.strip()]
         content = [l for l in lines if not re.fullmatch(r'[\d۰-۹]+', l)]
         if len(content) < args.min_lines and i not in allow_empty and i < len(pages):
-            warnings.append(f'page {i}: only {len(content)} content lines — blank page or orphan? (visual/divider pages are OK — verify)')
+            warnings.append(f'page {i}: only {len(content)} content lines, blank page or orphan? (visual/divider pages are OK, verify)')
 
     for m in re.finditer(r'\b(undefined|NaN)\b', full, re.I):
         errors.append(f'template leak: "{m.group(0)}" in text')
@@ -109,9 +109,9 @@ def main():
 
     # Count em-dashes and non-range en-dashes (skipping en-dashes between digits like ۱۲۰–۱۴۵)
     full_no_ranges = re.sub(r'[۰-۹0-9]\s*–\s*[۰-۹0-9]', '', full)
-    n_dash = full_no_ranges.count('—') + full_no_ranges.count('–')
+    n_dash = full_no_ranges.count('\u2014') + full_no_ranges.count('–')
     if n_dash:
-        warnings.append(f'{n_dash} em/en dash(es) in text — not Persian punctuation')
+        warnings.append(f'{n_dash} em/en dash(es) in text, not Persian punctuation')
 
     ferr, fwarn = font_report(args.pdf, args.expect_font)
     errors += ferr; warnings += fwarn
@@ -119,7 +119,7 @@ def main():
     for w in warnings: print(f'WARN  {w}')
     for e in errors:  print(f'ERROR {e}')
     if not errors and not warnings:
-        print('OK — all checks passed')
+        print('OK, all checks passed')
     sys.exit(1 if errors else 0)
 
 if __name__ == '__main__':

@@ -32,9 +32,9 @@ component survives reuse.
 ```css
 body {
   font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
-  font-size: 17px;          /* Persian reads small — go one step larger */
+  font-size: 17px;          /* Persian reads small, go one step larger */
   line-height: 1.8;         /* 1.6 minimum; Persian clips below that */
-  letter-spacing: 0;        /* NEVER track Persian — it breaks letter joins */
+  letter-spacing: 0;        /* NEVER track Persian, it breaks letter joins */
 }
 h1, h2, h3 { line-height: 1.5; font-weight: 700; }  /* real weights, no faux bold */
 ```
@@ -56,7 +56,7 @@ disrupt bidi ordering. Tools:
 ```
 
 CSS equivalent: `unicode-bidi: isolate` (default for `<bdi>`).
-Fix stray punctuation jumping to the wrong side with `&lrm;`/`&rlm;` marks —
+Fix stray punctuation jumping to the wrong side with `&lrm;`/`&rlm;` marks,
 but if you need many of them, wrap the fragment in `<bdi>` instead.
 
 Numbers: use Persian digits ۰-۹ in prose (they inherit RTL correctly).
@@ -64,7 +64,7 @@ Keep inputs like phone/URL fields `dir="ltr"` with `text-align: start`.
 
 ### Layout mirroring
 
-- Flex/grid auto-mirror under `dir=rtl` — write `flex-direction: row` and let
+- Flex/grid auto-mirror under `dir=rtl`, write `flex-direction: row` and let
   the browser flip it. Don't write `row-reverse` to "fix" RTL; that double-flips.
 - Icons with direction (arrows, chevrons, back buttons): mirror with
   `[dir="rtl"] .icon-arrow { transform: scaleX(-1); }`. Symmetric icons stay.
@@ -91,13 +91,13 @@ See fonts.md for the catalog. Online: Google Fonts serves Vazirmatn and Lalezar:
 ```
 
 Offline / HTML→PDF / email: embed local files from `assets/fonts/` via
-`@font-face`. Never rely on system fonts for Persian — Windows falls back to
+`@font-face`. Never rely on system fonts for Persian, Windows falls back to
 Segoe UI (passable), macOS to Geeza Pro (wrong flavor), Linux to DejaVu (broken).
 
 ## HTML email
 
 Email clients strip `<style>` unpredictably:
-- `dir="rtl"` attribute on every structural `<table>`, `<td>`, `<div>` — not CSS.
+- `dir="rtl"` attribute on every structural `<table>`, `<td>`, `<div>`, not CSS.
 - Inline styles only: `style="font-family:Tahoma,Arial; text-align:right; direction:rtl"`.
 - Web fonts don't load in most clients → Tahoma is the classic Persian-safe
   email font stack.
@@ -115,7 +115,7 @@ p { orphans: 2; widows: 2; }                   /* no lonely lines */
 .divider-page { break-before: page; break-after: page; }
 ```
 
-- weasyprint honors `break-*` well and embeds @font-face fonts — good default.
+- weasyprint honors `break-*` well and embeds @font-face fonts, good default.
 - Headless Chrome (`--print-to-pdf`) also works; ensure fonts are installed
   (`bash scripts/install_fonts.sh`) or referenced via @font-face with absolute
   paths.

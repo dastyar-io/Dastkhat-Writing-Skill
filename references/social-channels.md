@@ -5,7 +5,7 @@ structure and honesty from content-structures.md; this file adds what changes
 when the text is consumed on a phone, in a feed, in seconds.
 
 The formats and signatures here are patterns, not house style. Length caps,
-emoji conventions, and closing lines belong to whoever owns the channel — ask
+emoji conventions, and closing lines belong to whoever owns the channel, ask
 for theirs, and if none exists, the defaults below are safe.
 
 ## 1. Rules shared by every channel
@@ -17,19 +17,19 @@ for theirs, and if none exists, the defaults below are safe.
 - **Never hide the answer to create suspense.** «تا آخر بخونید» is a tax on the
   reader that costs more attention than it buys.
 - **Every paragraph carries one idea** and stays short enough to scan on a
-  phone — without becoming a stack of disconnected fragments.
+  phone, without becoming a stack of disconnected fragments.
 - **Critical information is never only in the image, only in the audio, or only
   behind a link.** Each surface should stand on its own to the extent it can.
 - **Warnings go beside the relevant step**, not collected at the end or buried
   in a caption.
-- **The closing gives the answer, the decision criterion, or the next step** —
+- **The closing gives the answer, the decision criterion, or the next step**,
   not a slogan and not a summary of what was just said.
 - **One call to action**, with its destination and outcome named.
 - **Publish-ready output only.** Internal labels like «مقدمه»، «بدنه»،
   «جمع‌بندی» are scaffolding for the writer, and must not survive into the
   posted text.
 
-### Emoji — and why the first word after one matters in Persian
+### Emoji, and why the first word after one matters in Persian
 
 Default to no emoji. Where a channel's style uses them, they are for **semantic
 separation**, not decoration: at most one (or one fixed combination) at the
@@ -41,7 +41,7 @@ how the line is laid out. If a Latin word follows the emoji, the line can flip
 to LTR and the punctuation jumps to the wrong side. **Keep the first word after
 an emoji (and the first word of every paragraph) Persian**, or wrap the Latin
 fragment as described in html-css.md. This is the same bidi rule that governs
-Persian digits — orthography.md §3.
+Persian digits, orthography.md §3.
 
 A workable emoji scheme, if one is wanted: numbered markers for sequence
 (1️⃣ 2️⃣ 3️⃣), one consistent symbol family for risks and limits (🛑 ⚠️), another
@@ -65,7 +65,7 @@ only when the brand or its product *is* the subject.
 **Opening:** one or two paragraphs establishing the problem, why it matters,
 where it applies, the misconception being corrected, or the outcome of reading.
 
-**Body:** use whichever pattern from content-structures.md §5 fits —
+**Body:** use whichever pattern from content-structures.md §5 fits,
 step-by-step, tips, comparison, concept, troubleshooting, or product
 introduction. Each carries its own internal order.
 
@@ -82,26 +82,26 @@ headings, key concepts, warnings and results.
   outgrows the format, split it into a series rather than compressing it.
 
 A practical ceiling many Persian tech channels use is roughly **۱۷۰۰ characters
-including spaces، ~۴۰۰ کلمه، ~۱۶ پاراگراف** — sized so the post is consumable on
+including spaces، ~۴۰۰ کلمه، ~۱۶ پاراگراف**, sized so the post is consumable on
 a single phone screen without endless scrolling. Treat it as a default, not a
 law; the channel owner's spec wins.
 
 ### Common Telegram post types
 
-**آموزشی پرسش‌محور** — title as a question, numbered points, risks marked,
+**آموزشی پرسش‌محور**, title as a question, numbered points, risks marked,
 benefits marked, a highlighted final result. A closing «تذکر مهم» block that
 names the *plausible but wrong* conclusions a reader might draw and corrects
 them is unusually valuable: it is where content earns trust rather than clicks.
 
-**اطلاعیه‌ی قابلیت جدید** — greeting (if the channel uses one) → clear headline
+**اطلاعیه‌ی قابلیت جدید**, greeting (if the channel uses one) → clear headline
 → short explanation of what it does → benefits or use cases as separate items →
 how to use it, in steps → link to official documentation.
 
-**خبر** — headline carrying the actual event → the news and its source, briefly
+**خبر**, headline carrying the actual event → the news and its source, briefly
 → details as separate items → practical implications or steps if any → source
 link → the misreading-correction block.
 
-**هشدار** — an imperative headline naming the required action → what happened,
+**هشدار**, an imperative headline naming the required action → what happened,
 why it matters, and the source → the conditions that make a reader affected →
 required actions as ordered steps → source → misreading correction.
 
@@ -144,14 +144,14 @@ bait, no exaggeration, no withheld answer.
 - **Cover:** short direct title, one subject, visible value, understandable
   *without* the caption. No paragraph, no extra promise.
 - **Context slide:** the problem, its importance, the misconception, the
-  audience, or the prerequisite — in the least space that works. Never a
+  audience, or the prerequisite, in the least space that works. Never a
   restatement of the cover.
 - **Middle slides:** one definition, step, tip, criterion, cause, benefit,
   limitation, comparison, example, or warning each. Title states the message;
   body explains it.
 - **Never split a sentence across two slides.** Move secondary detail to the
   caption instead.
-- Put an important warning on its own slide or next to the action it concerns —
+- Put an important warning on its own slide or next to the action it concerns,
   not hidden in the caption.
 - Slide count follows complexity. If the content gets dense or very long, split
   it into more than one post.
@@ -172,13 +172,13 @@ bait, no exaggeration, no withheld answer.
 
 ### Stories
 
-- **Single frame:** one message — عنوان/پیام → توضیح کوتاه → اقدام یا لینک.
+- **Single frame:** one message, عنوان/پیام → توضیح کوتاه → اقدام یا لینک.
   Understandable at a glance; not several paragraphs.
 - **Sequence:** frame 1 the subject or question, frame 2 the context, middle
   frames one point each, a limitation frame if needed, a final frame with the
   result or action. Don't split sentences across frames or pad the count.
 - **Interactive stickers** are for gauging knowledge, identifying needs,
-  quizzes, collecting questions, or choosing a topic — single-subject question,
+  quizzes, collecting questions, or choosing a topic, single-subject question,
   real options, and explain the correct answer afterwards. Never request
   sensitive data.
 - **Before a link**, say where it goes and why it is relevant; send people to
@@ -192,7 +192,7 @@ The caption complements the visual, it doesn't repeat it:
 
 Short paragraphs, one idea each. Don't put essential information only in the
 caption. Avoid generic openings and endings that carry no information.
-Hashtags: few, relevant, used for categorisation — not generic, repetitive, or
+Hashtags: few, relevant, used for categorisation, not generic, repetitive, or
 promotional. Brand hashtags follow the brand's own fixed policy, if it has one.
 
 ### Text on images and accessibility
@@ -226,7 +226,7 @@ Rewriting for the destination format, not copying into it:
 - **Telegram → carousel:** extract the core message, move secondary detail to
   the caption, turn each section into an independent slide.
 - **Article → reel:** keep one sub-topic, one definition, one example, one
-  result — and rewrite the text for speech, which is a different rhythm than
+  result, and rewrite the text for speech, which is a different rhythm than
   prose.
 - **Carousel → story:** reduce the text and the number of messages. Never post
   screenshots of the slides as stories.
@@ -235,7 +235,7 @@ Rewriting for the destination format, not copying into it:
   uniformly into an unreadable block.
 
 In a series, keep the overall topic, the part number, and each part's own
-title — and make every part understandable without having seen the previous
+title, and make every part understandable without having seen the previous
 ones.
 
 ## 6. Pre-publish checks
@@ -254,6 +254,6 @@ problem-centred rather than promotional; subtitles, contrast, element placement
 and chart explanations handled; the deliverable separated from internal notes.
 
 **Both:** run the text through `scripts/persian_cleanup.py --edit` and
-`scripts/fa_lint.py --check` before delivery — هکسره errors and broken
+`scripts/fa_lint.py --check` before delivery, هکسره errors and broken
 نیم‌فاصله are the fastest way for a professional channel to look amateur
 (orthography.md §5.1).

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install_fonts.sh — make bundled Persian fonts visible to LibreOffice/Chrome/weasyprint.
+# install_fonts.sh, make bundled Persian fonts visible to LibreOffice/Chrome/weasyprint.
 # Run BEFORE any docx→PDF or pptx→PDF conversion, or Persian silently renders in DejaVu.
 set -euo pipefail
 
