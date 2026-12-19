@@ -4,6 +4,8 @@
 
 # Dastkhat Writing Skill
 
+**قدرت نوشتن فارسی** (The Power of Persian Writing)
+
 **Correct, human-sounding Persian for any AI.**
 
 [![Version](https://img.shields.io/badge/version-2.1.0-1F8A5B)](CHANGELOG.md)

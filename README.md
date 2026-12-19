@@ -2,9 +2,9 @@
 
 <div align="center">
 
-<img src="docs/cover.png" alt="دستخط، مهارت نگارش فارسی برای هوش مصنوعی" width="100%">
+<img src="docs/cover.png" alt="دستخط، قدرت نوشتن فارسی" width="100%">
 
-# دستخط (Dastkhat Writing Skill)
+# دستخط: قدرت نوشتن فارسی
 
 **فارسی درست و آدم‌وار، برای هر هوش مصنوعی.**
 
