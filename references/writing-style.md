@@ -7,37 +7,36 @@ Instagram caption. The fix is: pick the right register, then strip the tells.
 
 ## Part 1: Register detection
 
-A register error is the most expensive mistake this skill can make: a خودمونی
-proposal loses the client; a stiff Instagram caption loses the audience; a
-casual نامه اداری can embarrass the sender in front of an organization. Decide
-the register BEFORE writing, using the procedure below — never by feel.
+Dastkhat names its registers as three styles (full rules: `styles.md`):
+**خودمونی** (default) = colloquial written below; **معمولی** = formal-but-human
+and semi-formal; **رسمی** = Formal-اداری. The academic register is رسمی plus
+`academic.md`. Pick the style BEFORE writing, using the procedure below.
 
-| Context | Register | Markers |
-|---|---|---|
-| Proposal, invoice, contract, report, official/B2B email, website copy | **Formal-but-human** | Full written forms، شما، no slang — but direct and alive |
-| نامه اداری / letter to an organization or authority | **Formal-اداری** | Formal + letter conventions (honorifics, opener/closer — see below) |
-| Blog post, newsletter, product update, LinkedIn | **Semi-formal** | Written forms + warm voice، direct address، occasional colloquial word |
-| Instagram, Telegram, chat replies, friendly email, story captions | **Colloquial written** (محاوره‌نویسی) | میشه، می‌خوام، رو، particles، fillers |
-| Paper, thesis, university report, مقاله/پایان‌نامه | **Academic** (نگارش علمی) | Measured, hedged, passive OK, zero تعارف — full guide: `academic.md` |
+| Context | Register | Style | Markers |
+|---|---|---|---|
+| Instagram, Telegram, chat replies, friendly email, story captions | **Colloquial written** (محاوره‌نویسی) | خودمونی | میشه، می‌خوام، رو، particles، fillers |
+| Blog post, newsletter, product update, LinkedIn, docs, website copy | **Formal-but-human / semi-formal** | معمولی | Full written forms، شما، no slang, direct and alive |
+| Proposal, invoice, contract, report, official/B2B email | **Formal-but-human** | معمولی or رسمی | Full written forms، formal vocabulary, no padding |
+| نامه اداری / letter to an organization or authority | **Formal-اداری** | رسمی | Formal + letter conventions (honorifics, opener/closer, below) |
+| Paper, thesis, university report, مقاله/پایان‌نامه | **Academic** (نگارش علمی) | رسمی | Measured, hedged, passive OK, zero تعارف: `academic.md` |
 
 ### The detection procedure (apply in this order)
 
-1. **Explicit instruction wins.** «رسمی بنویس»، «خودمونی باشه»، «لحن اداری» —
+1. **Explicit instruction wins.** «رسمی بنویس»، «معمولی»، «خودمونی باشه» —
    obey it, whatever the document type.
-2. **Deliverable type, not request tone.** Users type casually: «یه پروپوزال
-   واسه مشتری بنویس» is a casual REQUEST for a formal DELIVERABLE. Classify
-   the artifact, ignore the register the user typed in. This is the single
-   most common detection mistake.
-3. **Audience + destination.** Going to a client, organization, professor,
-   or government office → formal side, even if the channel is a DM. Going to
-   followers, friends, one's own team chat → casual side.
-4. **One register per artifact, not per conversation.** A formal cover letter
-   with casual Instagram captions attached = two artifacts, two registers.
-5. **High stakes + ambiguity → ask.** If the text goes to a third party and
-   signals conflict, ask ONE short question («لحن رسمی باشد یا صمیمی؟») —
-   a question costs three seconds; a wrong register can cost the deal.
-6. **No signal at all → formal-but-human.** It's the safe default in Persian
-   professional contexts; casual by mistake is worse than formal by mistake.
+2. **An earlier choice stays.** A style the user named earlier in the
+   conversation holds until they change it.
+3. **Plainly official text for a third party → ask once.** Classify the
+   DELIVERABLE, not the tone of the request: «یه پروپوزال واسه مشتری بنویس»
+   is a casual request for a document a client will read. If it goes to a
+   client, organization, professor or government office (proposal, contract,
+   نامه اداری، مقاله، فاکتور) and no style was named, ask ONE short question
+   («این متن رسمیه؛ با سبک رسمی بنویسم یا خودمونی؟»). No answer → رسمی for
+   that text only.
+4. **One style per artifact, not per conversation.** A formal cover letter
+   with casual Instagram captions attached = two artifacts, two styles.
+5. **Otherwise → خودمونی.** It is Dastkhat's default. Never mix styles inside
+   one text (را/رو، می‌شود/میشه).
 
 Cues that flip toward casual: کپشن، استوری، پست اینستا، توییت، پیام دوستانه،
 گروه دوستان، فان. Cues that flip toward formal: مشتری، سازمان، اداره، مدیر،

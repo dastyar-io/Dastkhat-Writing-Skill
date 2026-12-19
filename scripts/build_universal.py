@@ -14,9 +14,12 @@ OUT = ROOT / 'universal' / 'persian-writing-universal.md'
 
 # Order matters: always-apply layers first, then genres, then formats.
 PARTS = [
+    ('styles.md',           'Styles: خودمونی (default), معمولی, رسمی'),
     ('writing-style.md',    'Writing style: registers & de-AI-ing'),
     ('orthography.md',      'Orthography (نگارش و رسم‌الخط)'),
+    ('imla-academy.md',     'Spelling: Persian Academy rules (املا)'),
     ('content-structures.md', 'Content craft: POV, structure, honesty'),
+    ('neutral-documentation.md', 'Plain documentation, UI strings, error messages'),
     ('academic.md',         'Academic writing (نگارش علمی)'),
     ('social-channels.md',  'Social channels: Telegram & Instagram'),
     ('seo-copywriting.md',  'SEO writing & copywriting'),
@@ -28,31 +31,37 @@ PARTS = [
 ]
 
 HEADER = """\
-# Persian Writing — universal single-file edition
-# نگارش فارسی حرفه‌ای برای هر هوش مصنوعی
+# Dastkhat (قدرت نوشتن فارسی) — universal single-file edition
+# فارسی درست و آدم‌وار، برای هر هوش مصنوعی
 
-This is the complete persian-writing skill compiled into one file, for AI
+This is the complete Dastkhat writing skill compiled into one file, for AI
 systems without file access. Give it to the AI as a system prompt, project
 knowledge, or an attached document, with an instruction like:
 
-> Follow the persian-writing guide for every task that involves Persian
-> (Farsi) text or documents.
+> Follow the Dastkhat guide for every task that involves Persian (Farsi)
+> text or documents.
 
-Two adaptations for this edition:
+Three adaptations for this edition:
 
 1. **Scripts become checklists.** The full package ships Python scripts
    (`persian_cleanup.py`, `fa_lint.py`, `verify_pdf.py`). Where the text says
-   to run them, an AI without code execution applies the same rules manually —
-   they are all stated in prose in the Orthography and Writing-style parts.
-   An AI WITH code execution should get the full package instead.
-2. **Fonts can't be bundled in a text file.** Get Vazirmatn and Lalezar from
-   Google Fonts or github.com/rastikerdar/vazirmatn; everything here refers
-   to them by name.
+   to run them, an AI without code execution applies the same rules manually;
+   they are all stated in prose in the Orthography, Spelling and Writing-style
+   parts. An AI WITH code execution should get the full package instead.
+2. **Fonts can't be bundled in a text file.** Dastkhat Bar (headings and
+   visuals) comes from github.com/dastyar-io/dastkhat-font; Vazirmatn (body)
+   and Lalezar from Google Fonts or github.com/rastikerdar/vazirmatn.
+   Everything here refers to them by name.
+3. **Paths point to parts.** Where the full package names a file, this
+   edition names the matching part below.
 
-The single most important rule, before any writing: detect the register
-(رسمی / اداری / محاوره / علمی) using the procedure in Part 1 — classify the
-DELIVERABLE, not the tone of the request, and when the text goes to a third
-party and signals conflict, ask one short question instead of guessing.
+The single most important rule, before any writing: pick the style.
+**خودمونی is the default** when the user names none: «رو» instead of «را»,
+spoken verbs (میشه، می‌خوام), a relaxed tone. Use **معمولی** (newspaper
+standard) or **رسمی** (letters, official texts) only when the user asks, or
+keep the one they chose earlier. For a plainly official text going to a third
+party (letter, contract, paper, invoice) with no style named, ask one short
+question first. Full rules in Part 1.
 
 ---
 """

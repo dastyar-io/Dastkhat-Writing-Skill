@@ -1,28 +1,34 @@
-# Persian Writing — universal single-file edition
-# نگارش فارسی حرفه‌ای برای هر هوش مصنوعی
+# Dastkhat (قدرت نوشتن فارسی) — universal single-file edition
+# فارسی درست و آدم‌وار، برای هر هوش مصنوعی
 
-This is the complete persian-writing skill compiled into one file, for AI
+This is the complete Dastkhat writing skill compiled into one file, for AI
 systems without file access. Give it to the AI as a system prompt, project
 knowledge, or an attached document, with an instruction like:
 
-> Follow the persian-writing guide for every task that involves Persian
-> (Farsi) text or documents.
+> Follow the Dastkhat guide for every task that involves Persian (Farsi)
+> text or documents.
 
-Two adaptations for this edition:
+Three adaptations for this edition:
 
 1. **Scripts become checklists.** The full package ships Python scripts
    (`persian_cleanup.py`, `fa_lint.py`, `verify_pdf.py`). Where the text says
-   to run them, an AI without code execution applies the same rules manually —
-   they are all stated in prose in the Orthography and Writing-style parts.
-   An AI WITH code execution should get the full package instead.
-2. **Fonts can't be bundled in a text file.** Get Vazirmatn and Lalezar from
-   Google Fonts or github.com/rastikerdar/vazirmatn; everything here refers
-   to them by name.
+   to run them, an AI without code execution applies the same rules manually;
+   they are all stated in prose in the Orthography, Spelling and Writing-style
+   parts. An AI WITH code execution should get the full package instead.
+2. **Fonts can't be bundled in a text file.** Dastkhat Bar (headings and
+   visuals) comes from github.com/dastyar-io/dastkhat-font; Vazirmatn (body)
+   and Lalezar from Google Fonts or github.com/rastikerdar/vazirmatn.
+   Everything here refers to them by name.
+3. **Paths point to parts.** Where the full package names a file, this
+   edition names the matching part below.
 
-The single most important rule, before any writing: detect the register
-(رسمی / اداری / محاوره / علمی) using the procedure in Part 1 — classify the
-DELIVERABLE, not the tone of the request, and when the text goes to a third
-party and signals conflict, ask one short question instead of guessing.
+The single most important rule, before any writing: pick the style.
+**خودمونی is the default** when the user names none: «رو» instead of «را»,
+spoken verbs (میشه، می‌خوام), a relaxed tone. Use **معمولی** (newspaper
+standard) or **رسمی** (letters, official texts) only when the user asks, or
+keep the one they chose earlier. For a plainly official text going to a third
+party (letter, contract, paper, invoice) with no style named, ask one short
+question first. Full rules in Part 1.
 
 ---
 
@@ -49,10 +55,10 @@ read the reference file for your output format before generating anything.
 
 | Task | Read |
 |---|---|
-| Any Persian prose (always) | `references/styles.md` (pick style) + the «Writing style: registers & de-AI-ing» part below |
+| Any Persian prose (always) | the «Styles: خودمونی (default), معمولی, رسمی» part below (pick style) + the «Writing style: registers & de-AI-ing» part below |
 | Mechanical correctness (always) | the «Orthography (نگارش و رسم‌الخط)» part below |
-| Spelling/املا, joined vs separate, hamza, tanvin, Academy words | `references/imla-academy.md` |
-| Docs, README, user guides, UI strings, error messages, help center, policies | `references/neutral-documentation.md` |
+| Spelling/املا, joined vs separate, hamza, tanvin, Academy words | the «Spelling: Persian Academy rules (املا)» part below |
+| Docs, README, user guides, UI strings, error messages, help center, policies | the «Plain documentation, UI strings, error messages» part below |
 | Academic: paper, thesis, report, مقاله/پایان‌نامه | the «Academic writing (نگارش علمی)» part below |
 | Educational/technical content, docs, product pages, how-to | the «Content craft: POV, structure, honesty» part below |
 | Telegram, Instagram, captions, carousels, reels, stories | the «Social channels: Telegram & Instagram» part below |
@@ -88,13 +94,13 @@ placeholders, and Vazirmatn is just the default font, not a requirement.
 Full guide in the «Writing style: registers & de-AI-ing» part below. The core moves:
 
 1. **Pick the style first: خودمونی (default), معمولی, or رسمی.** Full rules
-   and examples: `references/styles.md`.
+   and examples: the «Styles: خودمونی (default), معمولی, رسمی» part below.
    - **خودمونی — the default** when the user names no style: relaxed written
      colloquial, «رو» not «را», spoken verbs (میشه، می‌خوام، می‌تونی، می‌دونم),
      «ـه» for «است» (خوبه), particles like دیگه/خب allowed, warm and short.
    - **معمولی** — newspaper/blog standard: «را»، «است»، «می‌شود», plain words,
      no slang, no اداری inflation. Docs/README/UI also follow
-     `references/neutral-documentation.md`.
+     the «Plain documentation, UI strings, error messages» part below.
    - **رسمی** — letters and official texts: full forms, courtesy formulas
      only where letters need them (writing-style.md نامه اداری), still no
      «می‌باشد»/«لازم به ذکر است» padding. Academic papers add the «Academic writing (نگارش علمی)» part below.
@@ -287,7 +293,124 @@ catches most disasters.
 
 ---
 
-# PART 1 — Writing style: registers & de-AI-ing
+# PART 1 — Styles: خودمونی (default), معمولی, رسمی
+
+# سه سبک دستخط: خودمونی، معمولی، رسمی
+
+Dastkhat has three named styles. **خودمونی is the default.** Use another style
+only when the user names it, or when the user has already set it for the session.
+
+## How to pick a style
+
+1. The user names a style («رسمی بنویس»، «معمولی»، «formal», «casual») → use it.
+2. The user named a style earlier in the conversation → keep it.
+3. Otherwise → **خودمونی**.
+4. Exception: if the text is plainly official and goes to a third party
+   (نامه اداری، قرارداد، مقاله‌ی علمی، پایان‌نامه، فاکتور), don't silently
+   use خودمونی. Ask once, in one short line:
+   «این متن رسمیه؛ با سبک رسمی بنویسم یا خودمونی؟». If the user doesn't
+   answer, use رسمی for that text only.
+
+Hold one style for the whole text. Mixing «را» and «رو», or «می‌شود» and
+«میشه», inside one text is the most visible mistake.
+
+Orthography rules (ZWNJ, ی/ک, Persian digits, «گیومه»، هکسره) apply to all
+three styles. Colloquial spelling is still spelling: «می‌خوام» needs its ZWNJ.
+
+## At a glance
+
+<!-- fa-lint-ignore-start -->
+
+| | خودمونی (default) | معمولی | رسمی |
+|---|---|---|---|
+| Model | پیام به دوست، پست اینستاگرام، چت | روزنامه، وبلاگ، خبر، مقاله‌ی عمومی | نامه‌ی اداری، گزارش رسمی، قرارداد، اطلاعیه |
+| را | رو / و (کتابو) | را | را |
+| Verbs | میشه، می‌خوام، می‌تونی، نمی‌دونم، بریم | می‌شود، می‌خواهم، می‌توانید | می‌شود، خواهشمند است، ارسال می‌گردد (sparingly) |
+| است | ـه / هست: «خوبه»، «اینجاست» | است | است (never می‌باشد in modern formal) |
+| Address | تو or شما (match the user; default شما-ی گرم: «می‌تونید») | شما, verb-carried | جناب‌عالی/حضرت‌عالی only in letters; otherwise شما |
+| Particles | دیگه، که، مگه، آخه، خب، اصلاً | rare | none |
+| Words | everyday: الان، کلی، باحال، راحت، یه | standard: اکنون/حالا، بسیار، یک | precise: در حال حاضر (sparingly)، به استحضار می‌رساند (letters only) |
+| Sentences | short, can drop subject/verb | medium, varied | complete, medium-long, but no padding |
+| Emoji | allowed if the channel fits; max one or two | no | no |
+
+<!-- fa-lint-ignore-end -->
+
+## خودمونی (default)
+
+Natural written colloquial Persian, as Iranians text each other. Relaxed and
+warm, never vulgar or full of slang.
+
+<!-- fa-lint-ignore-start -->
+
+- Object marker: «رو» after consonants, «و» joined after a consonant where it
+  reads naturally: «کتاب رو خوندم» / «کتابو خوندم». After a vowel always «رو»:
+  «خونه رو».
+- Spoken verb stems: خوندن، رفتن ← میرم/می‌رم، گفتن ← میگم/می‌گم، دادن ← میدم،
+  توانستن ← می‌تونم، دانستن ← می‌دونم، آمدن ← میام، شدن ← میشه، گذاشتن ← میذارم.
+  Pick one spelling of «می» (attached or ZWNJ) and keep it; the skill's default
+  is ZWNJ (می‌رم) except in the very common short forms میشه، میاد، میگه.
+- «است» → «ـه» after consonants («خوبه»، «سخته»)، «ـست» after vowels
+  («اینجاست»)، «هست» for emphasis. Watch هکسره: «کتابِ من»، not «کتابه من».
+- Plurals: «ـا» is OK in خودمونی: «بچه‌ها»، «کتابا». Keep «ها» after silent ه.
+- Pronoun forms: «بهش»، «ازش»، «باهاش»، «براتون»، «واسه» (sparingly).
+- Common shortenings: «یه»، «اون/این»، «چی»، «کی»، «چجوری»، «الان».
+- Avoid: rude slang, city-specific slang, finglish, excessive «خیلی خیلی»،
+  more than one «!» per message, forced jokes.
+
+**Example:**
+«سلام! فایل رو برات فرستادم. یه نگاه بنداز و اگه جاییش مشکل داشت بگو تا درستش کنم.»
+
+<!-- fa-lint-ignore-end -->
+
+## معمولی
+
+Standard written Persian (فارسی معیار) as in newspapers, blogs and
+general-audience articles: neutral, clear, no slang and no bureaucratic
+inflation. This is the style of the «Plain documentation, UI strings, error messages» part and the
+"formal-but-human" register in the «Writing style: registers & de-AI-ing» part.
+
+- Full written forms: «را»، «است»، «می‌شود»، «می‌خواهم».
+- Plain words over اداری words (see neutral-documentation.md §2).
+- Sentences of medium length, varied; one idea each.
+- No particles like دیگه/مگه, no emoji.
+
+**Example:**
+«فایل را برایتان فرستادم. لطفاً آن را بررسی کنید و اگر جایی مشکل داشت، خبر بدهید تا اصلاحش کنم.»
+
+## رسمی
+
+For official letters, reports to organizations, contracts, announcements.
+Respectful and precise, still free of AI tells and empty ceremony. Follow the
+نامه اداری conventions in the «Writing style: registers & de-AI-ing» part for letters.
+
+<!-- fa-lint-ignore-start -->
+
+- Full written forms, complete sentences, third-person or شما.
+- Courtesy formulas only where letters require them: «با سلام و احترام؛»،
+  «خواهشمند است…»، «پیشاپیش از همکاری شما سپاسگزارم.»
+- Passive and «گردیدن» allowed in moderation (one or two per letter).
+- Still banned: «می‌باشد» chains, «لازم به ذکر است»، «در راستای»، «از اهمیت
+  ویژه‌ای برخوردار است»، triads.
+- Dates, numbers and reference codes exact; Persian digits.
+
+**Example:**
+«با سلام و احترام؛
+فایل درخواستی به پیوست ارسال می‌شود. خواهشمند است پس از بررسی، نظر خود را اعلام فرمایید تا اصلاحات لازم انجام شود.
+با سپاس»
+
+<!-- fa-lint-ignore-end -->
+
+## Switching mid-conversation
+
+When the user asks for a different style («رسمی‌ترش کن»، «خودمونی‌تر»)
+rewrite the whole text in the new style, not just a few words. Convert every
+«رو» ↔ «را»، verb form, and particle consistently, then rerun `fa_lint.py`.
+
+
+
+---
+
+# PART 2 — Writing style: registers & de-AI-ing
 
 # Persian writing style: registers and de-AI-ing
 
@@ -298,37 +421,36 @@ Instagram caption. The fix is: pick the right register, then strip the tells.
 
 ## Part 1: Register detection
 
-A register error is the most expensive mistake this skill can make: a خودمونی
-proposal loses the client; a stiff Instagram caption loses the audience; a
-casual نامه اداری can embarrass the sender in front of an organization. Decide
-the register BEFORE writing, using the procedure below — never by feel.
+Dastkhat names its registers as three styles (full rules: the «Styles: خودمونی (default), معمولی, رسمی» part):
+**خودمونی** (default) = colloquial written below; **معمولی** = formal-but-human
+and semi-formal; **رسمی** = Formal-اداری. The academic register is رسمی plus
+the «Academic writing (نگارش علمی)» part. Pick the style BEFORE writing, using the procedure below.
 
-| Context | Register | Markers |
-|---|---|---|
-| Proposal, invoice, contract, report, official/B2B email, website copy | **Formal-but-human** | Full written forms، شما، no slang — but direct and alive |
-| نامه اداری / letter to an organization or authority | **Formal-اداری** | Formal + letter conventions (honorifics, opener/closer — see below) |
-| Blog post, newsletter, product update, LinkedIn | **Semi-formal** | Written forms + warm voice، direct address، occasional colloquial word |
-| Instagram, Telegram, chat replies, friendly email, story captions | **Colloquial written** (محاوره‌نویسی) | میشه، می‌خوام، رو، particles، fillers |
-| Paper, thesis, university report, مقاله/پایان‌نامه | **Academic** (نگارش علمی) | Measured, hedged, passive OK, zero تعارف — full guide: the «Academic writing (نگارش علمی)» part |
+| Context | Register | Style | Markers |
+|---|---|---|---|
+| Instagram, Telegram, chat replies, friendly email, story captions | **Colloquial written** (محاوره‌نویسی) | خودمونی | میشه، می‌خوام، رو، particles، fillers |
+| Blog post, newsletter, product update, LinkedIn, docs, website copy | **Formal-but-human / semi-formal** | معمولی | Full written forms، شما، no slang, direct and alive |
+| Proposal, invoice, contract, report, official/B2B email | **Formal-but-human** | معمولی or رسمی | Full written forms، formal vocabulary, no padding |
+| نامه اداری / letter to an organization or authority | **Formal-اداری** | رسمی | Formal + letter conventions (honorifics, opener/closer, below) |
+| Paper, thesis, university report, مقاله/پایان‌نامه | **Academic** (نگارش علمی) | رسمی | Measured, hedged, passive OK, zero تعارف: the «Academic writing (نگارش علمی)» part |
 
 ### The detection procedure (apply in this order)
 
-1. **Explicit instruction wins.** «رسمی بنویس»، «خودمونی باشه»، «لحن اداری» —
+1. **Explicit instruction wins.** «رسمی بنویس»، «معمولی»، «خودمونی باشه» —
    obey it, whatever the document type.
-2. **Deliverable type, not request tone.** Users type casually: «یه پروپوزال
-   واسه مشتری بنویس» is a casual REQUEST for a formal DELIVERABLE. Classify
-   the artifact, ignore the register the user typed in. This is the single
-   most common detection mistake.
-3. **Audience + destination.** Going to a client, organization, professor,
-   or government office → formal side, even if the channel is a DM. Going to
-   followers, friends, one's own team chat → casual side.
-4. **One register per artifact, not per conversation.** A formal cover letter
-   with casual Instagram captions attached = two artifacts, two registers.
-5. **High stakes + ambiguity → ask.** If the text goes to a third party and
-   signals conflict, ask ONE short question («لحن رسمی باشد یا صمیمی؟») —
-   a question costs three seconds; a wrong register can cost the deal.
-6. **No signal at all → formal-but-human.** It's the safe default in Persian
-   professional contexts; casual by mistake is worse than formal by mistake.
+2. **An earlier choice stays.** A style the user named earlier in the
+   conversation holds until they change it.
+3. **Plainly official text for a third party → ask once.** Classify the
+   DELIVERABLE, not the tone of the request: «یه پروپوزال واسه مشتری بنویس»
+   is a casual request for a document a client will read. If it goes to a
+   client, organization, professor or government office (proposal, contract,
+   نامه اداری، مقاله، فاکتور) and no style was named, ask ONE short question
+   («این متن رسمیه؛ با سبک رسمی بنویسم یا خودمونی؟»). No answer → رسمی for
+   that text only.
+4. **One style per artifact, not per conversation.** A formal cover letter
+   with casual Instagram captions attached = two artifacts, two styles.
+5. **Otherwise → خودمونی.** It is Dastkhat's default. Never mix styles inside
+   one text (را/رو، می‌شود/میشه).
 
 Cues that flip toward casual: کپشن، استوری، پست اینستا، توییت، پیام دوستانه،
 گروه دوستان، فان. Cues that flip toward formal: مشتری، سازمان، اداره، مدیر،
@@ -671,7 +793,7 @@ exactly why the audit step exists.)
 
 ---
 
-# PART 2 — Orthography (نگارش و رسم‌الخط)
+# PART 3 — Orthography (نگارش و رسم‌الخط)
 
 # Persian orthography: the mechanical layer
 
@@ -946,7 +1068,153 @@ needs RLM.
 
 ---
 
-# PART 3 — Content craft: POV, structure, honesty
+# PART 4 — Spelling: Persian Academy rules (املا)
+
+# املای فارسی: دستور خط فرهنگستان و غلط‌های رایج
+
+the «Orthography (نگارش و رسم‌الخط)» part covers the mechanical layer (Unicode, ZWNJ, digits,
+punctuation, bidi). This file adds the **املا** layer: the Persian Academy's
+دستور خط فارسی (فرهنگستان زبان و ادب فارسی; new edition, 88 pp.) and the
+spelling mistakes native readers notice. Where the Academy allows two forms,
+pick one per document and keep it.
+
+Practical spelling reference: «فرهنگ املایی خط فارسی» (صادقی و زندی‌مقدم),
+recommended by CLDR alongside the Academy rules.
+
+## 1. Joined or separate (پیوسته‌نویسی و جدانویسی)
+
+<!-- fa-lint-ignore-start -->
+
+| Item | Rule | Examples |
+|---|---|---|
+| می / همی | separate, with ZWNJ | می‌روم، نمی‌دانم |
+| ب (prefix of verb) | joined | بروم، بنویس، بیندازد |
+| به (preposition) | separate | به خانه، به من، به‌سوی (ZWNJ allowed) |
+| به in adjectives/adverbs | joined | بهنجار، بخرد، بنام |
+| بی | separate (ZWNJ) | بی‌کار، بی‌دقت. Lexicalized: بیهوده، بیزار |
+| هم | separate (ZWNJ) in most compounds; lexicalized joined | هم‌کلاسی، هم‌زمان؛ همکار، همسر، همراه |
+| ها (plural) | Academy: joined or ZWNJ both correct; ZWNJ required after ه، after Latin, and for clarity | کتاب‌ها/کتابها، خانه‌ها |
+| تر / ترین | separate (ZWNJ); lexicalized joined | بزرگ‌تر؛ بهتر، کمتر، بیشتر |
+| که / چه | separate | آن که، چنان که؛ lexicalized: آنچه، چنانچه، اینکه/این که both seen |
+| را | always separate | کتاب را. Exception: مرا، ترا (تو را preferred) |
+| enclitic است | after ا/و may join as ـست; otherwise separate | داناست، خسته است، خوب است |
+| ای (indefinite/adjective) after ه | ZWNJ | خانه‌ای، حرفه‌ای |
+| Arabic compounds | write as used | انشاءالله → ان‌شاءالله، بنابراین، علی‌الخصوص |
+
+<!-- fa-lint-ignore-end -->
+
+## 2. Ezafe after silent ه: هٔ or ه‌ی
+
+Academy: ezafe after silent ه is written with the small ی above (هٔ, U+0647 +
+U+0654): «خانهٔ بزرگ». Also widely accepted: «خانه‌ی بزرگ». CLDR forbids the
+precomposed ۀ (U+06C0). The bundled `--edit` emits هٔ; drop `fix_ezafe` to keep
+ه‌ی. Choose one per document.
+
+## 3. Hamza (همزه)
+
+<!-- fa-lint-ignore-start -->
+
+| Position | Rule | Examples |
+|---|---|---|
+| start | written as ا | اثر، امر |
+| middle, sukun after fatha | on alef (أ) | تأثیر، مأمور، تألیف، رأس |
+| middle, other cases | on ئ seat | مسئله، مسئول، رئیس، هیئت، لئیم |
+| end after vowel | drop in Persian use | املا، انشا، اجزا (not املاء) |
+| end after consonant | keep ء | جزء، سوء |
+| with ezafe | اجزای بدن، سوءِ تفاهم |
+
+<!-- fa-lint-ignore-end -->
+
+## 4. Tanvin (تنوین)
+
+Only on Arabic loanwords: لطفاً، واقعاً، اصلاً، حتماً. Never on Persian or
+non-Arabic words:
+
+<!-- fa-lint-ignore-start -->
+
+| ❌ | ✅ |
+|---|---|
+| گاهاً | گاهی |
+| ناچاراً | به‌ناچار |
+| زباناً | زبانی / به زبان |
+| دوماً، سوماً | دوم، سوم / ثانیاً، ثالثاً |
+| تلفناً | تلفنی |
+| جاناً | با جان |
+
+<!-- fa-lint-ignore-end -->
+
+## 5. Arabic letters in Persian words
+
+<!-- fa-lint-ignore-start -->
+
+- ة → ه or ت: «علاقه»، «رحمت»، «دولت». Keep ة only in fixed Arabic phrases.
+- ى (alef maqsura) at the end → ا: «موسیقی»؛ «عیسی، موسی، مصطفی» keep the
+  ی-shaped alef by convention (Academy allows).
+- Never ي/ك (see orthography.md).
+
+<!-- fa-lint-ignore-end -->
+
+## 6. Common املا mistakes (homophones)
+
+Persian has four letters for z (ز ذ ض ظ), three for s (س ث ص), two for t (ت ط),
+two for h (ه ح), two for gh (غ ق). AI output usually gets these right but
+mixes them in less common words. High-frequency traps:
+
+<!-- fa-lint-ignore-start -->
+
+| ❌ | ✅ | Note |
+|---|---|---|
+| گذاردن/گزاشتن mixed | گذاشتن (put), گزاردن (perform: نمازگزار، سپاس‌گزار، خدمتگزار) | the most famous trap |
+| سپاسگذار | سپاس‌گزار | گزاردن = ادا کردن |
+| خدمت‌گذار | خدمتگزار | same |
+| قانون‌گزار | قانون‌گذار | گذاشتن = وضع کردن |
+| بلاخره | بالاخره | |
+| اطلاع رسانی | اطلاع‌رسانی | ZWNJ |
+| ذغال | زغال | |
+| مزخرف ✓ / مضخرف | مزخرف | |
+| حاظر | حاضر | |
+| تعتیل | تعطیل | |
+| قضاوت ✓ / غضاوت | قضاوت | |
+| مسئولیت ✓ / مسوولیت | مسئولیت | |
+| ارائه ✓ / ارایه | both seen; Academy prefers ارائه | |
+| هیات | هیئت | |
+| بالطبع ✓ / بلطبع | بالطبع | |
+| امپراطور | امپراتور | Persian/Greek loan, ت not ط |
+| اطاق | اتاق | Turkish loan |
+| طوفان ✓ / توفان | Academy prefers توفان; both accepted | |
+
+<!-- fa-lint-ignore-end -->
+
+When unsure of a rare word, prefer a common synonym over guessing a spelling.
+
+## 7. Loanwords and Academy equivalents (واژه‌های مصوب)
+
+Use an Academy equivalent when readers actually use it; otherwise the loanword.
+
+<!-- fa-lint-ignore-start -->
+
+| Settled — use the Academy word | Not settled — loanword is normal |
+|---|---|
+| رایانه، پیامک، یارانه، بالگرد، رایانه‌ای، برنامه، رمز عبور، پایانه، تارنما (formal only) | ایمیل (رایانامه rare)، اینترنت، سایت/وب‌سایت (وبگاه formal)، کامپیوتر (common in speech/tech), اپلیکیشن/اپ (برنامه also fine) |
+
+<!-- fa-lint-ignore-end -->
+
+Government, education, and legal documents: lean Academy. Consumer, tech
+community, marketing: lean common usage. Never mix two names for one thing in a
+single document.
+
+## 8. When rules conflict
+
+1. The user's or client's style sheet.
+2. An existing document being edited (keep its choices).
+3. The Academy دستور خط.
+4. This skill's defaults (ZWNJ ها, ه‌ی or هٔ consistently, آن‌ها).
+
+
+
+---
+
+# PART 5 — Content craft: POV, structure, honesty
 
 # Persian content craft: point of view, structure, and honesty
 
@@ -1204,7 +1472,172 @@ engineering, design, cooking — not just technology.
 
 ---
 
-# PART 4 — Academic writing (نگارش علمی)
+# PART 6 — Plain documentation, UI strings, error messages
+
+# مستندنویسی فارسی خنثی و خوانا
+
+Read this for any document whose job is to inform or instruct: technical docs,
+user guides, README, help center, release notes, UI strings, error messages,
+internal wiki, onboarding, policies. These texts are read to *do* something,
+so the reader should finish the task without noticing the prose.
+
+"Neutral Persian" here means: the standard written language (فارسی معیار) that
+any educated reader in Iran, Afghanistan or Tajikistan-adjacent diaspora reads
+without friction. No کتابی/اداری inflation, no محاوره, no regional slang, no
+brand cheerleading.
+
+Sources distilled: Microsoft Persian (fa-IR) Localization Style Guide, Persian
+Academy دستور خط فارسی, CLDR Persian guidance, Persian-HIG, W3C alreq. Where
+they disagree this file says so.
+
+## 1. Register: رسمیِ ساده (plain formal)
+
+| Layer | Rule |
+|---|---|
+| Verbs | full written forms: می‌شود، می‌توانید، است. Never میشه/می‌تونید |
+| Copula | «است/هست»، never «می‌باشد» |
+| Address | second person plural, carried by the verb. «فایل را ذخیره کنید»، not «شما باید فایل را ذخیره کنید» |
+| Imperative | polite plural imperative (کنید، بزنید، انتخاب کنید). In UI buttons use the bare infinitive/noun: «ذخیره»، «لغو»، «ادامه» |
+| «لطفاً» | at most once per message, only where you ask the reader to redo something. Never on every step |
+| «ما» | only for what the product/team actually does («پس از اتصال، Windows را برای شما فعال می‌کنیم»). Never «ما مفتخریم…» |
+| Third person «کاربر» | avoid when speaking *to* the reader. Fine in specs written *about* users |
+
+## 2. Plain words over classic words
+
+The single biggest gain. Each row: same meaning, the right column reads human.
+
+<!-- fa-lint-ignore-start -->
+
+| کلاسیک/اداری | ساده |
+|---|---|
+| مورد استفاده قرار دادن | استفاده کردن |
+| می‌باشد | است |
+| ذیل / در ذیل | زیر / در ادامه |
+| اطمینان حاصل کنید | مطمئن شوید / بررسی کنید |
+| اقدام به ... نمایید | ... کنید |
+| جهت | برای |
+| در راستای | برای |
+| به منظور | برای |
+| علی‌رغم | با اینکه / با وجود |
+| فلذا / لذا | بنابراین / پس |
+| مبادرت ورزیدن | کردن |
+| حائز اهمیت است | مهم است |
+| به عمل آوردن | انجام دادن / کردن |
+| از طریق | با |
+| صورت پذیرفت | انجام شد |
+| در حال حاضر | اکنون / حالا |
+| نسبت به ... اقدام کنید | ... را ... کنید |
+| مذکور / فوق‌الذکر | این / همین |
+
+<!-- fa-lint-ignore-end -->
+
+Light verbs: prefer one real verb over «اسم + کردن/نمودن» chains. «نمودن» →
+always «کردن».
+
+## 3. Sentence and paragraph shape
+
+- One idea, ideally one verb, per sentence. Aim 8–20 words; vary length.
+- Put the verb's object close to the verb; long قیدها go first or into a
+  separate sentence.
+- Paragraphs of 2–4 sentences. Lists for steps, tables for comparisons.
+- Steps: numbered, each starts with the action verb's object or the condition,
+  ends with the verb: «۳. در بخش تنظیمات، گزینه‌ی «پشتیبان‌گیری» را روشن کنید.»
+- Condition before action: «اگر خطا دیدید، برنامه را دوباره باز کنید.»
+- Drop needless possessives (an English habit): «دستگاه شما برای راه‌اندازی
+  حساب شما…» → «دستگاه برای راه‌اندازی حساب…». (Microsoft guide §4.1.3)
+- Answer first. The first paragraph says what the page lets the reader do.
+
+## 4. Document skeleton
+
+```
+# عنوان: کار یا موضوع، نه شعار  (نصب افزونه روی وردپرس)
+یک پاراگراف: این صفحه چه کاری را ممکن می‌کند و برای چه کسی است.
+## پیش‌نیازها
+## مراحل
+## بررسی نتیجه   (چطور بفهمید درست انجام شده)
+## رفع مشکل      (خطاهای رایج ← علت ← راه حل)
+## گام بعدی
+```
+
+Headings are noun phrases or questions, never full sentences with «است».
+Don't number headings unless the doc is a spec or a legal text.
+
+## 5. UI strings and error messages
+
+- Buttons: one or two words, infinitive-less noun/verb stem: ذخیره، حذف، ادامه،
+  بازگشت، تأیید. Same term for the same action everywhere.
+- Error = what happened + what to do, short, no blame, no technical dump:
+  - ❌ «خطای غیرمنتظره‌ای رخ داده است. لطفاً با مدیر سیستم تماس حاصل فرمایید.»
+  - ✅ «رمز عبور درست نیست. دوباره امتحان کنید.»
+- Use input-neutral verbs: «انتخاب کنید» rather than «کلیک کنید» (accessibility).
+- Warn before irreversible actions and say what is lost.
+- Don't call features «جادوگر/حرفه‌ای»; say «راهنما»، «دستیار». (Persian-HIG)
+- Placeholders: Persian word order is noun-first: «دستگاه‌های سازگار با NFC»،
+  not «NFC سازگار دستگاه‌ها».
+
+## 6. Numbers, units, dates
+
+- Number + noun is **always singular**: «۵ فایل»، «{0} دقیقه»، never «۵ فایل‌ها».
+  This is the most common localization bug. (Microsoft §4.1.1)
+- Units: inside prose write them out — «۶۴ مگابایت»، «۳ کیلومتر». In tables or
+  standalone values Latin symbols are acceptable (64 MB). Units stay singular.
+- Space between number and unit.
+- Decimal separator «٫» (U+066B), thousands «٬» (U+066C) in Persian digits.
+  (CLDR) The common alternatives (/ for decimals, no separator) are wrong in
+  formal docs.
+- Dates: «۱۲ ژانویه»، «ژانویه‌ی ۲۰۲۶»، «۲۸ آذر ۱۴۰۵». Name the calendar when it
+  could be ambiguous; suffixes ش / ق / م. (CLDR, Persian-HIG)
+- Week starts Saturday; don't assume Sunday-based examples.
+
+## 7. Terminology and English terms
+
+1. Prefer the Academy equivalent when it is in real use: رایانه، پیامک،
+   رایانامه is *not* in common use (use ایمیل), بارگیری/دانلود both OK — pick
+   one per document and list it in a glossary at the end of long docs.
+2. A term with no settled Persian form: keep the English in Latin script,
+   lead with a Persian noun (orthography.md §9): «ابزار Docker».
+3. Acronyms: first mention expanded in Persian + Latin acronym:
+   «سامانه‌ی نام دامنه (DNS)», then «DNS» alone.
+4. Never transliterate code, commands, file names, keys, or API names.
+5. Product and brand names: exactly as the owner writes them, not translated.
+6. Keyboard keys: Latin key names (Ctrl+S), in `code` style.
+
+Disagreement: Microsoft prefers translated everyday terms (رایانه over کامپیوتر);
+most Iranian tech communities write کامپیوتر. For consumer docs follow the
+audience; for government/education follow the Academy. Consistency beats either.
+
+## 8. Inclusive, neutral language
+
+- Persian pronouns are genderless; keep it that way. Prefer افراد، همه،
+  همکاران over «آقایان و خانم‌ها» or «مردان».
+- People-first: «افراد دارای معلولیت» / «توان‌یاب»، never «معلولان» as a label;
+  «فرد بدون معلولیت»، not «فرد سالم/عادی».
+- «اصلی/فرعی» not «ارباب/برده»; «متخصص» not «گورو».
+- Avoid politically disputed place names in examples; mix cities with cities.
+- No slang, no idioms that depend on one city or generation.
+
+## 9. Accessibility of text
+
+- Spell out «و» instead of «&», «به‌علاوه» instead of «+» in prose.
+- Don't rely on color or position («دکمه‌ی سبز سمت راست») alone.
+- Alt text in Persian, describing purpose, not appearance.
+
+## 10. Final checklist
+
+- [ ] First paragraph says what the reader can do.
+- [ ] No row from the left column of §2 survived.
+- [ ] Verb carries «شما»; «ما» only for real actions.
+- [ ] Number + noun singular; units consistent.
+- [ ] Each term used one way throughout (glossary if > 10 terms).
+- [ ] No line starts with a Latin word.
+- [ ] `persian_cleanup.py --edit` then `fa_lint.py --check` pass.
+- [ ] Read one step aloud: could someone follow it without rereading?
+
+
+
+---
+
+# PART 7 — Academic writing (نگارش علمی)
 
 # Persian academic writing (نگارش علمی فارسی)
 
@@ -1552,7 +1985,7 @@ evidence of having done the work — rather than trying to satisfy the tool.
 
 ---
 
-# PART 5 — Social channels: Telegram & Instagram
+# PART 8 — Social channels: Telegram & Instagram
 
 # Persian social channels: Telegram, Instagram, and repurposing
 
@@ -1818,7 +2251,7 @@ the fa_lint script (full package; chat-only AIs apply the equivalent rules manua
 
 ---
 
-# PART 6 — SEO writing & copywriting
+# PART 9 — SEO writing & copywriting
 
 # Persian SEO writing & copywriting
 
@@ -2032,7 +2465,7 @@ carry genuinely unique content (no doorway clones)?
 
 ---
 
-# PART 7 — Fonts
+# PART 10 — Fonts
 
 # Persian fonts: catalog, pairing, embedding
 
@@ -2172,7 +2605,7 @@ after the fact, but checking first is cheaper.
 
 ---
 
-# PART 8 — Word/DOCX + PDF
+# PART 11 — Word/DOCX + PDF
 
 # Persian DOCX + PDF: RTL and pagination recipes
 
@@ -2841,7 +3274,7 @@ the verify_pdf script (full package; chat-only AIs apply the equivalent rules ma
 
 ---
 
-# PART 9 — PowerPoint
+# PART 12 — PowerPoint
 
 # Persian PowerPoint: RTL slides with python-pptx
 
@@ -2953,7 +3386,7 @@ bidi bugs in HTML pipelines show up as scrambled punctuation at line edges.
 
 ---
 
-# PART 10 — HTML / CSS / email
+# PART 13 — HTML / CSS / email
 
 # Persian HTML/CSS: RTL web pages, emails, and HTML→PDF
 
@@ -3095,7 +3528,7 @@ p { orphans: 2; widows: 2; }                   /* no lonely lines */
 
 ---
 
-# PART 11 — Images, reportlab PDFs, Excel
+# PART 14 — Images, reportlab PDFs, Excel
 
 # Persian patches for format-skill toolchains
 

@@ -2,6 +2,11 @@
 
 Versions up to 1.4.0 are from the upstream project [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing).
 
+- **2.2.1** — The single-file edition (`universal/`) now includes the
+  styles, Academy spelling and plain-documentation guides, and its header
+  states the خودمونی default. The register procedure in `writing-style.md`
+  now maps to the three styles and ends in خودمونی instead of
+  formal-but-human, so the skill no longer contradicts itself.
 - **2.2.0** — Dastkhat Bar is the default font for titles, headings and
   visuals (covers, posters, slides, social images); Vazirmatn stays the body
   font. Four weights bundled in `assets/fonts/` with their OFL license;
