@@ -15,7 +15,7 @@ description: >
   like فارسی, Farsi, Persian, Iran, RTL, راست‌چین, نیم‌فاصله, ویرایش, مقاله,
   پایان‌نامه, سئو, کپشن, Vazirmatn — even if the user never mentions this skill.
 metadata:
-  version: 2.1.0
+  version: 2.2.0
 license: MIT (bundled fonts under SIL OFL)
 compatibility: >
   Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
@@ -192,8 +192,18 @@ applies the خانهٔ ezafe style; drop `fix_ezafe` from `--steps` to keep خا
 
 Bundled in `assets/fonts/` (SIL OFL — free for commercial use):
 
-- **Vazirmatn** — the default for everything: body, UI, documents. 9 weights.
-- **Lalezar** — display font for headlines, covers, posters. One weight; never body.
+- **Dastkhat Bar** — the default for anything visual: titles, headings,
+  covers, posters, slides, social images, logos. Its geometric dots merge
+  into bars (two dots → one bar). 4 weights bundled (Regular, Medium, Bold,
+  Black). Use it for display text; long body paragraphs stay in Vazirmatn.
+- **Vazirmatn** — the default body font: paragraphs, tables, UI text,
+  long documents. 9 weights.
+- **Lalezar** — alternative loud display font for posters. One weight; never body.
+
+So when you make a visual or a document and the user names no font: headings
+and display text in **Dastkhat Bar**, body in **Vazirmatn**. A user's font,
+brand kit or template always wins. Font names and weights per format:
+`references/fonts.md` («Dastkhat Bar»).
 
 Other families (Shabnam, Sahel, Samim, Parastoo, Tanha, Gandom) and pairing advice:
 `references/fonts.md`. In offline sandboxes only bundled fonts exist —
@@ -232,7 +242,7 @@ Format-specific recipes live in the reference files. The universal ones:
    cards/boxes go inside a single-cell table with `cantSplit: true` (never split
    across pages); no separator after the last list item; no stray `PageBreak`
    before a section break (blank pages).
-7. **Symbols:** Persian fonts miss many glyphs. In bundled Vazirmatn/Lalezar
+7. **Symbols:** Persian fonts miss many glyphs. In bundled Dastkhat Bar/Vazirmatn/Lalezar
    only • and · are verified; ▪ ■ ✓ ✕ ● ◆ ⊙ fall back to DejaVu. For any other
    symbol/font, check the cmap first (fonts.md shows how).
 
@@ -299,6 +309,6 @@ dastkhat-writing/
 │   ├── install_fonts.sh        ← bundled fonts → ~/.fonts (run before PDF export)
 │   └── download_fonts.py       ← fetch extra families (needs GitHub access)
 └── assets/
-    ├── fonts/                  ← Vazirmatn + Lalezar TTFs
+    ├── fonts/                  ← Dastkhat Bar + Vazirmatn + Lalezar TTFs
     └── persian_words.txt       ← 453K-word frequency dictionary (spell-check)
 ```

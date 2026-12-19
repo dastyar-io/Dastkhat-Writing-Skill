@@ -60,7 +60,7 @@ Persian slides mirror LTR conventions:
 
 ```python
 # Persian-safe bullet char (theme bullets often lack Persian-font glyphs).
-# • is verified in Vazirmatn/Lalezar; ▪ is NOT (falls back to DejaVu).
+# • is verified in Dastkhat Bar/Vazirmatn/Lalezar; ▪ is NOT (falls back to DejaVu).
 pPr = paragraph._p.get_or_add_pPr()
 buFont = etree.SubElement(pPr, qn('a:buFont')); buFont.set('typeface', 'Vazirmatn')
 buChar = etree.SubElement(pPr, qn('a:buChar')); buChar.set('char', '•')

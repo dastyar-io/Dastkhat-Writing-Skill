@@ -8,7 +8,7 @@
 
 **فارسی درست و آدم‌وار، برای هر هوش مصنوعی.**
 
-[![Version](https://img.shields.io/badge/version-2.1.0-1F8A5B)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-1F8A5B)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-cc785c)](SKILL.md)
 [![Works with any agent](https://img.shields.io/badge/agents-any-lightgrey)](AGENTS.md)
@@ -58,6 +58,7 @@
 | **مستندنویسی** | راهنما، README، متن رابط کاربری و پیام خطا به زبان ساده و خنثی؛ عدد و واحد و تاریخ درست |
 | **اسناد راست‌چین** | Word، PDF، PowerPoint، HTML، Excel و تصویر؛ با اسکریپت بررسی خروجی |
 | **محتوا** | سئو و کپی‌رایتینگ، تلگرام و اینستاگرام، نگارش علمی و پایان‌نامه |
+| **فونت** | [دستخط بار](https://github.com/dastyar-io/dastkhat-font) برای عنوان، تیتر و طرح‌های تصویری؛ وزیرمتن برای متن اصلی. هر دو همراه مهارت‌اند |
 | **ابزار خط فرمان** | پاک‌سازی و غلط‌یابی با فرهنگ ۴۵۳ هزار واژه‌ای، بدون نیاز به نصب کتابخانه |
 
 ## نصب
@@ -121,7 +122,7 @@ SKILL.md              نقطهٔ شروع: انتخاب سبک، قواعد اص
 references/           styles، imla-academy، neutral-documentation، writing-style،
                       orthography، academic، seo-copywriting، social-channels، ...
 scripts/              persian_cleanup، fa_lint، verify_docx، verify_pdf، ...
-assets/               فونت وزیرمتن و لاله‌زار، فرهنگ واژه‌ها
+assets/               فونت دستخط بار، وزیرمتن و لاله‌زار، فرهنگ واژه‌ها
 universal/            نسخهٔ تک‌فایلی برای چت‌بات‌ها
 ```
 
@@ -137,6 +138,6 @@ universal/            نسخهٔ تک‌فایلی برای چت‌بات‌ها
 - بر پایهٔ [persian-writing](https://github.com/ali2000hos/persian-writing) از ali2000hos و همکاران، که از حمایت [پارس‌پک](https://parspack.com/) بهره برده است.
 - ابزار پاک‌سازی: ترکیب [paknevis](https://github.com/afshin-ir/paknevis) و [davat](https://github.com/mh-salari/davat). فرهنگ واژه‌ها از [Persian-Words-Database](https://github.com/shahind/Persian-Words-Database).
 - منابع املا و مستندنویسی: دستور خط فارسی فرهنگستان زبان و ادب فارسی، راهنمای سبک فارسی مایکروسافت، [CLDR](https://cldr.unicode.org/translation/language-specific/persian)، [Persian-HIG](https://github.com/shervinafshar/Persian-HIG) و [W3C alreq](https://www.w3.org/TR/alreq/).
-- مجوز کد و متن: [MIT](LICENSE). فونت‌های همراه (وزیرمتن، لاله‌زار) تحت SIL OFL 1.1 هستند.
+- مجوز کد و متن: [MIT](LICENSE). فونت‌های همراه (دستخط بار، وزیرمتن، لاله‌زار) تحت SIL OFL 1.1 هستند.
 
 </div>

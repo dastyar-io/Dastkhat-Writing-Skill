@@ -10,6 +10,7 @@ the user to drop TTFs into the project folder).
 
 | Font | Personality | Use for | Avoid for | Weights |
 |---|---|---|---|---|
+| **Dastkhat Bar** ★bundled, default display | Geometric, modern, dots merged into bars; recognizably Persian-made | Titles, headings, covers, posters, slides, social images, logos | Long body paragraphs (use Vazirmatn) | 4 bundled (Regular, Medium, Bold, Black); 9 + variable upstream |
 | **Vazirmatn** ★bundled | Neutral, clean, contemporary; the Persian Inter | Body text, UI, documents, anything | — (the safe default) | 9 (Thin–Black) |
 | **Lalezar** ★bundled | Loud, friendly, poster/tabloid display | Headlines, covers, banners, campaign titles | Body text, long headings | 1 |
 | **Shabnam** | Softer, rounder Vazir sibling | Body alternative, friendly docs | — | 5 + FD variants |
@@ -23,6 +24,8 @@ the user to drop TTFs into the project folder).
 prefer real Persian digit characters instead; see orthography.md.)
 
 Sources (for `download_fonts.py` or manual download):
+- Dastkhat Bar: github.com/dastyar-io/dastkhat-font (latest release; also
+  Dots, Diamond, Round, Mono and FaNum/NoEn builds)
 - Vazirmatn: github.com/rastikerdar/vazirmatn (also on Google Fonts)
 - Lalezar: fonts.google.com/specimen/Lalezar (github.com/BornaIz/Lalezar)
 - Others: github.com/rastikerdar/{shabnam,sahel,samim,parastoo,tanha,gandom}-font
@@ -31,15 +34,45 @@ Sources (for `download_fonts.py` or manual download):
 
 | Deliverable | Headings | Body |
 |---|---|---|
-| Business proposal / invoice | Vazirmatn Bold/Black | Vazirmatn Regular |
-| Marketing one-pager, poster | Lalezar | Vazirmatn |
+| **Default: any visual or document** | **Dastkhat Bar Bold/Black** | **Vazirmatn Regular** |
+| Business proposal / invoice | Dastkhat Bar Bold | Vazirmatn Regular |
+| Marketing one-pager, poster, social image | Dastkhat Bar Black (or Lalezar) | Vazirmatn |
+| Slides | Dastkhat Bar Bold | Vazirmatn |
 | Long report / whitepaper | Vazirmatn Bold | Samim or Vazirmatn |
 | Product docs / dashboard | Sahel Bold | Shabnam or Vazirmatn |
 | Literary / formal letter | Parastoo Bold | Parastoo |
 | Elegant cover + quote | Tanha (display) | Vazirmatn |
 
-One display font per document, maximum. When in doubt: Vazirmatn everywhere,
-weights for hierarchy.
+One display font per document, maximum. When in doubt: Dastkhat Bar for
+headings, Vazirmatn for body, weights for hierarchy.
+
+## Dastkhat Bar: names per format
+
+The bundled files register under these names (checked in the font's name
+table). Use them exactly, or the renderer silently substitutes another font:
+
+| File | Family name (Word, LibreOffice, PIL) | CSS |
+|---|---|---|
+| DastkhatBar-Regular.ttf | `Dastkhat Bar` (regular) | `font-family:"Dastkhat Bar"; font-weight:400` |
+| DastkhatBar-Bold.ttf | `Dastkhat Bar` + bold on | `font-weight:700` |
+| DastkhatBar-Medium.ttf | `Dastkhat Bar Medium` | `font-weight:500` |
+| DastkhatBar-Black.ttf | `Dastkhat Bar Black` | `font-weight:900` |
+
+In docx/pptx, a heading in Black weight is the font name `Dastkhat Bar Black`
+(not `Dastkhat Bar` + bold). Set it on both latin and cs (`hint: "cs"`).
+Never use the FaNum build for documents that contain URLs, codes or prices in
+Latin digits: it draws every 0–9 as Persian. Type real Persian digits instead.
+
+```css
+@font-face{font-family:"Dastkhat Bar";src:url("fonts/DastkhatBar-Regular.ttf");font-weight:400}
+@font-face{font-family:"Dastkhat Bar";src:url("fonts/DastkhatBar-Medium.ttf");font-weight:500}
+@font-face{font-family:"Dastkhat Bar";src:url("fonts/DastkhatBar-Bold.ttf");font-weight:700}
+@font-face{font-family:"Dastkhat Bar";src:url("fonts/DastkhatBar-Black.ttf");font-weight:900}
+h1,h2,h3{font-family:"Dastkhat Bar","Vazirmatn",Tahoma,sans-serif}
+```
+
+Online pages: Dastkhat is not on Google Fonts. Copy the files (or the
+upstream `Webfonts/` folder with `dastkhat.css`) next to the page.
 
 ## Typography rules for Persian
 
@@ -94,7 +127,7 @@ from fontTools.ttLib import TTFont
 cmap = TTFont("assets/fonts/Vazirmatn-Regular.ttf").getBestCmap()
 ok = all(ord(c) in cmap for c in "•·۱۲۳؟،؛«»٪٬")
 ```
-Known result for the bundled fonts: • · and all Persian punctuation/digits are
+Known result for the bundled fonts (Dastkhat Bar checked too): • · and all Persian punctuation/digits are
 present; ▪ ■ ✓ ● ◆ are NOT (they silently fall back to DejaVu in PDFs). Check
 before using anything fancier than • — `verify_pdf.py` will catch the fallback
 after the fact, but checking first is cheaper.

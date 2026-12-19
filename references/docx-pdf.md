@@ -124,8 +124,8 @@ cmap = TTFont("Vazirmatn-Regular.ttf").getBestCmap()
 print(0x2299 in cmap)  # ⊙ supported?
 ```
 
-Verified safe in the bundled Vazirmatn and Lalezar: `•` (U+2022), `·` (U+00B7).
-NOT in Vazirmatn/Lalezar (falls back to DejaVu): ▪ ■ ⊙ ◆ ✓ ✕ ● ○ and emoji.
+Verified safe in the bundled Dastkhat Bar, Vazirmatn and Lalezar: `•` (U+2022), `·` (U+00B7).
+NOT in Dastkhat Bar/Vazirmatn/Lalezar (falls back to DejaVu): ▪ ■ ⊙ ◆ ✓ ✕ ● ○ and emoji.
 Other Persian fonts have different coverage — run the check above before using
 any symbol; a fallback shows up later as a DejaVu row in `pdffonts`.
 

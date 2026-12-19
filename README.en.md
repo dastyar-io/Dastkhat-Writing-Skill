@@ -8,7 +8,7 @@
 
 **Correct, human-sounding Persian for any AI.**
 
-[![Version](https://img.shields.io/badge/version-2.1.0-1F8A5B)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-1F8A5B)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-cc785c)](SKILL.md)
 [![Works with any agent](https://img.shields.io/badge/agents-any-lightgrey)](AGENTS.md)
@@ -51,6 +51,7 @@ first. Full rules: [references/styles.md](references/styles.md).
 - **Documentation**: plain, neutral docs, UI strings and error messages; numbers, units and dates.
 - **RTL documents**: Word, PDF, PowerPoint, HTML, Excel and images, with verification scripts.
 - **Content**: SEO and copywriting, Telegram and Instagram, academic writing.
+- **Fonts**: [Dastkhat Bar](https://github.com/dastyar-io/dastkhat-font) is the default for titles, headings and visuals; Vazirmatn for body text. Both bundled.
 - **CLI tools**: cleanup and spell-check with a 453K-word dictionary, stdlib Python only.
 
 ## Install
@@ -94,4 +95,4 @@ History: [CHANGELOG.md](CHANGELOG.md).
 - Based on [persian-writing](https://github.com/ali2000hos/persian-writing) by ali2000hos and contributors, supported by [ParsPack](https://parspack.com/).
 - Cleanup toolkit merges [paknevis](https://github.com/afshin-ir/paknevis) and [davat](https://github.com/mh-salari/davat); dictionary from [Persian-Words-Database](https://github.com/shahind/Persian-Words-Database).
 - Spelling and docs sources: the Persian Academy's دستور خط فارسی, the Microsoft Persian style guide, [CLDR](https://cldr.unicode.org/translation/language-specific/persian), [Persian-HIG](https://github.com/shervinafshar/Persian-HIG), [W3C alreq](https://www.w3.org/TR/alreq/).
-- Code and text: [MIT](LICENSE). Bundled fonts (Vazirmatn, Lalezar): SIL OFL 1.1.
+- Code and text: [MIT](LICENSE). Bundled fonts (Dastkhat Bar, Vazirmatn, Lalezar): SIL OFL 1.1.

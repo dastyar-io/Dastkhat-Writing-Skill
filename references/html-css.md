@@ -39,7 +39,7 @@ body {
 h1, h2, h3 { line-height: 1.5; font-weight: 700; }  /* real weights, no faux bold */
 ```
 
-Display headings: `font-family: "Lalezar"` — one display face per page, max.
+Display headings: `font-family: "Dastkhat Bar"` (default; `@font-face` in fonts.md) or `"Lalezar"`. One display face per page, max.
 
 ### Mixed-direction content (the hard part)
 

@@ -36,7 +36,7 @@ draw.text(
   Persian clips in tight leading.
 - Mixed Persian/Latin in one line: raqm handles bidi correctly — do NOT
   reverse strings manually.
-- Never letter-space; use Lalezar for display headlines, Vazirmatn otherwise
+- Never letter-space; use Dastkhat Bar (`assets/fonts/DastkhatBar-Black.ttf`) for display headlines, Vazirmatn otherwise
   (fonts.md pairings apply to posters too).
 - Persian digits ۰-۹ in all visible numbers.
 

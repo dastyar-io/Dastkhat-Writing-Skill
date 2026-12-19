@@ -2,6 +2,11 @@
 
 Versions up to 1.4.0 are from the upstream project [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing).
 
+- **2.2.0** — Dastkhat Bar is the default font for titles, headings and
+  visuals (covers, posters, slides, social images); Vazirmatn stays the body
+  font. Four weights bundled in `assets/fonts/` with their OFL license;
+  family names per format, CSS `@font-face` and glyph coverage in
+  `references/fonts.md`.
 - **2.1.0** — Three named styles in `references/styles.md`: **خودمونی**
   (default: «رو»، میشه/می‌خوام، relaxed tone), **معمولی** (newspaper/blog
   standard) and **رسمی** (letters, official texts). `fa_lint.py --style`
