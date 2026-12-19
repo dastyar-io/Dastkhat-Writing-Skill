@@ -85,13 +85,13 @@ Full guide in `references/writing-style.md`. The core moves:
 
 1. **Pick the style first: خودمونی (default), معمولی, or رسمی.** Full rules
    and examples: `references/styles.md`.
-   - **خودمونی — the default** when the user names no style: relaxed written
+   - **خودمونی (the default)** when the user names no style: relaxed written
      colloquial, «رو» not «را», spoken verbs (میشه، می‌خوام، می‌تونی، می‌دونم),
      «ـه» for «است» (خوبه), particles like دیگه/خب allowed, warm and short.
-   - **معمولی** — newspaper/blog standard: «را»، «است»، «می‌شود», plain words,
+   - **معمولی**: newspaper/blog standard: «را»، «است»، «می‌شود», plain words,
      no slang, no اداری inflation. Docs/README/UI also follow
      `references/neutral-documentation.md`.
-   - **رسمی** — letters and official texts: full forms, courtesy formulas
+   - **رسمی**: letters and official texts: full forms, courtesy formulas
      only where letters need them (writing-style.md نامه اداری), still no
      «می‌باشد»/«لازم به ذکر است» padding. Academic papers add `references/academic.md`.
    - A style the user named earlier in the conversation stays in force.
@@ -192,13 +192,13 @@ applies the خانهٔ ezafe style; drop `fix_ezafe` from `--steps` to keep خا
 
 Bundled in `assets/fonts/` (SIL OFL — free for commercial use):
 
-- **Dastkhat Bar** — the default for anything visual: titles, headings,
+- **Dastkhat Bar**: the default for anything visual: titles, headings,
   covers, posters, slides, social images, logos. Its geometric dots merge
   into bars (two dots → one bar). 4 weights bundled (Regular, Medium, Bold,
   Black). Use it for display text; long body paragraphs stay in Vazirmatn.
-- **Vazirmatn** — the default body font: paragraphs, tables, UI text,
+- **Vazirmatn**: the default body font: paragraphs, tables, UI text,
   long documents. 9 weights.
-- **Lalezar** — alternative loud display font for posters. One weight; never body.
+- **Lalezar**: alternative loud display font for posters. One weight; never body.
 
 So when you make a visual or a document and the user names no font: headings
 and display text in **Dastkhat Bar**, body in **Vazirmatn**. A user's font,

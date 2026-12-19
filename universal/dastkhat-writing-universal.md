@@ -1,4 +1,4 @@
-# Dastkhat (قدرت نوشتن فارسی) — universal single-file edition
+# Dastkhat (قدرت نوشتن فارسی): universal single-file edition
 # فارسی درست و آدم‌وار، برای هر هوش مصنوعی
 
 This is the complete Dastkhat writing skill compiled into one file, for AI
@@ -95,13 +95,13 @@ Full guide in the «Writing style: registers & de-AI-ing» part below. The core 
 
 1. **Pick the style first: خودمونی (default), معمولی, or رسمی.** Full rules
    and examples: the «Styles: خودمونی (default), معمولی, رسمی» part below.
-   - **خودمونی — the default** when the user names no style: relaxed written
+   - **خودمونی (the default)** when the user names no style: relaxed written
      colloquial, «رو» not «را», spoken verbs (میشه، می‌خوام، می‌تونی، می‌دونم),
      «ـه» for «است» (خوبه), particles like دیگه/خب allowed, warm and short.
-   - **معمولی** — newspaper/blog standard: «را»، «است»، «می‌شود», plain words,
+   - **معمولی**: newspaper/blog standard: «را»، «است»، «می‌شود», plain words,
      no slang, no اداری inflation. Docs/README/UI also follow
      the «Plain documentation, UI strings, error messages» part below.
-   - **رسمی** — letters and official texts: full forms, courtesy formulas
+   - **رسمی**: letters and official texts: full forms, courtesy formulas
      only where letters need them (writing-style.md نامه اداری), still no
      «می‌باشد»/«لازم به ذکر است» padding. Academic papers add the «Academic writing (نگارش علمی)» part below.
    - A style the user named earlier in the conversation stays in force.
@@ -202,13 +202,13 @@ applies the خانهٔ ezafe style; drop `fix_ezafe` from `--steps` to keep خا
 
 Bundled in `assets/fonts/` (SIL OFL — free for commercial use):
 
-- **Dastkhat Bar** — the default for anything visual: titles, headings,
+- **Dastkhat Bar**: the default for anything visual: titles, headings,
   covers, posters, slides, social images, logos. Its geometric dots merge
   into bars (two dots → one bar). 4 weights bundled (Regular, Medium, Bold,
   Black). Use it for display text; long body paragraphs stay in Vazirmatn.
-- **Vazirmatn** — the default body font: paragraphs, tables, UI text,
+- **Vazirmatn**: the default body font: paragraphs, tables, UI text,
   long documents. 9 weights.
-- **Lalezar** — alternative loud display font for posters. One weight; never body.
+- **Lalezar**: alternative loud display font for posters. One weight; never body.
 
 So when you make a visual or a document and the user names no font: headings
 and display text in **Dastkhat Bar**, body in **Vazirmatn**. A user's font,
@@ -436,7 +436,7 @@ the «Academic writing (نگارش علمی)» part. Pick the style BEFORE writi
 
 ### The detection procedure (apply in this order)
 
-1. **Explicit instruction wins.** «رسمی بنویس»، «معمولی»، «خودمونی باشه» —
+1. **Explicit instruction wins.** «رسمی بنویس»، «معمولی»، «خودمونی باشه»:
    obey it, whatever the document type.
 2. **An earlier choice stays.** A style the user named earlier in the
    conversation holds until they change it.
@@ -1193,7 +1193,7 @@ Use an Academy equivalent when readers actually use it; otherwise the loanword.
 
 <!-- fa-lint-ignore-start -->
 
-| Settled — use the Academy word | Not settled — loanword is normal |
+| Settled: use the Academy word | Not settled: the loanword is normal |
 |---|---|
 | رایانه، پیامک، یارانه، بالگرد، رایانه‌ای، برنامه، رمز عبور، پایانه، تارنما (formal only) | ایمیل (رایانامه rare)، اینترنت، سایت/وب‌سایت (وبگاه formal)، کامپیوتر (common in speech/tech), اپلیکیشن/اپ (برنامه also fine) |
 
@@ -1579,7 +1579,7 @@ Don't number headings unless the doc is a spec or a legal text.
 
 - Number + noun is **always singular**: «۵ فایل»، «{0} دقیقه»، never «۵ فایل‌ها».
   This is the most common localization bug. (Microsoft §4.1.1)
-- Units: inside prose write them out — «۶۴ مگابایت»، «۳ کیلومتر». In tables or
+- Units: inside prose write them out: «۶۴ مگابایت»، «۳ کیلومتر». In tables or
   standalone values Latin symbols are acceptable (64 MB). Units stay singular.
 - Space between number and unit.
 - Decimal separator «٫» (U+066B), thousands «٬» (U+066C) in Persian digits.
@@ -1592,7 +1592,7 @@ Don't number headings unless the doc is a spec or a legal text.
 ## 7. Terminology and English terms
 
 1. Prefer the Academy equivalent when it is in real use: رایانه، پیامک،
-   رایانامه is *not* in common use (use ایمیل), بارگیری/دانلود both OK — pick
+   رایانامه is *not* in common use (use ایمیل), بارگیری/دانلود both OK; pick
    one per document and list it in a glossary at the end of long docs.
 2. A term with no settled Persian form: keep the English in Latin script,
    lead with a Persian noun (orthography.md §9): «ابزار Docker».

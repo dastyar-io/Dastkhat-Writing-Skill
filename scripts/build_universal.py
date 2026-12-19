@@ -31,7 +31,7 @@ PARTS = [
 ]
 
 HEADER = """\
-# Dastkhat (قدرت نوشتن فارسی) — universal single-file edition
+# Dastkhat (قدرت نوشتن فارسی): universal single-file edition
 # فارسی درست و آدم‌وار، برای هر هوش مصنوعی
 
 This is the complete Dastkhat writing skill compiled into one file, for AI

@@ -103,7 +103,7 @@ Don't number headings unless the doc is a spec or a legal text.
 
 - Number + noun is **always singular**: «۵ فایل»، «{0} دقیقه»، never «۵ فایل‌ها».
   This is the most common localization bug. (Microsoft §4.1.1)
-- Units: inside prose write them out — «۶۴ مگابایت»، «۳ کیلومتر». In tables or
+- Units: inside prose write them out: «۶۴ مگابایت»، «۳ کیلومتر». In tables or
   standalone values Latin symbols are acceptable (64 MB). Units stay singular.
 - Space between number and unit.
 - Decimal separator «٫» (U+066B), thousands «٬» (U+066C) in Persian digits.
@@ -116,7 +116,7 @@ Don't number headings unless the doc is a spec or a legal text.
 ## 7. Terminology and English terms
 
 1. Prefer the Academy equivalent when it is in real use: رایانه، پیامک،
-   رایانامه is *not* in common use (use ایمیل), بارگیری/دانلود both OK — pick
+   رایانامه is *not* in common use (use ایمیل), بارگیری/دانلود both OK; pick
    one per document and list it in a glossary at the end of long docs.
 2. A term with no settled Persian form: keep the English in Latin script,
    lead with a Persian noun (orthography.md §9): «ابزار Docker».

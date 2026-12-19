@@ -22,7 +22,7 @@ and semi-formal; **رسمی** = Formal-اداری. The academic register is رس
 
 ### The detection procedure (apply in this order)
 
-1. **Explicit instruction wins.** «رسمی بنویس»، «معمولی»، «خودمونی باشه» —
+1. **Explicit instruction wins.** «رسمی بنویس»، «معمولی»، «خودمونی باشه»:
    obey it, whatever the document type.
 2. **An earlier choice stays.** A style the user named earlier in the
    conversation holds until they change it.

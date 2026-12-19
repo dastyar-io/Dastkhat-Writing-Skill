@@ -2,31 +2,31 @@
 
 Versions up to 1.4.0 are from the upstream project [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing).
 
-- **2.2.2** — Single-file edition renamed to
+- **2.2.2**: Single-file edition renamed to
   `universal/dastkhat-writing-universal.md`; all links updated.
-- **2.2.1** — The single-file edition (`universal/`) now includes the
+- **2.2.1**: The single-file edition (`universal/`) now includes the
   styles, Academy spelling and plain-documentation guides, and its header
   states the خودمونی default. The register procedure in `writing-style.md`
   now maps to the three styles and ends in خودمونی instead of
   formal-but-human, so the skill no longer contradicts itself.
-- **2.2.0** — Dastkhat Bar is the default font for titles, headings and
+- **2.2.0**: Dastkhat Bar is the default font for titles, headings and
   visuals (covers, posters, slides, social images); Vazirmatn stays the body
   font. Four weights bundled in `assets/fonts/` with their OFL license;
   family names per format, CSS `@font-face` and glyph coverage in
   `references/fonts.md`.
-- **2.1.0** — Three named styles in `references/styles.md`: **خودمونی**
+- **2.1.0**: Three named styles in `references/styles.md`: **خودمونی**
   (default: «رو»، میشه/می‌خوام، relaxed tone), **معمولی** (newspaper/blog
   standard) and **رسمی** (letters, official texts). `fa_lint.py --style`
   checks the chosen style (را/رو consistency, attached می only flagged outside
   خودمونی).
-- **2.0.0** — Dastkhat fork. New `references/imla-academy.md` (Persian
+- **2.0.0**: Dastkhat fork. New `references/imla-academy.md` (Persian
   Academy دستور خط: joined/separate writing, hamza, tanvin, homophone traps,
   Academy word choices, conflict order) and `references/neutral-documentation.md`
   (plain-formal docs, UI strings and error messages, number+noun singular,
   units/dates per CLDR, terminology, inclusive language), distilled from the
   Microsoft fa-IR style guide, CLDR, Persian-HIG and W3C alreq. Routing and
   register rules in SKILL.md updated.
-- **1.4.0** — source-faithful academic paraphrase. Rewriting a paper into a
+- **1.4.0**: source-faithful academic paraphrase. Rewriting a paper into a
   thesis chapter now follows one rule: change wording and structure only. No
   inference or bridging link is added, nothing is dropped, and every qualifier
   keeps its strength: a mapping table for approximately, mainly, may, suggest,
@@ -39,7 +39,7 @@ Versions up to 1.4.0 are from the upstream project [ali2000hos/persian-writing](
   honoured, but never at the cost of a hedge the source has, and a negative
   finding is never rewritten as a positive one. The linter no longer reads
   section references (§5.5) as Latin digits.
-- **1.3.9** — Persian text that mixes in English words no longer renders
+- **1.3.9**: Persian text that mixes in English words no longer renders
   backwards. Chat apps, GitHub, Telegram and most editors set a paragraph's
   direction from its first letter, so a Persian line opening with a Latin word
   («React یک کتابخانه است.») displayed left-to-right: wrong alignment, the
@@ -52,7 +52,7 @@ Versions up to 1.4.0 are from the upstream project [ali2000hos/persian-writing](
   and is never applied by default. Reported by
   [@aliamini587](https://github.com/aliamini587) in
   [#4](https://github.com/ali2000hos/persian-writing/issues/4).
-- **1.3.8** — `--edit` stopped corrupting the non-prose inside Persian
+- **1.3.8**: `--edit` stopped corrupting the non-prose inside Persian
   documents. URLs (`?lang=fa` became `؟lang=fa`), email addresses, IBANs,
   international phone numbers, software versions, DOIs and English citations
   are now protected before the typographic pass, so their digits and
@@ -69,7 +69,7 @@ Versions up to 1.4.0 are from the upstream project [ali2000hos/persian-writing](
   First test suite added under `tests/`. Contributed by
   [@nimagh-18](https://github.com/nimagh-18) in
   [#3](https://github.com/ali2000hos/persian-writing/pull/3).
-- **1.3.7** — the linter stopped crying wolf. Unicode codepoint notation
+- **1.3.7**: the linter stopped crying wolf. Unicode codepoint notation
   (`U+06CC`) was reported as Latin digits and rewritten by `convert_digits`
   into `U+۰۶CC`, which damaged the typography documents this toolkit exists
   for. Persian rules are now scoped to Persian prose: an em dash or Latin
@@ -86,39 +86,39 @@ Versions up to 1.4.0 are from the upstream project [ali2000hos/persian-writing](
   fixed by [@bbmo9892-cpu](https://github.com/bbmo9892-cpu) in
   [#2](https://github.com/ali2000hos/persian-writing/pull/2). New
   `CONTRIBUTING.md` documents the design contract.
-- **1.3.6** — `--edit` no longer damages structured files. Code fences, inline
+- **1.3.6**: `--edit` no longer damages structured files. Code fences, inline
   code and table rows are now lifted out before the typographic pass and
   restored unchanged, and leading indentation is preserved. Previously the
   Persian rules ran over everything: straight quotes inside a code block became
   «guillemets» (breaking the code), ASCII digits became Persian, and collapsing
   runs of spaces flattened both indentation and table alignment. Verified across
   four real reference files and nine edge cases; the pass is idempotent.
-- **1.3.5** — fixed a silent structure-destroying bug: `persian_cleanup.py --edit`
+- **1.3.5**: fixed a silent structure-destroying bug: `persian_cleanup.py --edit`
   used `\s` in its punctuation-spacing rules, and since `\s` matches newlines, a
   sentence-ending period followed by a blank line collapsed into one line. Running
   it on a Markdown file merged paragraphs and folded lists into prose. Both rules
   now use `[ \t]`, a trailing newline is preserved, and the behaviour is verified
   against a real reference file (line count, blank lines, headings and table rows
   all unchanged). Repo banner added.
-- **1.3.0** — the mechanism behind AI-sounding prose (predictability and uniformity),
+- **1.3.0**: the mechanism behind AI-sounding prose (predictability and uniformity),
   measured on the bundled samples, plus `fa_lint.py --rhythm` for sentence-rhythm
   hints; evidence on AI-detector unreliability and its heavy bias against
   second-language writers, with an explicit boundary: this skill improves writing
   and never helps disguise authorship.
-- **1.2.0** — content craft from professional editorial practice: point-of-view
+- **1.2.0**: content craft from professional editorial practice: point-of-view
   discipline (impersonal / second person / «ما»), separation of teaching from
   selling, the واقعیت-نظر-پیش‌بینی-ادعا distinction and source-fidelity rules,
   six body patterns for educational content, and a Telegram/Instagram module
   (formats, hooks, carousels, reels, stories, captions, repurposing, and the
   bidi reason the first word after an emoji must be Persian).
-- **1.1.0** — هکسره detection (ezafe kasre vs the colloquial «ـه» clitic) with a
+- **1.1.0**: هکسره detection (ezafe kasre vs the colloquial «ـه» clitic) with a
   dictionary-backed linter in both directions; OOXML package-integrity validation
   (Content_Types ordering, dangling relationships, malformed XML, control chars)
   and `--sanitize` to strip the Word-for-Mac template artifacts python-docx
-  inherits — the classic "file is corrupt" fingerprint. Repairs are validated
+  inherits (the classic "file is corrupt" fingerprint). Repairs are validated
   before replacing the original.
-- **1.0.2** — verified RTL fixes: section-level `<w:bidi/>` position (silent column reversal), built-in list numbering producing Latin digits, Word template heading colors, font fallback. New `scripts/verify_docx.py` with `--fix`.
-- **1.0.0** — initial release: 4 registers + detection procedure, 18 AI-tell
+- **1.0.2**: verified RTL fixes: section-level `<w:bidi/>` position (silent column reversal), built-in list numbering producing Latin digits, Word template heading colors, font fallback. New `scripts/verify_docx.py` with `--fix`.
+- **1.0.0**: initial release: 4 registers + detection procedure, 18 AI-tell
   patterns, paknevis+davat cleanup with frequency-ranked spell-check, RTL
   recipes for docx/pptx/html/xlsx/images, PDF verification, academic + SEO +
   copywriting modules, Vazirmatn/Lalezar bundled. Benchmarked at 100% vs 79%

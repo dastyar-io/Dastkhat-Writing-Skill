@@ -64,7 +64,7 @@ def main():
                 print(f'SET    {rel} → {args.set}')
             else:
                 print(f'WARN   {rel}: no version pattern found')
-        print('\nCHANGELOG.md is not auto-edited — add the entry by hand.\n')
+        print('\nCHANGELOG.md is not auto-edited; add the entry by hand.\n')
 
     found = read_all()
     versions = {v for v in found.values() if v}

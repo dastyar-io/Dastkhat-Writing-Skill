@@ -121,7 +121,7 @@ Use an Academy equivalent when readers actually use it; otherwise the loanword.
 
 <!-- fa-lint-ignore-start -->
 
-| Settled — use the Academy word | Not settled — loanword is normal |
+| Settled: use the Academy word | Not settled: the loanword is normal |
 |---|---|
 | رایانه، پیامک، یارانه، بالگرد، رایانه‌ای، برنامه، رمز عبور، پایانه، تارنما (formal only) | ایمیل (رایانامه rare)، اینترنت، سایت/وب‌سایت (وبگاه formal)، کامپیوتر (common in speech/tech), اپلیکیشن/اپ (برنامه also fine) |
 
