@@ -85,7 +85,8 @@ upstream `Webfonts/` folder with `dastkhat.css`) next to the page.
   join; tracking tears the joins apart. Not even for headings. Use size/weight/
   color for emphasis instead.
 - **Never fake bold/italic.** Use real weights. Italic barely exists in Persian
-  type; for emphasis use bold, color, or «گیومه».
+  type; for emphasis inside a sentence use «گیومه» (orthography.md §4.1); bold
+  is for headings.
 - **Kashida (کشیده):** justification by stretching connections. Word processors
   do it automatically with justify; don't insert manual ـ characters.
 - **Justified text** is traditional for print Persian body; START-aligned

@@ -15,7 +15,7 @@ description: >
   like فارسی, Farsi, Persian, Iran, RTL, راست‌چین, نیم‌فاصله, ویرایش, مقاله,
   پایان‌نامه, سئو, کپشن, Vazirmatn — even if the user never mentions this skill.
 metadata:
-  version: 2.2.2
+  version: 2.3.0
 license: MIT (bundled fonts under SIL OFL)
 compatibility: >
   Any agent that reads Markdown skills (Claude, Claude Code, Cursor, Codex,
@@ -143,6 +143,13 @@ Full rules in `references/orthography.md`. These apply to every deliverable:
 3. **Persian digits** ۰۱۲۳۴۵۶۷۸۹ inside Persian text. Latin digits stay in URLs,
    emails, codes, version numbers. Never Arabic-Indic ٤٥٦ forms.
 4. **Persian punctuation:** ، ؛ ؟ and «گیومه» for quotes. No space before, one after.
+4a. **Important things go inside «گیومه».** In Persian text, put the key
+   term, name, title, button or menu label, quoted phrase, or the one word
+   the sentence hinges on inside «»: «چیز مهم» داخل گیومه می‌ماند. This is
+   the Persian way to mark importance; use it instead of bold or italic inside
+   sentences. Mark a thing once, at its first or most important mention, and
+   at most one or two per sentence. Never edit or remove existing «» when
+   rewriting someone's text. Full rules: orthography.md §4.1.
 4b. **هکسره** — never write the ezafe kasre as «ـه»: «کتابِ من»، not «کتابه من».
    The «ـه» ending is only the colloquial «است» («این کتابه» = این کتاب است).
    Test by substituting «است»; if the sentence breaks, you need a kasre.

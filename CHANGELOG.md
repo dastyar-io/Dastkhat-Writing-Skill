@@ -2,6 +2,11 @@
 
 Versions up to 1.4.0 are from the upstream project [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing).
 
+- **2.3.0**: Anything important goes inside «گیومه»: key terms, names of
+  buttons and menus, titles, quoted words, and the one point a sentence
+  hinges on. It replaces bold and italic inside Persian sentences, applies
+  to all three styles, and existing «» are never removed when editing.
+  Rules in `references/orthography.md` §4.1.
 - **2.2.2**: Single-file edition renamed to
   `universal/dastkhat-writing-universal.md`; all links updated.
 - **2.2.1**: The single-file edition (`universal/`) now includes the

@@ -153,6 +153,13 @@ Full rules in the «Orthography (نگارش و رسم‌الخط)» part below. 
 3. **Persian digits** ۰۱۲۳۴۵۶۷۸۹ inside Persian text. Latin digits stay in URLs,
    emails, codes, version numbers. Never Arabic-Indic ٤٥٦ forms.
 4. **Persian punctuation:** ، ؛ ؟ and «گیومه» for quotes. No space before, one after.
+4a. **Important things go inside «گیومه».** In Persian text, put the key
+   term, name, title, button or menu label, quoted phrase, or the one word
+   the sentence hinges on inside «»: «چیز مهم» داخل گیومه می‌ماند. This is
+   the Persian way to mark importance; use it instead of bold or italic inside
+   sentences. Mark a thing once, at its first or most important mention, and
+   at most one or two per sentence. Never edit or remove existing «» when
+   rewriting someone's text. Full rules: orthography.md §4.1.
 4b. **هکسره** — never write the ezafe kasre as «ـه»: «کتابِ من»، not «کتابه من».
    The «ـه» ending is only the colloquial «است» («این کتابه» = این کتاب است).
    Test by substituting «است»; if the sentence breaks, you need a kasre.
@@ -315,7 +322,8 @@ Hold one style for the whole text. Mixing «را» and «رو», or «می‌ش�
 «میشه», inside one text is the most visible mistake.
 
 Orthography rules (ZWNJ, ی/ک, Persian digits, «گیومه»، هکسره) apply to all
-three styles. Colloquial spelling is still spelling: «می‌خوام» needs its ZWNJ.
+three styles. In every style, anything important goes inside «گیومه»
+(orthography.md §4.1). Colloquial spelling is still spelling: «می‌خوام» needs its ZWNJ.
 
 ## At a glance
 
@@ -641,7 +649,8 @@ morphology). Use گاهی، دوم اینکه، به‌ناچار. (Real Arabic 
 ### T16. Bold-header bullet lists
 The «**سرعت بالا:** توضیح» list format is ChatGPT furniture. In prose
 deliverables, write paragraphs. Bullets only when the content is truly a list —
-and then plain bullets, no bold-colon headers.
+and then plain bullets, no bold-colon headers. To mark what matters inside
+a sentence, put it in «گیومه» (orthography.md §4.1), not in bold.
 
 ### T17. Sycophantic chat residue
 سؤال بسیار خوبی است!، البته!، خوشحال می‌شوم کمک کنم، امیدوارم مفید بوده باشد —
@@ -899,6 +908,43 @@ Rules:
 - Em/en dashes: not used in Persian prose. Use «،» «؛» ( ) or restructure.
 - Latin fragments inside Persian (brand names, code) keep Latin punctuation
   *inside the fragment*: «افزونه WooCommerce، نسخه‌ی ۹».
+
+### 4.1 «گیومه» for important things
+
+«گیومه» is not only for quotations. In Persian, anything important goes
+inside it. It replaces the bold and italic that English uses inside a
+sentence:
+
+- **Key terms and concepts**, at first or defining mention:
+  این روش را «یادگیری فعال» می‌نامند.
+- **Names of things the reader must find or type**: buttons, menus, tabs,
+  fields, file and section names: روی «ذخیره» بزنید. بخش «تنظیمات» را باز کنید.
+- **Titles** of books, articles, films, projects, products in prose:
+  کتاب «بوف کور»، پروژهٔ «دستخط».
+- **Quoted words and phrases**, and words used as words:
+  واژهٔ «می‌باشد» را به کار نبرید.
+- **The one point a sentence hinges on**, when it must not be missed:
+  پرداخت فقط تا «جمعه» ممکن است.
+
+Rules:
+
+1. The «» stays. When editing or rewriting a text, keep every «» the author
+   put there, and keep the words inside exactly as they are.
+2. Mark sparingly: once per thing (first or most important mention), at most
+   one or two per sentence. Marking everything marks nothing.
+3. No bold or italic for emphasis inside Persian sentences. Bold stays for
+   headings and table headers; never use italic in Persian.
+4. Punctuation goes outside «» unless it belongs to the quoted text:
+   روی «ذخیره» بزنید.
+5. No space inside the marks: «درست»، not « غلط ».
+6. Code, commands, file paths and URLs use `code`, not «».
+7. Nested quotes: use “ ” inside «»: «او گفت “نه” و رفت.»
+
+This rule applies to all three styles (خودمونی، معمولی، رسمی).
+
+Tools: `persian_cleanup.py --edit` keeps every «» and the words inside, and
+turns straight "..." into «...». `--preset persian` is for NLP datasets and
+strips all punctuation, «» included: never run it on text meant for readers.
 
 ## 5. Ezafe (کسره‌ی اضافه)
 
@@ -1564,6 +1610,8 @@ Don't number headings unless the doc is a spec or a legal text.
 
 ## 5. UI strings and error messages
 
+- In docs, names of buttons, menus, fields and sections go inside «»:
+  روی «ذخیره» بزنید. بخش «تنظیمات» را باز کنید. Code and paths use `code`.
 - Buttons: one or two words, infinitive-less noun/verb stem: ذخیره، حذف، ادامه،
   بازگشت، تأیید. Same term for the same action everywhere.
 - Error = what happened + what to do, short, no blame, no technical dump:
@@ -2554,7 +2602,8 @@ upstream `Webfonts/` folder with `dastkhat.css`) next to the page.
   join; tracking tears the joins apart. Not even for headings. Use size/weight/
   color for emphasis instead.
 - **Never fake bold/italic.** Use real weights. Italic barely exists in Persian
-  type; for emphasis use bold, color, or «گیومه».
+  type; for emphasis inside a sentence use «گیومه» (orthography.md §4.1); bold
+  is for headings.
 - **Kashida (کشیده):** justification by stretching connections. Word processors
   do it automatically with justify; don't insert manual ـ characters.
 - **Justified text** is traditional for print Persian body; START-aligned

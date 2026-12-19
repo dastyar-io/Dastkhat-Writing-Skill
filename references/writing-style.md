@@ -227,7 +227,8 @@ morphology). Use گاهی، دوم اینکه، به‌ناچار. (Real Arabic 
 ### T16. Bold-header bullet lists
 The «**سرعت بالا:** توضیح» list format is ChatGPT furniture. In prose
 deliverables, write paragraphs. Bullets only when the content is truly a list —
-and then plain bullets, no bold-colon headers.
+and then plain bullets, no bold-colon headers. To mark what matters inside
+a sentence, put it in «گیومه» (orthography.md §4.1), not in bold.
 
 ### T17. Sycophantic chat residue
 سؤال بسیار خوبی است!، البته!، خوشحال می‌شوم کمک کنم، امیدوارم مفید بوده باشد —

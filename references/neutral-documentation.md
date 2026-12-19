@@ -88,6 +88,8 @@ Don't number headings unless the doc is a spec or a legal text.
 
 ## 5. UI strings and error messages
 
+- In docs, names of buttons, menus, fields and sections go inside «»:
+  روی «ذخیره» بزنید. بخش «تنظیمات» را باز کنید. Code and paths use `code`.
 - Buttons: one or two words, infinitive-less noun/verb stem: ذخیره، حذف، ادامه،
   بازگشت، تأیید. Same term for the same action everywhere.
 - Error = what happened + what to do, short, no blame, no technical dump:

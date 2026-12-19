@@ -8,7 +8,7 @@
 
 **فارسی درست و آدم‌وار، برای هر هوش مصنوعی.**
 
-[![Version](https://img.shields.io/badge/version-2.2.2-1F8A5B)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.3.0-1F8A5B)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-cc785c)](SKILL.md)
 [![Works with any agent](https://img.shields.io/badge/agents-any-lightgrey)](AGENTS.md)

@@ -18,7 +18,8 @@ Hold one style for the whole text. Mixing «را» and «رو», or «می‌ش�
 «میشه», inside one text is the most visible mistake.
 
 Orthography rules (ZWNJ, ی/ک, Persian digits, «گیومه»، هکسره) apply to all
-three styles. Colloquial spelling is still spelling: «می‌خوام» needs its ZWNJ.
+three styles. In every style, anything important goes inside «گیومه»
+(orthography.md §4.1). Colloquial spelling is still spelling: «می‌خوام» needs its ZWNJ.
 
 ## At a glance
 
