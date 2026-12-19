@@ -1,224 +1,142 @@
-<p align="center">
-  <img src="docs/banner.png" alt="Dastkhat — فارسی، به زبان خودمان" width="100%">
-</p>
+<div dir="rtl">
 
-# Dastkhat Writing Skill (دستخط)
+<div align="center">
 
-> Fork of [ali2000hos/persian-writing](https://github.com/ali2000hos/persian-writing) (MIT), extended with the Persian Academy املا rules and a neutral documentation mode. All credit for the original toolkit goes to its authors.
+<img src="docs/cover.png" alt="دستخط، مهارت نگارش فارسی برای هوش مصنوعی" width="100%">
 
-**نگارش فارسی حرفه‌ای برای هوش مصنوعی — Professional Persian (Farsi) writing & RTL documents for any AI**
+# دستخط (Dastkhat Writing Skill)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Claude Skill](https://img.shields.io/badge/Claude-Skill-cc785c)](https://claude.ai)
-[![Works with any agent](https://img.shields.io/badge/agents-any-blue)](AGENTS.md)
-[![Fonts: Vazirmatn + Lalezar](https://img.shields.io/badge/fonts-Vazirmatn%20%2B%20Lalezar-8A2BE2)](references/fonts.md)
+**فارسی درست و آدم‌وار، برای هر هوش مصنوعی.**
 
-AI output in Persian has two chronic failures: prose that screams «متن هوش
-مصنوعی» (می‌باشد، لازم به ذکر است، rule-of-three triads, em dashes) and
-documents that betray the text (left-aligned "RTL", broken نیم‌فاصله, Arabic
-ي/ك, orphan headings, DejaVu fallback glyphs). This skill fixes both, in one
-package, for any AI that can read Markdown.
+[![Version](https://img.shields.io/badge/version-2.1.0-blue)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Claude Skill](https://img.shields.io/badge/Claude-Skill-cc785c)](SKILL.md)
+[![Works with any agent](https://img.shields.io/badge/agents-any-lightgrey)](AGENTS.md)
 
-![Sample output: fully RTL Persian proposal, Vazirmatn, verified](docs/preview.png)
+**فارسی** · [English](README.en.md)
 
-## What it does
+</div>
 
-| Layer | Coverage |
+---
+
+<!-- fa-lint-ignore-next-line -->
+متن فارسی هوش مصنوعی را از دور می‌شود شناخت: «لازم به ذکر است»، «می‌باشد»، «از اهمیت ویژه‌ای برخوردار است»، نیم‌فاصله‌های جاافتاده، «ي» و «ك» عربی و فایل Word که چپ‌چین باز می‌شود. دستخط یک مهارت (Skill) است که این مشکل‌ها را در خود مدل حل می‌کند: لحن را درست انتخاب می‌کند، املا را طبق دستور خط فرهنگستان می‌نویسد و سند راست‌چین درست تحویل می‌دهد.
+
+دستخط را [دستیار](https://dastyar.io) منتشر کرده و بر پایهٔ پروژهٔ متن‌باز [persian-writing](https://github.com/ali2000hos/persian-writing) ساخته شده است.
+
+<img src="docs/before-after.png" alt="قبل و بعد از دستخط" width="100%">
+
+## فهرست
+
+- [سه سبک نوشتن](#سه-سبک-نوشتن)
+- [چه کارهایی می‌کند](#چه-کارهایی-میکند)
+- [نصب](#نصب)
+- [استفاده بدون هوش مصنوعی](#استفاده-بدون-هوش-مصنوعی)
+- [ساختار پروژه](#ساختار-پروژه)
+- [مشارکت](#مشارکت)
+- [سازندگان و مجوز](#سازندگان-و-مجوز)
+
+## سه سبک نوشتن
+
+اگر سبکی نگویید، دستخط **خودمونی** می‌نویسد. کافی است در درخواست بگویید «معمولی بنویس» یا «رسمی بنویس».
+
+| سبک | شبیه به | نمونه |
+|---|---|---|
+| **خودمونی** (پیش‌فرض) | پیام به دوست، پست و کپشن | فایل رو برات فرستادم. یه نگاه بنداز و اگه مشکلی داشت بگو. |
+| **معمولی** | روزنامه، وبلاگ، راهنما | فایل را برایتان فرستادم. لطفاً بررسی کنید و اگر مشکلی بود خبر بدهید. |
+| **رسمی** | نامهٔ اداری، گزارش، قرارداد | با سلام و احترام؛ فایل درخواستی به پیوست ارسال می‌شود. |
+
+برای متن‌هایی که آشکارا رسمی‌اند (قرارداد، نامهٔ اداری، مقاله) و سبکی برایشان گفته نشده، دستخط اول یک سؤال کوتاه می‌پرسد تا قرارداد خودمونی نوشته نشود. قواعد کامل در [references/styles.md](references/styles.md) است.
+
+## چه کارهایی می‌کند
+
+| بخش | جزئیات |
 |---|---|
-| **Register detection** | ۶-step procedure: رسمی / اداری / محاوره / علمی — classifies the deliverable, not the request tone; asks when stakes are high |
-| **De-AI-ing (humanizer-fa)** | 18 Persian AI-tell patterns with before/after fixes، مکانیزم زیربنایی، و گزارش ریتم جمله |
-| **Styles** | سه سبک: **خودمونی** (پیش‌فرض)، **معمولی**، **رسمی** — `references/styles.md` |
-| **Academy املا** | دستور خط فرهنگستان: پیوسته/جدانویسی، همزه، تنوین، هٔ/ه‌ی، غلط‌های رایج (گذاشتن/گزاردن…)، واژه‌های مصوب |
-| **Neutral documentation** | مستندنویسی رسمیِ ساده: README، راهنما، رشته‌های UI، پیام خطا، عدد+اسم مفرد، واحدها، زبان فراگیر |
-| **Orthography** | نیم‌فاصله (ZWNJ)، ی/ک فارسی، اعداد فارسی، «گیومه»، کسره‌ی اضافه، **هکسره** |
-| **Cleanup toolkit** | paknevis + davat merged: `--edit`, `--preset persian`, spell-check against a 453K-word frequency dictionary — zero dependencies |
-| **RTL documents** | Word/docx (START-not-RIGHT, `bidi`, `cs` fonts), pagination (keepNext, cantSplit, no blank pages), PDF verification, PowerPoint, HTML/CSS/email, Excel (`rightToLeft`), images (PIL raqm) |
-| **Academic** | نگارش علمی: structure, citations without fabrication, formulas/stats LTR |
-| **Content craft** | POV discipline، آموزش vs تبلیغ، الگوهای بدنه، وفاداری به منبع |
-| **Social channels** | تلگرام و اینستاگرام: قالب، هوک، کاروسل، ریلز، استوری، کپشن، بازطراحی |
-| **SEO + copywriting** | Search intent, Persian keyword variants, E-E-A-T, doorway-page warning, PAS/AIDA, CTA per register, «قیمت همیشه با تومان» |
-| **Fonts** | Vazirmatn (5 weights) + Lalezar bundled (SIL OFL); catalog & pairings for 8 families |
+| **لحن طبیعی** | حذف ۱۸ نشانهٔ متن ماشینی (می‌باشد، «در راستای»، سه‌تایی‌های تکراری، خط تیره و…) با نمونهٔ قبل و بعد |
+| **املای فرهنگستان** | پیوسته‌نویسی و جدانویسی، همزه، تنوین، هٔ یا ه‌ی، غلط‌های رایج مثل گذاشتن و گزاردن |
+| **نشانه‌گذاری** | نیم‌فاصله، «ی» و «ک» فارسی، عدد فارسی، «گیومه»، هکسره |
+| **مستندنویسی** | راهنما، README، متن رابط کاربری و پیام خطا به زبان ساده و خنثی؛ عدد و واحد و تاریخ درست |
+| **اسناد راست‌چین** | Word، PDF، PowerPoint، HTML، Excel و تصویر؛ با اسکریپت بررسی خروجی |
+| **محتوا** | سئو و کپی‌رایتینگ، تلگرام و اینستاگرام، نگارش علمی و پایان‌نامه |
+| **ابزار خط فرمان** | پاک‌سازی و غلط‌یابی با فرهنگ ۴۵۳ هزار واژه‌ای، بدون نیاز به نصب کتابخانه |
 
-## Install
+## نصب
 
-**Claude.ai / Cowork:** download `dastkhat-writing.skill` from
-[Releases](../../releases) → open in Claude → **Save skill**.
+**نصب در Claude Code**
 
-**Claude Code:**
+</div>
+
 ```bash
-git clone https://github.com/areeskandari/Dastkhat-Writing-Skill ~/.claude/skills/dastkhat-writing
+git clone https://github.com/dastyar-io/Dastkhat-Writing-Skill ~/.claude/skills/dastkhat-writing
 ```
-or as a plugin: `/plugin marketplace add areeskandari/Dastkhat-Writing-Skill`
 
-**Cursor / Windsurf / other agents:** clone into your repo (e.g.
-`skills/dastkhat-writing/`) and add one rule line:
-`For any Persian/Farsi task, read skills/dastkhat-writing/SKILL.md and follow it.`
-See [AGENTS.md](AGENTS.md).
+<div dir="rtl">
 
-**ChatGPT / Gemini / chat-only AIs:** upload
-[`universal/persian-writing-universal.md`](universal/persian-writing-universal.md)
-as knowledge (GPTs / Projects / Gems) — the whole skill in one self-contained file.
+یا به‌شکل پلاگین:
 
-**No AI at all (plain CLI):**
+</div>
+
+```
+/plugin marketplace add dastyar-io/Dastkhat-Writing-Skill
+```
+
+<div dir="rtl">
+
+**Claude.ai**: فایل `dastkhat-writing.skill` را از بخش [Releases](../../releases) بگیرید و در Claude باز کنید.
+
+**دستیارهای دیگر مثل Cursor و Codex**: مخزن را در پروژه کپی کنید و این خط را به قواعد دستیار اضافه کنید:
+
+</div>
+
+```
+For any Persian/Farsi task, read skills/dastkhat-writing/SKILL.md and follow it.
+```
+
+<div dir="rtl">
+
+**چت‌بات‌هایی مثل ChatGPT و Gemini**: فایل [`universal/persian-writing-universal.md`](universal/persian-writing-universal.md) را به‌عنوان دانش (Knowledge) بارگذاری کنید. کل مهارت در همین یک فایل است.
+
+## استفاده بدون هوش مصنوعی
+
+اسکریپت‌ها فقط به Python 3.8 نیاز دارند:
+
+</div>
+
 ```bash
-python3 scripts/persian_cleanup.py --edit --spellcheck draft.txt   # fix + spell-check
-python3 scripts/fa_lint.py --check draft.txt                       # lint report
-python3 scripts/verify_docx.py out.docx --fix --sanitize            # DOCX RTL + integrity
-python3 scripts/verify_pdf.py out.pdf --expect-font Vazirmatn      # PDF QA
-```
-Python 3.8+, standard library only.
-
-## Before / after (one of 18 patterns)
-
-> ❌ در دنیای امروز، داشتن وب‌سایت از اهمیت ویژه‌ای برخوردار می‌باشد و نقش
-> بسزایی در جذب مشتریان ایفا می‌کند.
->
-> ✅ مشتری قبل از این‌که به شما زنگ بزند، اسمتان را گوگل می‌کند. اگر چیزی
-> پیدا نکند، سراغ رقیبتان می‌رود.
-
-## Package layout
-
-```
-SKILL.md                 entry point: routing + non-negotiables
-AGENTS.md                guidance for any AI agent
-references/              writing-style, orthography, content-structures, academic,
-                         social-channels, seo-copywriting, fonts, docx-pdf, pptx,
-                         html-css, format-skills-fa, cleanup/
-scripts/                 persian_cleanup, fa_lint, verify_docx, verify_pdf,
-                         check_version, install_fonts, download_fonts, build_universal
-assets/                  fonts (TTF) + 453K-word dictionary
-universal/               single-file edition for chat-only AIs
-.claude-plugin/          Claude Code plugin manifests
-evals/                   regression test prompts
+python3 scripts/persian_cleanup.py --edit --spellcheck draft.txt   # اصلاح و غلط‌یابی
+python3 scripts/fa_lint.py --check draft.txt                       # بررسی سبک خودمونی
+python3 scripts/fa_lint.py --check --style rasmi letter.txt        # بررسی سبک رسمی
+python3 scripts/verify_docx.py out.docx --fix --sanitize           # بررسی و اصلاح Word
+python3 scripts/verify_pdf.py out.pdf --expect-font Vazirmatn      # بررسی PDF
 ```
 
-After editing SKILL.md or references, regenerate the single-file edition:
-`python3 scripts/build_universal.py`
+<div dir="rtl">
 
-## Version history
+## ساختار پروژه
 
-- **2.1.0** — Three named styles in `references/styles.md`: **خودمونی**
-  (default: «رو»، میشه/می‌خوام، relaxed tone), **معمولی** (newspaper/blog
-  standard) and **رسمی** (letters, official texts). `fa_lint.py --style`
-  checks the chosen style (را/رو consistency, attached می only flagged outside
-  خودمونی).
-- **2.0.0** — Dastkhat fork. New `references/imla-academy.md` (Persian
-  Academy دستور خط: joined/separate writing, hamza, tanvin, homophone traps,
-  Academy word choices, conflict order) and `references/neutral-documentation.md`
-  (plain-formal docs, UI strings and error messages, number+noun singular,
-  units/dates per CLDR, terminology, inclusive language), distilled from the
-  Microsoft fa-IR style guide, CLDR, Persian-HIG and W3C alreq. Routing and
-  register rules in SKILL.md updated.
-- **1.4.0** — source-faithful academic paraphrase. Rewriting a paper into a
-  thesis chapter now follows one rule: change wording and structure only. No
-  inference or bridging link is added, nothing is dropped, and every qualifier
-  keeps its strength: a mapping table for approximately, mainly, may, suggest,
-  up to, at least, significantly and more, plus the four drifts that change a
-  finding (rounding, hardening, softening, scope creep). The researcher's own
-  reasoning is marked «این بخش در مقاله وجود ندارد» rather than folded in, and
-  a four-question fidelity check runs before handover (academic.md §5.5). Also
-  new: instruction-residue and decorative-vocabulary tells, list-vs-prose rules
-  for thesis parts, and §7.5 on house style. A department's banned-word list is
-  honoured, but never at the cost of a hedge the source has, and a negative
-  finding is never rewritten as a positive one. The linter no longer reads
-  section references (§5.5) as Latin digits.
-- **1.3.9** — Persian text that mixes in English words no longer renders
-  backwards. Chat apps, GitHub, Telegram and most editors set a paragraph's
-  direction from its first letter, so a Persian line opening with a Latin word
-  («React یک کتابخانه است.») displayed left-to-right: wrong alignment, the
-  period on the wrong side, words scrambled. New non-negotiable rule: every
-  Persian sentence, bullet, heading and table cell starts with a Persian word
-  («کتابخانه‌ی React…»), with a full guide in orthography.md §9.
-  `fa_lint.py` reports offending lines as `bidi-start`, and the new opt-in
-  `persian_cleanup.py --bidi` adds an invisible RLM (U+200F) to exactly those
-  lines for plain-text output. It skips code and English lines, is idempotent,
-  and is never applied by default. Reported by
-  [@aliamini587](https://github.com/aliamini587) in
-  [#4](https://github.com/ali2000hos/persian-writing/issues/4).
-- **1.3.8** — `--edit` stopped corrupting the non-prose inside Persian
-  documents. URLs (`?lang=fa` became `؟lang=fa`), email addresses, IBANs,
-  international phone numbers, software versions, DOIs and English citations
-  are now protected before the typographic pass, so their digits and
-  punctuation stay exact. Fixed: ezafe on a final ه produced a doubled heh
-  (`خانهۀ` → `خانهٔ`); the prepositions بی/در/بر were fused onto verbs
-  (`در گفتن` → `درگفتن`); `أ` and `ؤ` were stripped of hamza, turning
-  standard spellings like مؤلف، تأکید، سؤال into nonstandard ones; «تر و تازه»
-  got a ZWNJ; commas inside numbers now become the Persian thousands separator
-  (`۴٬۷۵۰٬۰۰۰`); deliberate wide spacing (signature lines, aligned columns)
-  survives. `fa_lint.py` shares the same protected regions, no longer flags
-  -انه adverbs (همکارانه) as هکسره, and skips the rhythm warning on technical
-  text. `verify_docx.py` reads style-level `w:rtl`/`w:cs`/`w:szCs` from
-  `styles.xml`, and `verify_pdf.py` ignores en-dashes in numeric ranges.
-  First test suite added under `tests/`. Contributed by
-  [@nimagh-18](https://github.com/nimagh-18) in
-  [#3](https://github.com/ali2000hos/persian-writing/pull/3).
-- **1.3.7** — the linter stopped crying wolf. Unicode codepoint notation
-  (`U+06CC`) was reported as Latin digits and rewritten by `convert_digits`
-  into `U+۰۶CC`, which damaged the typography documents this toolkit exists
-  for. Persian rules are now scoped to Persian prose: an em dash or Latin
-  comma is flagged only between two Persian words, so bilingual glosses and
-  English sentences quoting a Persian term are left correct instead of being
-  reworded. Deliberate error examples can be marked with
-  `<!-- fa-lint-ignore-next-line -->` or a `…-start`/`…-end` block, and `--fix`
-  restores them instead of quietly repairing them. Also fixed: `--fix` glued
-  punctuation onto Markdown list markers (`- !` → `-!`), and the dictionary is
-  now located by search rather than one hardcoded path, so the scripts work
-  from any call site while the repository keeps a single copy. Across the
-  bundled docs, reported issues fell from 246 to 73 with no rule weakened;
-  `references/orthography.md` now passes clean. The codepoint bug was found and
-  fixed by [@bbmo9892-cpu](https://github.com/bbmo9892-cpu) in
-  [#2](https://github.com/ali2000hos/persian-writing/pull/2). New
-  `CONTRIBUTING.md` documents the design contract.
-- **1.3.6** — `--edit` no longer damages structured files. Code fences, inline
-  code and table rows are now lifted out before the typographic pass and
-  restored unchanged, and leading indentation is preserved. Previously the
-  Persian rules ran over everything: straight quotes inside a code block became
-  «guillemets» (breaking the code), ASCII digits became Persian, and collapsing
-  runs of spaces flattened both indentation and table alignment. Verified across
-  four real reference files and nine edge cases; the pass is idempotent.
-- **1.3.5** — fixed a silent structure-destroying bug: `persian_cleanup.py --edit`
-  used `\s` in its punctuation-spacing rules, and since `\s` matches newlines, a
-  sentence-ending period followed by a blank line collapsed into one line. Running
-  it on a Markdown file merged paragraphs and folded lists into prose. Both rules
-  now use `[ \t]`, a trailing newline is preserved, and the behaviour is verified
-  against a real reference file (line count, blank lines, headings and table rows
-  all unchanged). Repo banner added.
-- **1.3.0** — the mechanism behind AI-sounding prose (predictability and uniformity),
-  measured on the bundled samples, plus `fa_lint.py --rhythm` for sentence-rhythm
-  hints; evidence on AI-detector unreliability and its heavy bias against
-  second-language writers, with an explicit boundary: this skill improves writing
-  and never helps disguise authorship.
-- **1.2.0** — content craft from professional editorial practice: point-of-view
-  discipline (impersonal / second person / «ما»), separation of teaching from
-  selling, the واقعیت-نظر-پیش‌بینی-ادعا distinction and source-fidelity rules,
-  six body patterns for educational content, and a Telegram/Instagram module
-  (formats, hooks, carousels, reels, stories, captions, repurposing, and the
-  bidi reason the first word after an emoji must be Persian).
-- **1.1.0** — هکسره detection (ezafe kasre vs the colloquial «ـه» clitic) with a
-  dictionary-backed linter in both directions; OOXML package-integrity validation
-  (Content_Types ordering, dangling relationships, malformed XML, control chars)
-  and `--sanitize` to strip the Word-for-Mac template artifacts python-docx
-  inherits — the classic "file is corrupt" fingerprint. Repairs are validated
-  before replacing the original.
-- **1.0.2** — verified RTL fixes: section-level `<w:bidi/>` position (silent column reversal), built-in list numbering producing Latin digits, Word template heading colors, font fallback. New `scripts/verify_docx.py` with `--fix`.
-- **1.0.0** — initial release: 4 registers + detection procedure, 18 AI-tell
-  patterns, paknevis+davat cleanup with frequency-ranked spell-check, RTL
-  recipes for docx/pptx/html/xlsx/images, PDF verification, academic + SEO +
-  copywriting modules, Vazirmatn/Lalezar bundled. Benchmarked at 100% vs 79%
-  (with/without skill) on register, orthography and RTL-structure assertions.
+</div>
 
-## Credits & license
+```
+SKILL.md              نقطهٔ شروع: انتخاب سبک، قواعد اصلی، راهنمای مسیر
+references/           styles، imla-academy، neutral-documentation، writing-style،
+                      orthography، academic، seo-copywriting، social-channels، ...
+scripts/              persian_cleanup، fa_lint، verify_docx، verify_pdf، ...
+assets/               فونت وزیرمتن و لاله‌زار، فرهنگ واژه‌ها
+universal/            نسخهٔ تک‌فایلی برای چت‌بات‌ها
+```
 
-MIT — see [LICENSE](LICENSE). Fonts under SIL OFL: [Vazirmatn](https://github.com/rastikerdar/vazirmatn)
-and the rastikerdar family, [Lalezar](https://github.com/BornaIz/Lalezar) by
-Borna Izadpanah. Cleanup toolkit merges [paknevis](https://github.com/afshin-ir/paknevis)
-(afshin-ir) and [davat](https://github.com/mh-salari/davat) (mh-salari);
-dictionary from [Persian-Words-Database](https://github.com/shahind/Persian-Words-Database).
-AI-tell patterns adapted for Persian from Wikipedia's
-["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
-via the [humanizer](https://github.com/blader/humanizer) skill. E-E-A-T and
-quality-gate principles adapted from [claude-seo](https://github.com/AgriciDaniel/claude-seo).
+<div dir="rtl">
 
-## Sponsor
+## مشارکت
 
-Thanks to [ParsPack (پارس‌پک)](https://parspack.com/) for supporting this project.
+اگر جایی دستخط اشتباه نوشت، یک [Issue](../../issues) باز کنید و متن ورودی و خروجی را بگذارید. Pull Request هم خوشحالمان می‌کند. پیش از ارسال، [CONTRIBUTING.md](CONTRIBUTING.md) را بخوانید. تاریخچهٔ تغییرات در [CHANGELOG.md](CHANGELOG.md) است.
+
+## سازندگان و مجوز
+
+- منتشرشده توسط [دستیار](https://dastyar.io)، سازندهٔ [هوشنگ](https://hooshang.ai) و [فونت دستخط](https://github.com/dastyar-io/dastkhat-font).
+- بر پایهٔ [persian-writing](https://github.com/ali2000hos/persian-writing) از ali2000hos و همکاران، که از حمایت [پارس‌پک](https://parspack.com/) بهره برده است.
+- ابزار پاک‌سازی: ترکیب [paknevis](https://github.com/afshin-ir/paknevis) و [davat](https://github.com/mh-salari/davat). فرهنگ واژه‌ها از [Persian-Words-Database](https://github.com/shahind/Persian-Words-Database).
+- منابع املا و مستندنویسی: دستور خط فارسی فرهنگستان زبان و ادب فارسی، راهنمای سبک فارسی مایکروسافت، [CLDR](https://cldr.unicode.org/translation/language-specific/persian)، [Persian-HIG](https://github.com/shervinafshar/Persian-HIG) و [W3C alreq](https://www.w3.org/TR/alreq/).
+- مجوز کد و متن: [MIT](LICENSE). فونت‌های همراه (وزیرمتن، لاله‌زار) تحت SIL OFL 1.1 هستند.
+
+</div>

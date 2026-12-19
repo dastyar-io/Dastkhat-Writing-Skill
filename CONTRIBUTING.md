@@ -44,7 +44,7 @@ a second entry point can use it, import it instead.
 **4. The version lives in four places and they must agree.**
 
 ```
-SKILL.md · .claude-plugin/plugin.json · scripts/persian_cleanup.py · README.md
+SKILL.md · .claude-plugin/plugin.json · scripts/persian_cleanup.py · CHANGELOG.md
 ```
 
 Never edit them by hand:
@@ -54,7 +54,7 @@ python3 scripts/check_version.py            # verify they match
 python3 scripts/check_version.py --set 1.4.0
 ```
 
-Add a `README.md` version-history entry in the same commit, written so a
+Add a `CHANGELOG.md` entry in the same commit, written so a
 reader can tell whether the release affects them.
 
 **5. Regenerate the single-file edition.** After changing `SKILL.md` or

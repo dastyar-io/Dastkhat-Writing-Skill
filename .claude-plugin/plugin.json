@@ -4,11 +4,11 @@
   "description": "Professional Persian (Farsi) writing and RTL documents: register-aware human prose, orthography (ZWNJ, Persian digits), cleanup/spell-check scripts, RTL fixes for Word/PDF/PowerPoint/HTML/Excel/images, Persian SEO & copywriting, bundled Vazirmatn/Lalezar fonts.",
   "version": "2.1.0",
   "author": {
-    "name": "areeskandari",
-    "url": "https://github.com/areeskandari"
+    "name": "Dastyar",
+    "url": "https://github.com/dastyar-io"
   },
-  "homepage": "https://github.com/areeskandari/Dastkhat-Writing-Skill",
-  "repository": "https://github.com/areeskandari/Dastkhat-Writing-Skill",
+  "homepage": "https://github.com/dastyar-io/Dastkhat-Writing-Skill",
+  "repository": "https://github.com/dastyar-io/Dastkhat-Writing-Skill",
   "license": "MIT",
   "keywords": ["persian", "farsi", "rtl", "writing", "humanize", "seo", "copywriting", "docx", "zwnj", "vazirmatn"]
 }

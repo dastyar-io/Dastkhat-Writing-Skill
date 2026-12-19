@@ -37,10 +37,10 @@ def read_all():
             continue
         m = pat.search(p.read_text(encoding='utf-8'))
         found[rel] = m.group(2) if m else None
-    readme = ROOT / 'README.md'
+    readme = ROOT / 'CHANGELOG.md'
     if readme.exists():
         m = README_ENTRY.search(readme.read_text(encoding='utf-8'))
-        found['README.md (newest entry)'] = m.group(1) if m else None
+        found['CHANGELOG.md (newest entry)'] = m.group(1) if m else None
     return found
 
 
@@ -64,7 +64,7 @@ def main():
                 print(f'SET    {rel} → {args.set}')
             else:
                 print(f'WARN   {rel}: no version pattern found')
-        print('\nREADME.md is not auto-edited — add the Version history entry by hand.\n')
+        print('\nCHANGELOG.md is not auto-edited — add the entry by hand.\n')
 
     found = read_all()
     versions = {v for v in found.values() if v}

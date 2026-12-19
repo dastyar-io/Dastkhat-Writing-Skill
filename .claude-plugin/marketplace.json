@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
   "name": "dastkhat-writing",
   "owner": {
-    "name": "areeskandari",
-    "url": "https://github.com/areeskandari"
+    "name": "Dastyar",
+    "url": "https://github.com/dastyar-io"
   },
   "description": "The Dastkhat writing skill, installable as a Claude Code plugin.",
   "plugins": [
